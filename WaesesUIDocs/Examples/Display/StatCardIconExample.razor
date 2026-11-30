@@ -1,0 +1,13 @@
+@* Modèle 2 : une icône SVG de la bibliothèque, dans une pastille de la même couleur. Unit affiche l'unité en plus petit. *@
+<div class="ui-grid ui-grid-cols-3" style="width: 100%;">
+    <UiStatCard Title="Chiffre d'affaires" Value="@_ca" Format="N0" Unit="€" Description="mois en cours"
+                Icon="@Icons.Material.Filled.Payments" Color="UiColor.Primary" />
+    <UiStatCard Title="Bénéficiaires actifs" Value="312" Description="sur 340 inscrits"
+                Icon="@Icons.Material.Filled.People" Color="UiColor.Info" />
+    <UiStatCard Title="Factures en attente" Value="18" Description="à valider cette semaine"
+                Icon="@Icons.Material.Filled.ReceiptLong" Color="UiColor.Warning" />
+</div>
+
+@code {
+    private decimal _ca = 48250m;
+}

@@ -45,7 +45,7 @@ public static class DocsCatalog
         new("Graphiques", "composants/graphiques", Data, "UiBarChart, UiLineChart, UiPieChart et UiDonutChart : graphiques SVG accessibles.", "graphique chart barres courbe camembert anneau svg"),
 
         new("Avatars, badges et puces", "composants/avatars-badges-puces", Display, "UiAvatar, UiAvatarGroup, UiBadge, UiChip et UiIcon.", "avatar badge chip puce icone statut"),
-        new("Cartes et listes", "composants/cartes-et-listes", Display, "UiCard, UiList, UiListItem, UiDivider, UiTimeline et UiCodeBlock.", "carte card liste separateur chronologie timeline code"),
+        new("Cartes et listes", "composants/cartes-et-listes", Display, "UiCard, UiStatCard, UiList, UiListItem, UiDivider, UiTimeline et UiCodeBlock.", "carte card kpi indicateur statistique stat tableau de bord dashboard liste separateur chronologie timeline code"),
         new("Arborescence", "composants/arborescence", Display, "UiTreeView : naviguer dans des données hiérarchiques avec souris et clavier.", "tree treeview arbre hierarchie nœud navigation clavier"),
         new("Images et médias", "composants/images", Display, "UiImage, UiImageGallery, UiCarousel, UiLightbox et UiFilePreview.", "image galerie carrousel lightbox fichier apercu"),
 
@@ -79,7 +79,7 @@ public static class DocsCatalog
         typeof(UiBarChart), typeof(UiLineChart), typeof(UiPieChart), typeof(UiDonutChart),
         // Affichage
         typeof(UiAvatar), typeof(UiAvatarGroup), typeof(UiBadge), typeof(UiChip), typeof(UiIcon),
-        typeof(UiCard), typeof(UiList<>), typeof(UiListItem), typeof(UiDivider), typeof(UiTimeline), typeof(UiCodeBlock), typeof(UiTreeView<>),
+        typeof(UiCard), typeof(UiStatCard), typeof(UiList<>), typeof(UiListItem), typeof(UiDivider), typeof(UiTimeline), typeof(UiCodeBlock), typeof(UiTreeView<>),
         typeof(UiImage), typeof(UiImageGallery), typeof(UiCarousel), typeof(UiLightbox), typeof(UiFilePreview),
         // Navigation et mise en page
         typeof(UiTabs), typeof(UiTabPanel), typeof(UiAccordion), typeof(UiAccordionItem),

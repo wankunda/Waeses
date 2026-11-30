@@ -1,0 +1,174 @@
+@namespace WaesesUI
+@inherits UiComponentBase
+@using System.Globalization
+
+@* La carte devient un lien (Href), un bouton (OnClick) ou un simple bloc. Le contenu est le même dans les trois cas :
+   il n'utilise que des <span>, car un <button> n'accepte pas de <div>. *@
+@if (!string.IsNullOrEmpty(Href))
+{
+    <a href="@Href" class="@CssClass" style="@Style" aria-busy="@AriaBusy" @attributes="AdditionalAttributes">@Content</a>
+}
+else if (OnClick.HasDelegate)
+{
+    <button type="button" class="@CssClass" style="@Style" aria-busy="@AriaBusy" @onclick="OnClick" @attributes="AdditionalAttributes">@Content</button>
+}
+else
+{
+    <div class="@CssClass" style="@Style" aria-busy="@AriaBusy" @attributes="AdditionalAttributes">@Content</div>
+}
+
+@code {
+    /// <summary>Libellé de l'indicateur, affiché en gris au-dessus de la valeur (par exemple « Factures non reçues »).</summary>
+    [Parameter] public string? Title { get; set; }
+
+    /// <summary>Valeur mise en avant : un nombre, un montant, une date ou un texte. Les nombres sont formatés avec <c>Format</c> et la culture courante.</summary>
+    [Parameter] public object? Value { get; set; }
+
+    /// <summary>Format .NET appliqué à <c>Value</c> quand c'est un nombre ou une date (par exemple <c>N0</c>, <c>C</c>, <c>P1</c> ou <c>dd/MM</c>).</summary>
+    [Parameter] public string? Format { get; set; }
+
+    /// <summary>Unité affichée en plus petit après la valeur (par exemple <c>€</c>, <c>%</c> ou <c>jours</c>).</summary>
+    [Parameter] public string? Unit { get; set; }
+
+    /// <summary>Texte secondaire sous la valeur (par exemple « 2 structures en retard »).</summary>
+    [Parameter] public string? Description { get; set; }
+
+    /// <summary>Couleur d'accent : barre de gauche, pastille de l'icône, bordure ou fond selon <c>Variant</c>. Sans valeur : carte neutre.</summary>
+    [Parameter] public UiColor? Color { get; set; }
+
+    /// <summary>
+    /// Apparence. Sans valeur : barre d'accent à gauche (si <c>Color</c> est donnée). <c>Outlined</c> : bordure colorée,
+    /// <c>Text</c> : fond légèrement teinté, <c>Filled</c> : fond plein de la couleur.
+    /// </summary>
+    [Parameter] public UiVariant? Variant { get; set; }
+
+    /// <summary>Icône SVG affichée en haut à droite dans une pastille colorée (par exemple <c>Icons.Material.Filled.ReceiptLong</c>).</summary>
+    [Parameter] public string? Icon { get; set; }
+
+    /// <summary>Évolution en pourcentage (par exemple <c>12.5</c> pour +12,5 %). Positive : flèche montante ; négative : flèche descendante.</summary>
+    [Parameter] public decimal? Trend { get; set; }
+
+    /// <summary>Unité de la tendance, <c>%</c> par défaut. Mettre une chaîne vide pour une évolution en nombre (par exemple <c>+3</c>).</summary>
+    [Parameter] public string TrendUnit { get; set; } = "%";
+
+    /// <summary>Texte à côté de la tendance (par exemple « vs mois dernier »).</summary>
+    [Parameter] public string? TrendLabel { get; set; }
+
+    /// <summary>Inverse le sens « bon / mauvais » de la tendance : une baisse s'affiche en vert (utile pour des retards, des erreurs, des coûts).</summary>
+    [Parameter] public bool TrendReversed { get; set; }
+
+    /// <summary>Version resserrée : marges, valeur et icône plus petites. Pratique pour aligner beaucoup d'indicateurs.</summary>
+    [Parameter] public bool Dense { get; set; }
+
+    /// <summary>Affiche un squelette à la place de la valeur pendant le chargement des données.</summary>
+    [Parameter] public bool Loading { get; set; }
+
+    /// <summary>Adresse de navigation : la carte devient un lien cliquable.</summary>
+    [Parameter] public string? Href { get; set; }
+
+    /// <summary>Action au clic : la carte devient un bouton (accessible au clavier).</summary>
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
+    /// <summary>Contenu libre ajouté en bas de la carte (une barre de progression, un lien, un petit graphique...).</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private bool Clickable => !string.IsNullOrEmpty(Href) || OnClick.HasDelegate;
+
+    private string? AriaBusy => Loading ? "true" : null;
+
+    private string CssClass => CssBuilder.Default("ui-stat")
+        .AddIf(Color?.ToCssClass(), Color.HasValue)
+        .AddIf("ui-stat-accent", Color.HasValue && Variant is null)
+        .AddIf($"ui-v-{Variant.ToString()!.ToLowerInvariant()}", Variant.HasValue)
+        .AddIf("ui-stat-dense", Dense)
+        .AddIf("ui-stat-clickable", Clickable)
+        .Add(Class)
+        .Build();
+
+    /// <summary>Valeur formatée : <c>IFormattable</c> (int, decimal, DateTime...) suit <c>Format</c> et la culture courante.</summary>
+    private string? FormattedValue => Value switch
+    {
+        null => null,
+        IFormattable formattable => formattable.ToString(Format, CultureInfo.CurrentCulture),
+        _ => Value.ToString()
+    };
+
+    private int TrendSign => Trend is { } t ? Math.Sign(t) : 0;
+
+    /// <summary>Hausse = bien (vert), baisse = mal (rouge), sauf si <c>TrendReversed</c>. Zéro reste neutre.</summary>
+    private UiColor TrendColor => TrendSign switch
+    {
+        0 => UiColor.Neutral,
+        _ => (TrendSign > 0) ^ TrendReversed ? UiColor.Success : UiColor.Danger
+    };
+
+    private string TrendIcon => TrendSign switch
+    {
+        > 0 => Icons.Material.Filled.TrendingUp,
+        < 0 => Icons.Material.Filled.TrendingDown,
+        _ => Icons.Material.Filled.TrendingFlat
+    };
+
+    // « +12,5 % » : signe toujours visible, espace insécable avant l'unité.
+    private string TrendText => Trend!.Value.ToString("+0.##;-0.##;0", CultureInfo.CurrentCulture)
+        + (string.IsNullOrEmpty(TrendUnit) ? string.Empty : " " + TrendUnit);
+
+    private string TrendSpoken => TrendSign switch
+    {
+        > 0 => "en hausse",
+        < 0 => "en baisse",
+        _ => "stable"
+    };
+
+    private RenderFragment Content => __builder =>
+    {
+        <span class="ui-stat-head">
+            <span class="ui-stat-title">@Title</span>
+            @if (!string.IsNullOrEmpty(Icon))
+            {
+                <span class="ui-stat-icon" aria-hidden="true"><UiIcon Icon="@Icon" Size="UiSize.Md" /></span>
+            }
+        </span>
+
+        <span class="ui-stat-value">
+            @if (Loading)
+            {
+                <span class="ui-skeleton ui-skeleton-text ui-stat-skeleton" aria-hidden="true"></span>
+                <span class="ui-sr-only">Chargement</span>
+            }
+            else
+            {
+                <span class="ui-stat-number">@FormattedValue</span>
+                @if (!string.IsNullOrEmpty(Unit))
+                {
+                    <span class="ui-stat-unit">@Unit</span>
+                }
+            }
+        </span>
+
+        @if (!string.IsNullOrEmpty(Description))
+        {
+            <span class="ui-stat-desc">@Description</span>
+        }
+
+        @if (Trend.HasValue)
+        {
+            <span class="ui-stat-foot">
+                <span class="ui-stat-trend @TrendColor.ToCssClass()">
+                    <UiIcon Icon="@TrendIcon" Size="UiSize.Sm" aria-hidden="true" />
+                    <span class="ui-sr-only">@TrendSpoken</span>
+                    <span>@TrendText</span>
+                </span>
+                @if (!string.IsNullOrEmpty(TrendLabel))
+                {
+                    <span>@TrendLabel</span>
+                }
+            </span>
+        }
+
+        @if (ChildContent is not null)
+        {
+            <span class="ui-stat-extra">@ChildContent</span>
+        }
+    };
+}

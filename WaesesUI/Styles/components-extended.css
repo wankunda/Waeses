@@ -451,3 +451,45 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     .ui-command-palette-backdrop { padding: .75rem; }
     .ui-command-palette, .ui-command-palette-content { max-height: 85vh; }
 }
+
+/* ==========================================================================
+   Cartes d'indicateur (UiStatCard) : libellé gris, grande valeur, texte secondaire.
+   La couleur vient des variables --ui-c* posées par ui-color-* ; l'apparence par ui-stat-accent ou ui-v-*.
+   ========================================================================== */
+.ui-stat { position: relative; display: flex; flex-direction: column; gap: .45rem; min-width: 0; width: 100%; margin: 0; padding: 1.25rem 1.5rem; font: inherit; text-align: left; text-decoration: none; color: var(--text-main); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: transform var(--trans-normal), box-shadow var(--trans-normal), border-color var(--trans-normal); }
+.ui-stat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.ui-stat-title { font-size: .95rem; font-weight: 500; line-height: 1.4; color: var(--text-secondary); }
+/* L'icône est posée en absolu : les valeurs restent alignées entre cartes avec et sans icône. */
+.ui-stat:has(.ui-stat-icon) .ui-stat-head { padding-right: 2.75rem; }
+.ui-stat-icon { position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-md); color: var(--ui-c, var(--primary)); background: var(--ui-c-light, var(--primary-light)); }
+.ui-stat-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin-top: .15rem; font-size: 2rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--text-main); }
+.ui-stat-unit { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--text-secondary); }
+.ui-stat-skeleton { display: inline-block; width: 5rem; height: 2rem; margin: 0; }
+.ui-stat-desc { font-size: .9rem; line-height: 1.4; color: var(--text-secondary); }
+.ui-stat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .85rem; color: var(--text-secondary); }
+/* Le texte de la tendance mélange sa couleur avec --text-main : lisible (AA) en clair comme en sombre. */
+.ui-stat-trend { display: inline-flex; align-items: center; gap: .2rem; padding: .1rem .5rem .1rem .35rem; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ui-c) 50%, var(--text-main)); background: var(--ui-c-light); }
+.ui-stat-extra { display: block; margin-top: .35rem; }
+
+/* Apparences */
+.ui-stat-accent { border-left: 4px solid var(--ui-c); padding-left: calc(1.5rem - 3px); }
+.ui-stat.ui-v-outlined { border-color: var(--ui-c); box-shadow: none; }
+.ui-stat.ui-v-text { background: color-mix(in srgb, var(--ui-c) var(--ui-callout-tint), var(--bg-surface)); border-color: color-mix(in srgb, var(--ui-c) 35%, var(--border-default)); box-shadow: none; }
+.ui-stat.ui-v-filled { color: var(--ui-c-contrast); background: var(--ui-c); border-color: var(--ui-c); }
+.ui-stat.ui-v-filled :is(.ui-stat-title, .ui-stat-value, .ui-stat-unit, .ui-stat-desc, .ui-stat-foot) { color: inherit; }
+.ui-stat.ui-v-filled :is(.ui-stat-icon, .ui-stat-trend) { color: inherit; background: color-mix(in srgb, currentColor 18%, transparent); }
+
+/* Densité et clic */
+.ui-stat-dense { gap: .2rem; padding: .8rem 1rem; }
+.ui-stat-dense.ui-stat-accent { padding-left: calc(1rem - 3px); }
+.ui-stat-dense .ui-stat-title { font-size: .85rem; }
+.ui-stat-dense .ui-stat-value { margin-top: 0; font-size: 1.5rem; }
+.ui-stat-dense .ui-stat-icon { top: .65rem; right: .75rem; width: 2rem; height: 2rem; }
+.ui-stat-dense:has(.ui-stat-icon) .ui-stat-head { padding-right: 2.25rem; }
+.ui-stat-dense .ui-stat-desc { font-size: .8rem; }
+.ui-stat-clickable { cursor: pointer; }
+.ui-stat-clickable:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+.ui-stat-clickable:is(.ui-v-outlined, .ui-v-filled):hover { border-color: var(--ui-c); }
+.ui-stat-clickable.ui-stat-accent:hover { border-left-color: var(--ui-c); }
+.ui-stat-clickable:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ui-stat-clickable:hover { transform: none; } }
