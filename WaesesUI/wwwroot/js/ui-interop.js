@@ -200,15 +200,26 @@ window.UiInterop = {
     setupOverlay: function (rootEl, dotNetRef) {
         if (!rootEl) return;
 
+        rootEl._uiOverlayDotNetRef = dotNetRef;
+
+        // Prévient .NET seulement si la fenêtre est ouverte et que le composant existe encore.
+        // Sinon, fermer un dialogue contenant le composant (clic sur « Fermer », Échap) envoyait
+        // CloseOverlay à un objet .NET déjà libéré : erreur dans la console.
+        const closeOverlay = function () {
+            const ref = rootEl._uiOverlayDotNetRef;
+            if (!ref || !rootEl.isConnected) return;
+
+            const trigger = rootEl.querySelector('[aria-expanded]');
+            if (trigger && trigger.getAttribute('aria-expanded') !== 'true') return;
+
+            ref.invokeMethodAsync('CloseOverlay').catch(function () { /* composant libéré entre-temps */ });
+        };
+
         rootEl._uiHandleOverlayOutsideClick = function (event) {
-            if (!rootEl.contains(event.target)) {
-                dotNetRef.invokeMethodAsync('CloseOverlay');
-            }
+            if (!rootEl.contains(event.target)) closeOverlay();
         };
         rootEl._uiHandleOverlayKeydown = function (event) {
-            if (event.key === 'Escape') {
-                dotNetRef.invokeMethodAsync('CloseOverlay');
-            }
+            if (event.key === 'Escape') closeOverlay();
         };
         document.addEventListener('mousedown', rootEl._uiHandleOverlayOutsideClick);
         document.addEventListener('keydown', rootEl._uiHandleOverlayKeydown);
@@ -400,6 +411,7 @@ window.UiInterop = {
 
     teardownOverlay: function (rootEl) {
         if (!rootEl) return;
+        delete rootEl._uiOverlayDotNetRef;
         if (rootEl._uiHandleOverlayOutsideClick) {
             document.removeEventListener('mousedown', rootEl._uiHandleOverlayOutsideClick);
             delete rootEl._uiHandleOverlayOutsideClick;
