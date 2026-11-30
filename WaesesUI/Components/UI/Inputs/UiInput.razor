@@ -34,7 +34,7 @@
                type="@EffectiveType"
                class="ui-input @CssClass @(HasError ? "ui-input-error" : "") @(!string.IsNullOrEmpty(PrefixIcon) ? "ui-input-has-prefix" : "") @((!string.IsNullOrEmpty(SuffixIcon) || Clearable || Type == "password") ? "ui-input-has-suffix" : "")"
                placeholder="@Placeholder"
-               value="@CurrentValue"
+               value="@CurrentValueAsString"
                disabled="@Disabled"
                readonly="@ReadOnly"
                @oninput="HandleInput"
@@ -44,7 +44,7 @@
                maxlength="@MaxLength"
                min="@Min"
                max="@Max"
-               step="@Step"
+               step="@EffectiveStep"
                @attributes="AdditionalAttributes" />
 
         <div class="ui-input-actions" style="position: absolute; right: 0.75rem; display: flex; align-items: center; gap: 0.35rem;">
@@ -137,8 +137,39 @@
 
     private string EffectiveType => Type == "password" ? (_showPassword ? "text" : "password") : Type;
 
+    private bool IsNumberType => string.Equals(Type, "number", StringComparison.OrdinalIgnoreCase);
+
+    // Un champ number a un pas de 1 par défaut : le navigateur refuse alors 12,5.
+    // Pour un type décimal (double, decimal, float), on autorise donc toutes les décimales.
+    private string? EffectiveStep => Step ?? (IsNumberType && IsDecimalType ? "any" : null);
+
+    private static bool IsDecimalType
+    {
+        get
+        {
+            var type = Nullable.GetUnderlyingType(typeof(TValue)) ?? typeof(TValue);
+            return type == typeof(double) || type == typeof(decimal) || type == typeof(float);
+        }
+    }
+
+    // Le navigateur échange toujours la valeur d'un champ number avec un point (« 12.5 »),
+    // même quand l'utilisateur tape une virgule : on formate donc en culture invariante.
+    protected override string? FormatValueAsString(TValue? value) =>
+        IsNumberType
+            ? BindConverter.FormatValue(value, CultureInfo.InvariantCulture)?.ToString()
+            : base.FormatValueAsString(value);
+
     protected override bool TryParseValueFromString(string? value, out TValue result, [NotNullWhen(false)] out string? validationErrorMessage)
     {
+        // Champ number : le navigateur envoie « 12.5 ». Une virgule (« 12,5 ») est lue comme séparateur décimal,
+        // jamais comme séparateur de milliers (sinon la culture invariante lirait 125).
+        if (IsNumberType && BindConverter.TryConvertTo<TValue>(value?.Replace(',', '.'), CultureInfo.InvariantCulture, out var invariantValue))
+        {
+            result = invariantValue!;
+            validationErrorMessage = null;
+            return true;
+        }
+
         if (BindConverter.TryConvertTo<TValue>(value, CultureInfo.CurrentCulture, out var parsedValue))
         {
             result = parsedValue!;
