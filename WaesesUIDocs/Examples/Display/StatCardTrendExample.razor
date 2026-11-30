@@ -1,0 +1,16 @@
+@* Modèle 3 : la tendance. Trend est un pourcentage : positif = flèche montante en vert, négatif = flèche descendante en rouge.
+   TrendReversed inverse les couleurs quand une baisse est une bonne nouvelle (retards, erreurs, coûts). *@
+<div class="ui-grid ui-grid-cols-3" style="width: 100%;">
+    <UiStatCard Title="Ventes" Value="@_ventes" Format="N0" Unit="€" Trend="12.5m" TrendLabel="vs mois dernier"
+                Icon="@Icons.Material.Filled.TrendingUp" />
+    <UiStatCard Title="Retards de paiement" Value="7" Trend="-30m" TrendReversed="true" TrendLabel="vs mois dernier"
+                Icon="@Icons.Material.Filled.Schedule" />
+    <UiStatCard Title="Taux de remplissage" Value="@_taux" Format="P0" Trend="0" TrendLabel="stable sur 30 jours">
+        <UiProgress Value="82" ShowValue="false" AriaLabel="Taux de remplissage" />
+    </UiStatCard>
+</div>
+
+@code {
+    private decimal _ventes = 18430m;
+    private double _taux = 0.82;      // Format="P0" affiche 82 %
+}

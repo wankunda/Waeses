@@ -1,0 +1,11 @@
+@* Modèle 1 : la barre d'accent à gauche. Color choisit la couleur, rien d'autre à faire. *@
+<div class="ui-grid ui-grid-cols-3" style="width: 100%;">
+    <UiStatCard Title="Contrats à échéance (60 j)" Value="6" Description="à renouveler" Color="UiColor.Warning" />
+    <UiStatCard Title="Factures non reçues" Value="11" Description="2 structures en retard" Color="UiColor.Danger" />
+    <UiStatCard Title="Dossiers clôturés" Value="@_clotures" Format="N0" Description="depuis le 1er janvier" Color="UiColor.Success" />
+</div>
+
+@code {
+    // Value accepte un nombre : Format="N0" ajoute le séparateur de milliers (1 248).
+    private int _clotures = 1248;
+}

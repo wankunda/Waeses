@@ -5,6 +5,14 @@
         <DocExample Example="typeof(CardExample)" />
     </DocSection>
 
+    <DocSection Title="Cartes d'indicateur" Description="`UiStatCard` met en avant un chiffre clé (KPI) : un libellé, une grande valeur et un texte secondaire. On combine librement la couleur, l'icône, la tendance, l'apparence et la densité.">
+        <DocExample Title="Barre d'accent" Description="`Color` dessine la barre de gauche. `Value` accepte un nombre, formaté par `Format` (`N0`, `C`, `P1`...)." Example="typeof(StatCardAccentExample)" />
+        <DocExample Title="Avec icône" Description="`Icon` reçoit une icône de la bibliothèque, affichée dans une pastille de la couleur ; `Unit` ajoute une unité." Example="typeof(StatCardIconExample)" />
+        <DocExample Title="Avec tendance" Description="`Trend` est une évolution en pourcentage. `TrendReversed` affiche une baisse en vert. Le contenu libre se place à l'intérieur de la balise." Example="typeof(StatCardTrendExample)" />
+        <DocExample Title="Apparences" Description="`Variant` : `Outlined` (bordure), `Text` (fond teinté) ou `Filled` (fond plein)." Example="typeof(StatCardVariantsExample)" />
+        <DocExample Title="Compacte et cliquable" Description="`Dense` resserre la carte. `OnClick` en fait un bouton, `Href` un lien ; `Loading` affiche un squelette." Example="typeof(StatCardDenseExample)" />
+    </DocSection>
+
     <DocSection Title="Listes et séparateurs" Description="`UiList` répète un gabarit pour chaque élément (ou affiche `EmptyContent`) ; `UiListItem` met en forme une ligne avec un début et une fin. `UiDivider` sépare, avec un libellé facultatif.">
         <DocExample Example="typeof(ListExample)" />
     </DocSection>
@@ -19,6 +27,7 @@
 
     <DocSection Title="API">
         <ApiTable Component="typeof(UiCard)" />
+        <ApiTable Component="typeof(UiStatCard)" />
         <ApiTable Component="typeof(UiList<>)" />
         <ApiTable Component="typeof(UiListItem)" />
         <ApiTable Component="typeof(UiDivider)" />

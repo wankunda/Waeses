@@ -1,0 +1,20 @@
+@* Modèle 5 : compacte et cliquable. Dense resserre la carte ; OnClick en fait un bouton, Href un lien.
+   Loading affiche un squelette pendant le chargement. *@
+<div class="ui-grid ui-grid-cols-4" style="width: 100%;">
+    <UiStatCard Dense="true" Title="À traiter" Value="@_aTraiter" Color="UiColor.Danger" OnClick="Traiter" />
+    <UiStatCard Dense="true" Title="En cours" Value="9" Color="UiColor.Warning" Href="composants/cartes-et-listes" />
+    <UiStatCard Dense="true" Title="Terminés" Value="41" Color="UiColor.Success" />
+    <UiStatCard Dense="true" Title="Archivés" Loading="true" Color="UiColor.Neutral" />
+</div>
+<p class="docs-text">Clics sur « À traiter » : @_clics</p>
+
+@code {
+    private int _aTraiter = 3;
+    private int _clics;
+
+    private void Traiter()
+    {
+        _clics++;
+        if (_aTraiter > 0) _aTraiter--;
+    }
+}
