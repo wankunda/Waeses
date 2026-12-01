@@ -2545,6 +2545,33 @@ main article{
     padding:1rem;
 }
 
+/* Colonne de droite de UiLayout : en-tête, contenu, pied de page.
+   min-height: 100vh + article en flex: 1 = « sticky footer » : le pied de page est en bas de l'écran
+   si la page est courte, et juste après le contenu si elle est longue (il ne le recouvre jamais).
+   min-width: 0 laisse les tableaux larges défiler dans leur conteneur au lieu d'élargir la page. */
+.ui-layout-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.ui-layout-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    padding: 1rem calc(1.5rem + env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) calc(1.5rem + env(safe-area-inset-left, 0px));
+    background: var(--bg-surface);
+    border-top: 1px solid var(--border-default);
+}
+
+.ui-layout-footer-text {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
 @media (max-width: 640.98px) {
 
     .page > main > header {
@@ -2555,6 +2582,13 @@ main article{
 @media (min-width: 641px) {
     .page {
         flex-direction: row;
+    }
+
+    /* Le menu reste collé en haut (sticky) pendant le défilement ; son conteneur s'étire sur toute
+       la hauteur de la page avec le même fond, pour que la colonne de gauche ne s'arrête jamais. */
+    .nav-menu-shell {
+        background: var(--bg-surface-secondary);
+        border-right: 1px solid var(--border-default);
     }
 
     .sidebar {

@@ -223,6 +223,19 @@ public sealed class ComponentTests : TestContext
     }
 
     [Fact]
+    public void UiLayout_place_le_pied_de_page_apres_le_contenu_sans_le_recouvrir()
+    {
+        var cut = RenderComponent<UiLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
+
+        // Le pied de page est le dernier enfant de <main>, juste après l'article :
+        // sur une page longue il vient après le contenu au lieu de flotter par-dessus.
+        var footer = cut.Find("main.ui-layout-main > footer.ui-layout-footer");
+        Assert.Equal("ARTICLE", footer.PreviousElementSibling?.TagName);
+        Assert.DoesNotContain("position-sticky", footer.ClassList);
+        Assert.Null(footer.GetAttribute("style"));
+    }
+
+    [Fact]
     public void L_en_tete_tient_compte_de_la_zone_de_la_barre_d_etat()
     {
         var cut = RenderComponent<UiSimpleLayout>();
