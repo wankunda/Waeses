@@ -3,7 +3,10 @@
 
 <div class="@CssBuilder.Default("page").Add(Class).Build()" style="@Style" @attributes="AdditionalAttributes">
     @NavMenu
-    <main class="min-h-100 d-flex flex-column">
+    @* Le pied de page est DANS <main>, après l'article : main fait au moins la hauteur de l'écran
+       et l'article prend la place libre (flex: 1), donc le pied de page reste en bas sur une page courte
+       et vient après le contenu sur une page longue, sans jamais le recouvrir. *@
+    <main class="ui-layout-main">
         <header class="d-flex justify-space-between align-center position-sticky"
                 style="background: var(--bg-surface); border-bottom: 1px solid var(--border-default); padding: calc(0.85rem + env(safe-area-inset-top, 0px)) calc(1.5rem + env(safe-area-inset-right, 0px)) 0.85rem calc(1.5rem + env(safe-area-inset-left, 0px)); top: 0; z-index: 100; backdrop-filter: blur(10px);">
             <div class="d-flex align-center justify-center gap-sm">
@@ -45,21 +48,19 @@
         <article style="flex: 1;">
             @MainBody
         </article>
+
+        @if (ShowFooter)
+        {
+            <footer class="ui-layout-footer">
+                @if (FooterText != string.Empty)
+                {
+                    <span class="ui-layout-footer-text">@FooterLabel</span>
+                }
+                @Footer
+            </footer>
+        }
     </main>
 </div>
-@if (ShowFooter)
-{
-    <footer class="position-sticky w-100 d-flex justify-center align-center p-md"
-            style="background: var(--bg-surface); border-top: 1px solid var(--border-default); bottom: 0; z-index: 1000; left: 0; right: 0; padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));">
-        @if (FooterText != string.Empty)
-        {
-            <span style="font-size: 0.85rem; color: var(--text-secondary);">
-                @FooterLabel
-            </span>
-        }
-        @Footer
-    </footer>
-}
 
 @code {
     /// <summary>Texte du badge de version dans l'en-tête. Vide ou <c>null</c> : aucun badge.</summary>
