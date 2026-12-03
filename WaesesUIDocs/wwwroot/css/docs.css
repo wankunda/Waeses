@@ -7,12 +7,12 @@
 .docs-header { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-default); }
 .docs-eyebrow { display: block; margin-bottom: .35rem; color: var(--text-secondary); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .docs-header h1 { margin: 0; font-size: clamp(1.75rem, 3vw + 1rem, 2.5rem); line-height: 1.15; }
-.docs-lead { margin: .75rem 0 0; max-width: 46rem; color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; }
+.docs-lead { margin: .75rem 0 0; max-width: 62rem; color: var(--text-secondary); font-size: 1.1rem; line-height: 1.6; }
 .docs-section { margin-top: 2.5rem; }
 .docs-section > h2 { margin: 0 0 .75rem; font-size: 1.5rem; scroll-margin-top: 5rem; }
-.docs-text { margin: 0 0 1rem; max-width: 46rem; color: var(--text-secondary); line-height: 1.65; }
+.docs-text { margin: 0 0 1rem; max-width: 62rem; color: var(--text-secondary); line-height: 1.65; text-align: justify; }
 .docs-text code, .api-table code, .docs-lead code, .docs-content li code { padding: .1rem .35rem; border-radius: var(--radius-xs); background: var(--bg-surface-secondary); color: var(--text-main); font-family: var(--font-mono); font-size: .875em; }
-.docs-content ul, .docs-content ol { max-width: 46rem; padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.7; }
+.docs-content ul, .docs-content ol { max-width: 62rem; padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.7; }
 
 /* Recherche du menu */
 .docs-search .ui-input { width: 100%; }
