@@ -31,7 +31,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public void Button_fusionne_Class_et_Style_et_les_attributs_libres()
     {
-        var cut = RenderComponent<UiButton>(p => p
+        var cut = Render<UiButton>(p => p
             .Add(c => c.Text, "Go").Add(c => c.Class, "extra").Add(c => c.Style, "margin:0")
             .AddUnmatched("data-x", "1"));
         var btn = cut.Find("button");
@@ -44,7 +44,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public void Lien_desactive_n_a_plus_de_href_et_expose_aria_disabled()
     {
-        var cut = RenderComponent<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Href, "/x").Add(c => c.Disabled, true));
+        var cut = Render<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Href, "/x").Add(c => c.Disabled, true));
         var a = cut.Find("a");
         Assert.Null(a.GetAttribute("href"));
         Assert.Equal("true", a.GetAttribute("aria-disabled"));
@@ -55,7 +55,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public void Lien_actif_garde_href_et_securise_target_blank()
     {
-        var cut = RenderComponent<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Href, "/x").Add(c => c.Target, "_blank"));
+        var cut = Render<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Href, "/x").Add(c => c.Target, "_blank"));
         var a = cut.Find("a");
         Assert.Equal("/x", a.GetAttribute("href"));
         Assert.Equal("noopener noreferrer", a.GetAttribute("rel"));
@@ -65,7 +65,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public void Button_en_chargement_est_desactive_et_aria_busy()
     {
-        var cut = RenderComponent<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Loading, true));
+        var cut = Render<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Loading, true));
         var btn = cut.Find("button");
         Assert.True(btn.HasAttribute("disabled"));
         Assert.Equal("true", btn.GetAttribute("aria-busy"));
@@ -107,7 +107,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public async Task Dialog_affiche_le_composant_et_renvoie_la_donnee_a_la_fermeture()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var service = Services.GetRequiredService<IUiDialogService>();
 
         var reference = await cut.InvokeAsync(() => service.ShowAsync<SampleDialog>("Titre", new UiDialogParameters().With("Label", "Valider")));
@@ -126,7 +126,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public async Task Dialog_annule_par_le_bouton_fermer()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var service = Services.GetRequiredService<IUiDialogService>();
         var reference = await cut.InvokeAsync(() => service.ShowAsync<SampleDialog>("T"));
         cut.WaitForAssertion(() => cut.Find(".ui-modal-close-btn"));
@@ -147,7 +147,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public async Task Le_defilement_est_deverrouille_pour_chaque_dialogue_ferme()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var service = Services.GetRequiredService<IUiDialogService>();
         var reference = await cut.InvokeAsync(() => service.ShowAsync<SampleDialog>("T"));
         cut.WaitForAssertion(() => Assert.Single(JSInterop.Invocations, i => i.Identifier == "UiInterop.lockBodyScroll"));

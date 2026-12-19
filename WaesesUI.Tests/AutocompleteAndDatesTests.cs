@@ -21,7 +21,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     private IRenderedComponent<UiAutocomplete<City, int>> RenderAutocomplete(Action<int>? onChange = null, Action<ComponentParameterCollectionBuilder<UiAutocomplete<City, int>>>? extra = null)
     {
         var current = 0;
-        return RenderComponent<UiAutocomplete<City, int>>(p =>
+        return Render<UiAutocomplete<City, int>>(p =>
         {
             p.Add(c => c.Items, Cities);
             p.Add(c => c.DisplaySelector, c => c.Name);
@@ -50,7 +50,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     [Fact]
     public void Autocomplete_avec_provider_rend_la_liste_dans_le_provider_sans_JS_de_clic_exterieur()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var cut = RenderAutocomplete();
         cut.Find("input").Focus();
 
@@ -63,7 +63,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     [Fact]
     public void Autocomplete_choisir_une_option_du_provider_met_a_jour_la_valeur_et_ferme()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var chosen = 0;
         var cut = RenderAutocomplete(v => chosen = v);
         cut.Find("input").Focus();
@@ -79,7 +79,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     [Fact]
     public async Task Autocomplete_se_ferme_via_le_provider_et_restaure_le_libelle()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var cut = RenderAutocomplete();
         cut.Find("input").Focus();
         provider.WaitForAssertion(() => provider.Find(".ui-popover-layer"));
@@ -109,7 +109,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     {
         var model = new CityModel();
         var context = new EditContext(model);
-        var cut = RenderComponent<UiAutocomplete<City, int>>(p => p
+        var cut = Render<UiAutocomplete<City, int>>(p => p
             .Add(c => c.Items, Cities)
             .Add(c => c.DisplaySelector, c => c.Name)
             .Add(c => c.ValueSelector, c => c.Id)
@@ -134,7 +134,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     {
         var model = new CityModel();
         var context = new EditContext(model);
-        var cut = RenderComponent<UiDatePicker>(p => p
+        var cut = Render<UiDatePicker>(p => p
             .Add(c => c.Value, model.Date)
             .Add(c => c.ValueExpression, () => model.Date)
             .Add(c => c.Validation, d => d is null ? "Date requise" : null)
@@ -153,7 +153,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     public void DateTimePicker_affiche_l_erreur_via_la_base_commune()
     {
         DateTime? value = null;
-        var cut = RenderComponent<UiDateTimePicker>(p => p
+        var cut = Render<UiDateTimePicker>(p => p
             .Add(c => c.ValueExpression, () => value)
             .Add(c => c.ErrorMessage, "Date invalide"));
 
@@ -167,7 +167,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     [Fact]
     public void DateRange_signale_une_plage_inversee_via_aria()
     {
-        var cut = RenderComponent<UiDateRangePicker>(p => p
+        var cut = Render<UiDateRangePicker>(p => p
             .Add(c => c.Id, "range")
             .Add(c => c.Start, new DateTime(2026, 5, 10))
             .Add(c => c.End, new DateTime(2026, 5, 1)));
@@ -180,7 +180,7 @@ public sealed class AutocompleteAndDatesTests : TestContext
     [Fact]
     public void TagInput_relie_son_message_d_erreur_au_champ()
     {
-        var cut = RenderComponent<UiTagInput>(p => p.Add(c => c.Id, "tags").Add(c => c.ErrorMessage, "Au moins une étiquette"));
+        var cut = Render<UiTagInput>(p => p.Add(c => c.Id, "tags").Add(c => c.ErrorMessage, "Au moins une étiquette"));
 
         var input = cut.Find("#tags");
         Assert.Equal("true", input.GetAttribute("aria-invalid"));

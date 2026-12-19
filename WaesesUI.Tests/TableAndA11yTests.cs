@@ -48,7 +48,7 @@ public sealed class TableAndA11yTests : TestContext
     };
 
     private IRenderedComponent<UiTable<Person>> RenderTable(Action<ComponentParameterCollectionBuilder<UiTable<Person>>>? extra = null, bool paginated = false) =>
-        RenderComponent<UiTable<Person>>(p =>
+        Render<UiTable<Person>>(p =>
         {
             p.Add(c => c.Items, People);
             p.Add(c => c.HeaderContent, Header());
@@ -162,7 +162,7 @@ public sealed class TableAndA11yTests : TestContext
             return Task.FromResult(new UiTableData<Person>(People.Take(2).ToList(), 40));
         }
 
-        var cut = RenderComponent<UiTable<Person>>(p => p
+        var cut = Render<UiTable<Person>>(p => p
             .Add(c => c.ServerData, Load)
             .Add(c => c.HeaderContent, Header())
             .Add(c => c.RowTemplate, Row)
@@ -184,7 +184,7 @@ public sealed class TableAndA11yTests : TestContext
     [Fact]
     public void ServerData_en_erreur_affiche_l_etat_d_erreur()
     {
-        var cut = RenderComponent<UiTable<Person>>(p => p
+        var cut = Render<UiTable<Person>>(p => p
             .Add(c => c.ServerData, (UiTableState _, CancellationToken __) => Task.FromException<UiTableData<Person>>(new InvalidOperationException("boom")))
             .Add(c => c.HeaderContent, Header())
             .Add(c => c.RowTemplate, Row));
@@ -200,7 +200,7 @@ public sealed class TableAndA11yTests : TestContext
         Task<UiTableData<Person>> Load(UiTableState _, CancellationToken __) =>
             ++calls == 1 ? first.Task : Task.FromResult(new UiTableData<Person>(new[] { People[3] }, 1));
 
-        var cut = RenderComponent<UiTable<Person>>(p => p
+        var cut = Render<UiTable<Person>>(p => p
             .Add(c => c.ServerData, Load)
             .Add(c => c.HeaderContent, Header())
             .Add(c => c.RowTemplate, Row));
@@ -228,7 +228,7 @@ public sealed class TableAndA11yTests : TestContext
     [Fact]
     public void Onglets_exposent_tablist_tab_tabpanel_et_roving_tabindex()
     {
-        var cut = RenderComponent<UiTabs>(p => p.Add(c => c.ChildContent, Tabs()).Add(c => c.AriaLabel, "Sections"));
+        var cut = Render<UiTabs>(p => p.Add(c => c.ChildContent, Tabs()).Add(c => c.AriaLabel, "Sections"));
 
         Assert.Equal("tablist", cut.Find(".ui-tab-nav").GetAttribute("role"));
         var tabs = cut.FindAll("[role=tab]");
@@ -245,7 +245,7 @@ public sealed class TableAndA11yTests : TestContext
     [Fact]
     public void Onglets_fleche_droite_saute_les_onglets_desactives_et_focalise()
     {
-        var cut = RenderComponent<UiTabs>(p => p.Add(c => c.ChildContent, Tabs()));
+        var cut = Render<UiTabs>(p => p.Add(c => c.ChildContent, Tabs()));
 
         cut.FindAll("[role=tab]")[0].KeyDown(new KeyboardEventArgs { Key = "ArrowRight" });
 
@@ -260,7 +260,7 @@ public sealed class TableAndA11yTests : TestContext
     [Fact]
     public void Accordeon_utilise_un_bouton_avec_aria_expanded_et_une_region()
     {
-        var cut = RenderComponent<UiAccordionItem>(p => p
+        var cut = Render<UiAccordionItem>(p => p
             .Add(c => c.Title, "Titre")
             .Add(c => c.ChildContent, b => b.AddContent(0, "corps")));
 
@@ -278,7 +278,7 @@ public sealed class TableAndA11yTests : TestContext
     }
 
     private IRenderedComponent<UiRadioGroup<string>> RenderRadios(string? value, Action<string?>? onChange = null) =>
-        RenderComponent<UiRadioGroup<string>>(p => p
+        Render<UiRadioGroup<string>>(p => p
             .Add(c => c.Label, "Choix")
             .Add(c => c.Value, value)
             .Add(c => c.ValueChanged, EventCallback.Factory.Create<string?>(this, v => onChange?.Invoke(v)))
@@ -325,15 +325,15 @@ public sealed class TableAndA11yTests : TestContext
     [Fact]
     public void Progression_et_spinner_et_tooltip_exposent_leurs_roles()
     {
-        var progress = RenderComponent<UiProgress>(p => p.Add(c => c.Value, 42.5).Add(c => c.Label, "Envoi"));
+        var progress = Render<UiProgress>(p => p.Add(c => c.Value, 42.5).Add(c => c.Label, "Envoi"));
         var bar = progress.Find("[role=progressbar]");
         Assert.Equal("42.5", bar.GetAttribute("aria-valuenow"));
         Assert.Equal("Envoi", bar.GetAttribute("aria-label"));
 
-        var spinner = RenderComponent<UiSpinner>();
+        var spinner = Render<UiSpinner>();
         Assert.Equal("status", spinner.Find("[role=status]").GetAttribute("role"));
 
-        var tooltip = RenderComponent<UiTooltip>(p => p.Add(c => c.Text, "Aide"));
+        var tooltip = Render<UiTooltip>(p => p.Add(c => c.Text, "Aide"));
         var tip = tooltip.Find("[role=tooltip]");
         Assert.Equal(tip.Id, tooltip.Find(".ui-tooltip-wrapper").GetAttribute("aria-describedby"));
     }

@@ -59,7 +59,7 @@ public sealed class DataGridTests : TestContext
 
     private IRenderedComponent<UiDataGrid<Person>> RenderGrid(Action<ComponentParameterCollectionBuilder<UiDataGrid<Person>>>? extra = null, RenderFragment? columns = null, bool paginated = false)
     {
-        var cut = RenderComponent<UiDataGrid<Person>>(p =>
+        var cut = Render<UiDataGrid<Person>>(p =>
         {
             p.Add(c => c.Items, People);
             p.Add(c => c.Columns, columns ?? Columns());
@@ -279,7 +279,7 @@ public sealed class DataGridTests : TestContext
 
     // ---------- Serveur ----------
     private IRenderedComponent<UiDataGrid<Person>> RenderServerGrid(Func<UiGridState, CancellationToken, Task<UiGridData<Person>>> load) =>
-        RenderComponent<UiDataGrid<Person>>(p => p
+        Render<UiDataGrid<Person>>(p => p
             .Add(c => c.ServerData, load)
             .Add(c => c.Columns, Columns())
             .Add(c => c.PageSize, 2)
@@ -332,7 +332,7 @@ public sealed class DataGridTests : TestContext
     // ---------- Édition ----------
     private IRenderedComponent<UiDataGrid<Row>> RenderEditableGrid(List<Row> rows, Action<UiRowEdit<Row>>? onCommit = null, Action<Row>? onCancel = null)
     {
-        var cut = RenderComponent<UiDataGrid<Row>>(p => p
+        var cut = Render<UiDataGrid<Row>>(p => p
             .Add(c => c.Items, rows)
             .Add(c => c.Paginated, false)
             .Add(c => c.EditMode, UiGridEditMode.Row)
@@ -410,10 +410,10 @@ public sealed class DataGridTests : TestContext
     [Fact]
     public void Etats_vide_et_chargement()
     {
-        var empty = RenderComponent<UiDataGrid<Person>>(p => p.Add(c => c.Items, Array.Empty<Person>()).Add(c => c.Columns, Columns()).Add(c => c.EmptyText, "Rien ici"));
+        var empty = Render<UiDataGrid<Person>>(p => p.Add(c => c.Items, Array.Empty<Person>()).Add(c => c.Columns, Columns()).Add(c => c.EmptyText, "Rien ici"));
         empty.WaitForAssertion(() => Assert.Contains("Rien ici", empty.Markup));
 
-        var loading = RenderComponent<UiDataGrid<Person>>(p => p.Add(c => c.Items, People).Add(c => c.Columns, Columns()).Add(c => c.IsLoading, true));
+        var loading = Render<UiDataGrid<Person>>(p => p.Add(c => c.Items, People).Add(c => c.Columns, Columns()).Add(c => c.IsLoading, true));
         loading.WaitForAssertion(() => Assert.Equal("true", loading.Find("table").GetAttribute("aria-busy")));
     }
 }

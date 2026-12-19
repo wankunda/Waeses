@@ -18,7 +18,7 @@ public sealed class ColorVariantTests : TestContext
     [Fact]
     public void Bouton_sans_Color_ni_Appearance_garde_les_classes_historiques()
     {
-        var cut = RenderComponent<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Variant, UiButtonVariant.Danger));
+        var cut = Render<UiButton>(p => p.Add(c => c.Text, "Go").Add(c => c.Variant, UiButtonVariant.Danger));
         var classes = Classes(cut.Find("button"));
 
         Assert.Contains("ui-btn-danger", classes);
@@ -33,7 +33,7 @@ public sealed class ColorVariantTests : TestContext
     [InlineData(UiColor.Neutral, UiVariant.Filled, "ui-color-neutral", "ui-btn-filled")]
     public void Color_et_Appearance_se_combinent_et_remplacent_Variant(UiColor? color, UiVariant? appearance, string colorClass, string appearanceClass)
     {
-        var cut = RenderComponent<UiButton>(p => p
+        var cut = Render<UiButton>(p => p
             .Add(c => c.Text, "Go")
             .Add(c => c.Variant, UiButtonVariant.Danger)
             .Add(c => c.Color, color)
@@ -49,7 +49,7 @@ public sealed class ColorVariantTests : TestContext
     [Fact]
     public void FullWidth_et_EndIcon()
     {
-        var cut = RenderComponent<UiButton>(p => p
+        var cut = Render<UiButton>(p => p
             .Add(c => c.Text, "Suivant")
             .Add(c => c.EndIcon, "→")
             .Add(c => c.Icon, "←")
@@ -65,17 +65,17 @@ public sealed class ColorVariantTests : TestContext
     [Fact]
     public void Lien_et_bouton_icone_acceptent_aussi_Color_et_Appearance()
     {
-        var link = RenderComponent<UiButton>(p => p.Add(c => c.Text, "Lien").Add(c => c.Href, "/x").Add(c => c.Color, UiColor.Info));
+        var link = Render<UiButton>(p => p.Add(c => c.Text, "Lien").Add(c => c.Href, "/x").Add(c => c.Color, UiColor.Info));
         Assert.Contains("ui-color-info", Classes(link.Find("a")));
 
-        var fab = RenderComponent<UiButtonIcon>(p => p.Add(c => c.Icon, "+").Add(c => c.Color, UiColor.Danger).Add(c => c.Appearance, UiVariant.Outlined));
+        var fab = Render<UiButtonIcon>(p => p.Add(c => c.Icon, "+").Add(c => c.Color, UiColor.Danger).Add(c => c.Appearance, UiVariant.Outlined));
         var classes = Classes(fab.Find("button"));
         Assert.Contains("ui-btn-fab", classes);
         Assert.Contains("ui-color-danger", classes);
         Assert.Contains("ui-btn-outlined", classes);
         Assert.DoesNotContain("ui-btn-primary", classes);
 
-        var legacy = RenderComponent<UiButtonIcon>(p => p.Add(c => c.Icon, "+"));
+        var legacy = Render<UiButtonIcon>(p => p.Add(c => c.Icon, "+"));
         Assert.Contains("ui-btn-primary", Classes(legacy.Find("button")));
     }
 
@@ -83,7 +83,7 @@ public sealed class ColorVariantTests : TestContext
     private IRenderedComponent<UiInput<string?>> RenderInput(UiVariant? variant = null, UiColor? color = null)
     {
         string? value = null;
-        return RenderComponent<UiInput<string?>>(p => p
+        return Render<UiInput<string?>>(p => p
             .Add(c => c.ValueExpression, () => value)
             .Add(c => c.Variant, variant)
             .Add(c => c.Color, color)
@@ -119,13 +119,13 @@ public sealed class ColorVariantTests : TestContext
     {
         string? text = null;
         DateTime? date = null;
-        var area = RenderComponent<UiTextArea<string?>>(p => p.Add(c => c.ValueExpression, () => text).Add(c => c.Variant, UiVariant.Text));
+        var area = Render<UiTextArea<string?>>(p => p.Add(c => c.ValueExpression, () => text).Add(c => c.Variant, UiVariant.Text));
         Assert.Contains("ui-field-text", Classes(area.Find(".ui-form-group")));
 
-        var picker = RenderComponent<UiDatePicker>(p => p.Add(c => c.ValueExpression, () => date).Add(c => c.Color, UiColor.Success));
+        var picker = Render<UiDatePicker>(p => p.Add(c => c.ValueExpression, () => date).Add(c => c.Color, UiColor.Success));
         Assert.Contains("ui-color-success", Classes(picker.Find(".ui-form-group")));
 
-        var select = RenderComponent<UiSelect<string?>>(p => p.Add(c => c.ValueExpression, () => text).Add(c => c.Variant, UiVariant.Filled));
+        var select = Render<UiSelect<string?>>(p => p.Add(c => c.ValueExpression, () => text).Add(c => c.Variant, UiVariant.Filled));
         Assert.Contains("ui-field-filled", Classes(select.Find(".ui-form-group")));
     }
 
@@ -133,7 +133,7 @@ public sealed class ColorVariantTests : TestContext
     public void Combobox_transmet_l_apparence_a_son_conteneur()
     {
         var current = 0;
-        var cut = RenderComponent<UiCombobox<string, int>>(p => p
+        var cut = Render<UiCombobox<string, int>>(p => p
             .Add(c => c.Items, new[] { "a" })
             .Add(c => c.DisplaySelector, s => s)
             .Add(c => c.ValueSelector, s => 1)

@@ -25,7 +25,7 @@ public sealed class NavMenuGroupsTests : TestContext
     [Fact]
     public void Les_liens_d_un_groupe_sont_sous_son_titre_et_les_liens_sans_groupe_restent_simples()
     {
-        var cut = RenderComponent<UiNavMenu>(p => p.Add(c => c.NavigationItems, Items));
+        var cut = Render<UiNavMenu>(p => p.Add(c => c.NavigationItems, Items));
 
         var groups = cut.FindAll(".nav-group");
         Assert.Equal(2, groups.Count);
@@ -45,7 +45,7 @@ public sealed class NavMenuGroupsTests : TestContext
     [Fact]
     public void CollapsibleGroups_rend_tous_les_groupes_repliables()
     {
-        var cut = RenderComponent<UiNavMenu>(p => p.Add(c => c.NavigationItems, Items).Add(c => c.CollapsibleGroups, true));
+        var cut = Render<UiNavMenu>(p => p.Add(c => c.NavigationItems, Items).Add(c => c.CollapsibleGroups, true));
 
         var toggle = cut.FindAll(".nav-group-toggle")[1];
         Assert.Equal("true", toggle.GetAttribute("aria-expanded"));
@@ -65,7 +65,7 @@ public sealed class NavMenuGroupsTests : TestContext
     [Fact]
     public void Groups_permet_de_meler_groupes_fixes_et_repliables()
     {
-        var cut = RenderComponent<UiNavMenu>(p => p
+        var cut = Render<UiNavMenu>(p => p
             .Add(c => c.NavigationItems, Items)
             .Add(c => c.Groups, new[] { new NavigationGroup("Gestion") { Collapsible = true, InitiallyCollapsed = true } }));
 
@@ -78,7 +78,7 @@ public sealed class NavMenuGroupsTests : TestContext
     [Fact]
     public void Un_groupe_peut_rester_fixe_quand_les_autres_sont_repliables()
     {
-        var cut = RenderComponent<UiNavMenu>(p => p
+        var cut = Render<UiNavMenu>(p => p
             .Add(c => c.NavigationItems, Items)
             .Add(c => c.CollapsibleGroups, true)
             .Add(c => c.Groups, new[] { new NavigationGroup("Général") { Collapsible = false } }));
@@ -94,7 +94,7 @@ public sealed class NavMenuGroupsTests : TestContext
         var navigation = Services.GetRequiredService<NavigationManager>();
         navigation.NavigateTo("factures/2024");
 
-        var cut = RenderComponent<UiNavMenu>(p => p
+        var cut = Render<UiNavMenu>(p => p
             .Add(c => c.NavigationItems, Items)
             .Add(c => c.Groups, new[]
             {
@@ -114,7 +114,7 @@ public sealed class NavMenuGroupsTests : TestContext
     [Fact]
     public void Cliquer_sur_un_titre_de_groupe_ne_referme_pas_le_tiroir()
     {
-        var cut = RenderComponent<UiNavMenu>(p => p
+        var cut = Render<UiNavMenu>(p => p
             .Add(c => c.NavigationItems, Items)
             .Add(c => c.CollapsibleGroups, true)
             .Add(c => c.IsOpen, true));

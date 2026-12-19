@@ -20,8 +20,8 @@ public sealed class AriaBooleanTests : TestContext
     public void Case_a_cocher_et_interrupteur_exposent_aria_checked_coche_ou_non()
     {
         var value = false;
-        var box = RenderComponent<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => value).Add(c => c.Label, "A"));
-        var toggle = RenderComponent<UiSwitch>(p => p.Add(c => c.ValueExpression, () => value).Add(c => c.Label, "B"));
+        var box = Render<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => value).Add(c => c.Label, "A"));
+        var toggle = Render<UiSwitch>(p => p.Add(c => c.ValueExpression, () => value).Add(c => c.Label, "B"));
 
         Assert.Equal("false", box.Find("[role=checkbox]").GetAttribute("aria-checked"));
         Assert.Equal("false", toggle.Find("[role=switch]").GetAttribute("aria-checked"));
@@ -36,7 +36,7 @@ public sealed class AriaBooleanTests : TestContext
     [Fact]
     public void Le_declencheur_du_popover_expose_aria_expanded_ferme_et_ouvert()
     {
-        var cut = RenderComponent<UiPopover>(p => p.Add(c => c.Trigger, b => b.AddContent(0, "x")));
+        var cut = Render<UiPopover>(p => p.Add(c => c.Trigger, b => b.AddContent(0, "x")));
 
         Assert.Equal("false", cut.Find(".ui-popover-trigger").GetAttribute("aria-expanded"));
         cut.Find(".ui-popover-trigger").Click();
@@ -46,7 +46,7 @@ public sealed class AriaBooleanTests : TestContext
     [Fact]
     public void Le_bouton_du_menu_de_navigation_expose_aria_expanded()
     {
-        var cut = RenderComponent<UiNavMenu>(p => p.Add(c => c.NavigationItems, new[] { new NavigationItem { Text = "A", Href = "a" } }));
+        var cut = Render<UiNavMenu>(p => p.Add(c => c.NavigationItems, new[] { new NavigationItem { Text = "A", Href = "a" } }));
 
         var toggler = cut.Find("button.navbar-toggler");
         Assert.Equal("false", toggler.GetAttribute("aria-expanded"));
@@ -56,7 +56,7 @@ public sealed class AriaBooleanTests : TestContext
     public void Le_bouton_afficher_le_mot_de_passe_expose_aria_pressed_dans_les_deux_etats()
     {
         string? value = null;
-        var cut = RenderComponent<UiInput<string?>>(p => p.Add(c => c.ValueExpression, () => value).Add(c => c.Type, "password"));
+        var cut = Render<UiInput<string?>>(p => p.Add(c => c.ValueExpression, () => value).Add(c => c.Type, "password"));
 
         Assert.Equal("false", cut.Find("button[aria-pressed]").GetAttribute("aria-pressed"));
         cut.Find("button[aria-pressed]").Click();
@@ -69,7 +69,7 @@ public sealed class AriaBooleanTests : TestContext
     public void Les_options_du_combobox_exposent_aria_selected_vrai_ou_faux(int selected, string[] expected)
     {
         var current = selected;
-        var cut = RenderComponent<UiCombobox<string, int>>(p => p
+        var cut = Render<UiCombobox<string, int>>(p => p
             .Add(c => c.Items, new[] { "a", "b" })
             .Add(c => c.DisplaySelector, s => s)
             .Add(c => c.ValueSelector, s => s == "a" ? 1 : 2)
@@ -84,7 +84,7 @@ public sealed class AriaBooleanTests : TestContext
     [Fact]
     public void Le_bloc_de_code_est_atteignable_au_clavier_et_nomme()
     {
-        var cut = RenderComponent<UiCodeBlock>(p => p.Add(c => c.Code, "x = 1").Add(c => c.Language, "csharp"));
+        var cut = Render<UiCodeBlock>(p => p.Add(c => c.Code, "x = 1").Add(c => c.Language, "csharp"));
 
         var pre = cut.Find("pre");
         Assert.Equal("0", pre.GetAttribute("tabindex"));

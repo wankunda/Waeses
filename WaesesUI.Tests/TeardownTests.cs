@@ -38,7 +38,7 @@ public sealed class TeardownTests : TestContext
     [MemberData(nameof(Failures))]
     public async Task UiThemeProvider_se_libere_sans_erreur(Exception failure)
     {
-        var cut = RenderComponent<UiThemeProvider>();
+        var cut = Render<UiThemeProvider>();
         FailOn("UiInterop.clearGlobalTheme", failure);
 
         await AssertDisposeDoesNotThrowAsync(cut.Instance);
@@ -48,7 +48,7 @@ public sealed class TeardownTests : TestContext
     [MemberData(nameof(Failures))]
     public async Task UiPopover_se_libere_sans_erreur(Exception failure)
     {
-        var cut = RenderComponent<UiPopover>(p => p.Add(c => c.ChildContent, b => b.AddContent(0, "x")));
+        var cut = Render<UiPopover>(p => p.Add(c => c.ChildContent, b => b.AddContent(0, "x")));
         FailOn("UiInterop.teardownOverlay", failure);
 
         await AssertDisposeDoesNotThrowAsync(cut.Instance);
@@ -59,7 +59,7 @@ public sealed class TeardownTests : TestContext
     public async Task UiAutocomplete_se_libere_sans_erreur(Exception failure)
     {
         var current = 0;
-        var cut = RenderComponent<UiAutocomplete<string, int>>(p => p
+        var cut = Render<UiAutocomplete<string, int>>(p => p
             .Add(c => c.Items, new[] { "a" })
             .Add(c => c.DisplaySelector, s => s)
             .Add(c => c.ValueSelector, s => 1)
@@ -73,7 +73,7 @@ public sealed class TeardownTests : TestContext
     [MemberData(nameof(Failures))]
     public async Task UiMenu_se_libere_sans_erreur(Exception failure)
     {
-        var cut = RenderComponent<UiMenu>(p => p.Add(c => c.ChildContent, b => b.AddContent(0, "x")));
+        var cut = Render<UiMenu>(p => p.Add(c => c.ChildContent, b => b.AddContent(0, "x")));
         FailOn("UiInterop.teardownMenu", failure);
 
         await AssertDisposeDoesNotThrowAsync(cut.Instance);

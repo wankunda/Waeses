@@ -175,7 +175,7 @@ public sealed class ThemeDefinitionTests : TestContext
     public void Le_provider_rend_la_feuille_de_style_de_la_definition()
     {
         Services.AddWaesesUIServices();
-        var cut = RenderComponent<UiThemeProvider>(p => p.Add(c => c.Definition, new UiThemeDefinition { Light = { Primary = "#0d9488" } }));
+        var cut = Render<UiThemeProvider>(p => p.Add(c => c.Definition, new UiThemeDefinition { Light = { Primary = "#0d9488" } }));
 
         Assert.Contains("--primary:#0d9488", cut.Find("style[data-ui-theme]").InnerHtml);
     }
@@ -184,7 +184,7 @@ public sealed class ThemeDefinitionTests : TestContext
     public void Le_provider_utilise_le_theme_des_options_quand_aucune_definition_n_est_passee()
     {
         Services.AddWaesesUIServices(o => o.Theme = new UiThemeDefinition { Dark = { Primary = "#2dd4bf" } });
-        var cut = RenderComponent<UiThemeProvider>();
+        var cut = Render<UiThemeProvider>();
 
         Assert.Contains("--primary:#2dd4bf", cut.Find("style[data-ui-theme]").InnerHtml);
     }
@@ -193,7 +193,7 @@ public sealed class ThemeDefinitionTests : TestContext
     public void Sans_theme_le_provider_ne_rend_aucun_style_et_garde_les_palettes_historiques()
     {
         Services.AddWaesesUIServices();
-        var cut = RenderComponent<UiThemeProvider>();
+        var cut = Render<UiThemeProvider>();
 
         Assert.Empty(cut.FindAll("style"));
         cut.WaitForAssertion(() =>
@@ -208,7 +208,7 @@ public sealed class ThemeDefinitionTests : TestContext
     public void Avec_une_definition_les_palettes_en_ligne_ne_sont_pas_envoyees()
     {
         Services.AddWaesesUIServices();
-        RenderComponent<UiThemeProvider>(p => p.Add(c => c.Definition, new UiThemeDefinition { Light = { Primary = "#0d9488" } }));
+        Render<UiThemeProvider>(p => p.Add(c => c.Definition, new UiThemeDefinition { Light = { Primary = "#0d9488" } }));
 
         var call = Assert.Single(JSInterop.Invocations, i => i.Identifier == "UiInterop.applyGlobalTheme");
         Assert.Empty(Assert.IsType<Dictionary<string, string>>(call.Arguments[2]));
@@ -218,7 +218,7 @@ public sealed class ThemeDefinitionTests : TestContext
     public void Une_valeur_invalide_dans_le_theme_echoue_au_rendu_avec_un_message_clair()
     {
         Services.AddWaesesUIServices();
-        var ex = Assert.ThrowsAny<Exception>(() => RenderComponent<UiThemeProvider>(p => p
+        var ex = Assert.ThrowsAny<Exception>(() => Render<UiThemeProvider>(p => p
             .Add(c => c.Definition, new UiThemeDefinition { Light = { Primary = "red; x" } })));
 
         Assert.Contains("--primary", ex.ToString());

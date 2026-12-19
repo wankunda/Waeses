@@ -160,7 +160,7 @@ public sealed class DocsInfrastructureTests : TestContext
     [Fact]
     public void ApiTable_rend_les_groupes_et_la_note_des_parametres_communs()
     {
-        var cut = RenderComponent<ApiTable>(p => p.Add(c => c.Component, typeof(UiButton)));
+        var cut = Render<ApiTable>(p => p.Add(c => c.Component, typeof(UiButton)));
 
         var captions = cut.FindAll("caption").Select(c => c.TextContent.Trim()).ToArray();
         Assert.Equal(new[] { "Paramètres", "Contenu", "Événements" }, captions);
@@ -172,7 +172,7 @@ public sealed class DocsInfrastructureTests : TestContext
     [Fact]
     public void DocText_transforme_les_accents_graves_en_code()
     {
-        var cut = RenderComponent<DocText>(p => p.Add(c => c.Text, "Utilisez `Color` pour changer `UiColor`."));
+        var cut = Render<DocText>(p => p.Add(c => c.Text, "Utilisez `Color` pour changer `UiColor`."));
 
         Assert.Equal(new[] { "Color", "UiColor" }, cut.FindAll("code").Select(c => c.TextContent).ToArray());
         Assert.Equal("Utilisez Color pour changer UiColor.", cut.Markup.Replace("<code>", "").Replace("</code>", ""));

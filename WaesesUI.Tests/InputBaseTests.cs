@@ -20,7 +20,7 @@ public sealed class InputBaseTests : TestContext
     }
 
     private IRenderedComponent<UiInput<string?>> RenderInput(Model model, Action<ComponentParameterCollectionBuilder<UiInput<string?>>>? extra = null, EditContext? context = null, Action<string?>? onChange = null) =>
-        RenderComponent<UiInput<string?>>(p =>
+        Render<UiInput<string?>>(p =>
         {
             p.Add(c => c.Value, model.Name);
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<string?>(this, v => { model.Name = v; onChange?.Invoke(v); }));
@@ -37,9 +37,9 @@ public sealed class InputBaseTests : TestContext
         Assert.StartsWith("input-", RenderInput(model).Find("input").Id);
         Assert.Equal("mon-id", RenderInput(model, p => p.Add(c => c.Id, "mon-id")).Find("input").Id);
 
-        var select = RenderComponent<UiSelect<string?>>(p => p.Add(c => c.ValueExpression, () => model.Name));
+        var select = Render<UiSelect<string?>>(p => p.Add(c => c.ValueExpression, () => model.Name));
         Assert.StartsWith("select-", select.Find("select").Id);
-        var area = RenderComponent<UiTextArea<string?>>(p => p.Add(c => c.ValueExpression, () => model.Name));
+        var area = Render<UiTextArea<string?>>(p => p.Add(c => c.ValueExpression, () => model.Name));
         Assert.StartsWith("textarea-", area.Find("textarea").Id);
     }
 
@@ -136,12 +136,12 @@ public sealed class InputBaseTests : TestContext
         var model = new Model();
         var context = new EditContext(model);
 
-        var area = RenderComponent<UiTextArea<string?>>(p => p
+        var area = Render<UiTextArea<string?>>(p => p
             .Add(c => c.Value, model.Name)
             .Add(c => c.ValueExpression, () => model.Name)
             .Add(c => c.Validation, NotEmpty)
             .AddCascadingValue(context));
-        var box = RenderComponent<UiCheckbox>(p => p
+        var box = Render<UiCheckbox>(p => p
             .Add(c => c.Value, model.Accept)
             .Add(c => c.ValueExpression, () => model.Accept)
             .Add(c => c.Validation, v => v ? null : "À accepter")
@@ -203,18 +203,18 @@ public sealed class InputBaseTests : TestContext
         TimeSpan? time = null;
         double level = 0;
         bool on = false;
-        var picker = RenderComponent<UiTimePicker>(p => p
+        var picker = Render<UiTimePicker>(p => p
             .Add(c => c.ValueExpression, () => time)
             .Add(c => c.ErrorMessage, "Heure invalide")
             .Add(c => c.Class, "extra")
             .Add(c => c.Style, "margin:1px"));
         Assert.Contains("Heure invalide", picker.Markup);
 
-        var slider = RenderComponent<UiSlider>(p => p.Add(c => c.ValueExpression, () => level).Add(c => c.ErrorMessage, "Hors plage").Add(c => c.Style, "margin:2px"));
+        var slider = Render<UiSlider>(p => p.Add(c => c.ValueExpression, () => level).Add(c => c.ErrorMessage, "Hors plage").Add(c => c.Style, "margin:2px"));
         Assert.Contains("Hors plage", slider.Markup);
         Assert.Contains("margin:2px", slider.Markup);
 
-        var sw = RenderComponent<UiSwitch>(p => p.Add(c => c.ValueExpression, () => on).Add(c => c.ErrorMessage, "Requis"));
+        var sw = Render<UiSwitch>(p => p.Add(c => c.ValueExpression, () => on).Add(c => c.ErrorMessage, "Requis"));
         Assert.Contains("Requis", sw.Markup);
     }
 }

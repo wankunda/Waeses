@@ -78,7 +78,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task ShowAsync_par_type_refuse_un_type_qui_n_est_pas_un_composant()
     {
-        RenderComponent<UiDialogProvider>();
+        Render<UiDialogProvider>();
         await Assert.ThrowsAsync<ArgumentException>(() => Service.ShowAsync(typeof(string)));
     }
 
@@ -86,7 +86,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task UiDialog_dessine_en_tete_contenu_et_actions_et_le_provider_n_ajoute_pas_son_en_tete()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var reference = await cut.InvokeAsync(() => Service.ShowAsync(typeof(LayoutDialog), "Titre simple", new UiDialogParameters<LayoutDialog>().Add(x => x.Label, "Texte")));
 
         cut.WaitForAssertion(() => cut.Find(".custom-title"));
@@ -106,7 +106,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task Le_composant_change_les_options_et_le_titre_du_dialogue_ouvert()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("Avant"));
         cut.WaitForAssertion(() => cut.Find(".ui-modal-box"));
 
@@ -123,7 +123,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task Les_reglages_du_provider_servent_de_valeurs_par_defaut_et_les_options_les_remplacent()
     {
-        var cut = RenderComponent<UiDialogProvider>(p => p
+        var cut = Render<UiDialogProvider>(p => p
             .Add(c => c.Position, UiDialogPosition.TopCenter)
             .Add(c => c.BackdropClass, "flou")
             .Add(c => c.ShowCloseButton, false));
@@ -143,7 +143,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task Plein_ecran_sans_largeur_maximale_et_sans_en_tete()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("Titre", options: new UiDialogOptions { FullScreen = true, NoHeader = true, Class = "ma-boite" }));
 
         cut.WaitForAssertion(() => cut.Find(".ui-modal-box"));
@@ -158,7 +158,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task Le_clic_sur_le_fond_ne_ferme_pas_quand_l_option_est_desactivee()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var reference = await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("T", options: new UiDialogOptions { CloseOnBackdropClick = false }));
         cut.WaitForAssertion(() => cut.Find(".ui-modal-backdrop"));
 
@@ -172,7 +172,7 @@ public sealed class DialogServiceTests : TestContext
     public async Task OnBackdropClick_remplace_la_fermeture_automatique()
     {
         var clicks = 0;
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var parameters = new UiDialogParameters<LayoutDialog>().Add(x => x.OnBackdrop, EventCallback.Factory.Create(this, () => clicks++));
         var reference = await cut.InvokeAsync(() => Service.ShowAsync<LayoutDialog>("T", parameters));
         cut.WaitForAssertion(() => cut.Find(".custom-title"));
@@ -186,7 +186,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task Le_focus_initial_est_transmis_au_javascript()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("T", options: new UiDialogOptions { DefaultFocus = UiDefaultFocus.LastChild }));
 
         cut.WaitForAssertion(() => Assert.Single(JSInterop.Invocations, i => i.Identifier == "UiInterop.setupModal"));
@@ -198,7 +198,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task CancelAll_annule_tous_les_dialogues_ouverts()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var first = await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("1"));
         var second = await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("2"));
         cut.WaitForAssertion(() => Assert.Equal(2, cut.FindAll(".ui-modal-box").Count));
@@ -213,7 +213,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task Close_du_service_ferme_le_dialogue_avec_le_resultat()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var reference = await cut.InvokeAsync(() => Service.ShowAsync<EmptyDialog>("T"));
 
         await cut.InvokeAsync(() => Service.Close(reference, UiDialogResult.Ok("fini")));
@@ -227,7 +227,7 @@ public sealed class DialogServiceTests : TestContext
     [InlineData(0, null)]   // Annuler
     public async Task ShowMessageBoxAsync_renvoie_oui_non_ou_null(int button, bool? expected)
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var task = cut.InvokeAsync(() => Service.ShowMessageBoxAsync("Quitter ?", "Enregistrer avant ?", "Oui", "Non", "Annuler"));
 
         cut.WaitForAssertion(() => Assert.Equal(3, cut.FindAll(".ui-modal-footer button").Count));
@@ -240,7 +240,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public async Task ShowMessageBoxAsync_sans_texte_n_affiche_que_le_bouton_OK()
     {
-        var cut = RenderComponent<UiDialogProvider>();
+        var cut = Render<UiDialogProvider>();
         var task = cut.InvokeAsync(() => Service.ShowMessageBoxAsync("Info", "Terminé."));
 
         cut.WaitForAssertion(() => Assert.Single(cut.FindAll(".ui-modal-footer button")));
@@ -254,10 +254,10 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public void Le_dialogue_en_ligne_s_ouvre_avec_Visible_et_previent_la_page_a_la_fermeture()
     {
-        var provider = RenderComponent<UiDialogProvider>();
+        var provider = Render<UiDialogProvider>();
         bool? visible = null;
 
-        var inline = RenderComponent<UiDialog>(p => p
+        var inline = Render<UiDialog>(p => p
             .Add(c => c.Visible, true)
             .Add(c => c.VisibleChanged, v => visible = v)
             .Add(c => c.Title, "En ligne")
@@ -278,8 +278,8 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public void Le_dialogue_en_ligne_se_met_a_jour_et_se_ferme_quand_la_page_le_demande()
     {
-        var provider = RenderComponent<UiDialogProvider>();
-        var inline = RenderComponent<UiDialog>(p => p
+        var provider = Render<UiDialogProvider>();
+        var inline = Render<UiDialog>(p => p
             .Add(c => c.Visible, true)
             .Add(c => c.DialogContent, "<p class=\"v1\">Un</p>"));
         provider.WaitForAssertion(() => provider.Find(".v1"));
@@ -295,7 +295,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public void UiModal_accepte_position_plein_ecran_et_classe_du_fond()
     {
-        var cut = RenderComponent<UiModal>(p => p
+        var cut = Render<UiModal>(p => p
             .Add(c => c.IsOpen, true)
             .Add(c => c.Position, UiDialogPosition.TopLeft)
             .Add(c => c.FullScreen, true)
@@ -311,7 +311,7 @@ public sealed class DialogServiceTests : TestContext
     [Fact]
     public void UiModal_Xs_a_bien_une_largeur_de_320px()
     {
-        var cut = RenderComponent<UiModal>(p => p.Add(c => c.IsOpen, true).Add(c => c.Size, UiSize.Xs));
+        var cut = Render<UiModal>(p => p.Add(c => c.IsOpen, true).Add(c => c.Size, UiSize.Xs));
         Assert.Contains("max-width: 320px", cut.Find(".ui-modal-box").GetAttribute("style"));
     }
 }

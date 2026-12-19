@@ -19,7 +19,7 @@ public sealed class DropdownProviderTests : TestContext
     private IRenderedComponent<UiCombobox<City, int>> RenderCombobox(int value = 0, Action<int>? onChange = null)
     {
         var current = value;
-        return RenderComponent<UiCombobox<City, int>>(p => p
+        return Render<UiCombobox<City, int>>(p => p
             .Add(c => c.Items, Cities)
             .Add(c => c.DisplaySelector, c => c.Name)
             .Add(c => c.ValueSelector, c => c.Id)
@@ -44,7 +44,7 @@ public sealed class DropdownProviderTests : TestContext
     [Fact]
     public void Combobox_avec_provider_rend_la_liste_dans_le_provider()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var cut = RenderCombobox();
 
         Assert.Empty(provider.FindAll(".ui-combobox-option"));
@@ -59,7 +59,7 @@ public sealed class DropdownProviderTests : TestContext
     [Fact]
     public void Combobox_choisir_une_option_depuis_le_provider_met_a_jour_la_valeur_et_ferme()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var chosen = 0;
         var cut = RenderCombobox(onChange: v => chosen = v);
         cut.Find("input").Focus();
@@ -75,7 +75,7 @@ public sealed class DropdownProviderTests : TestContext
     [Fact]
     public async Task Combobox_se_ferme_au_clic_exterieur_et_restaure_le_libelle_selectionne()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var cut = RenderCombobox(value: 3);
         cut.Find("input").Focus();
         cut.Find("input").Input("Pa");
@@ -101,7 +101,7 @@ public sealed class DropdownProviderTests : TestContext
 
     // ---------- MultiSelect ----------
     private IRenderedComponent<UiMultiSelect<City, int>> RenderMulti(Action<IReadOnlyList<int>>? onChange = null) =>
-        RenderComponent<UiMultiSelect<City, int>>(p => p
+        Render<UiMultiSelect<City, int>>(p => p
             .Add(c => c.Items, Cities)
             .Add(c => c.DisplaySelector, c => c.Name)
             .Add(c => c.ValueSelector, c => c.Id)
@@ -111,7 +111,7 @@ public sealed class DropdownProviderTests : TestContext
     [Fact]
     public void MultiSelect_avec_provider_ouvre_son_menu_dans_le_provider_ancre_sur_le_declencheur()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var cut = RenderMulti();
 
         cut.Find("button.ui-multiselect-toggle").Click();
@@ -127,7 +127,7 @@ public sealed class DropdownProviderTests : TestContext
     [Fact]
     public void MultiSelect_cocher_une_option_du_provider_notifie_la_selection()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         IReadOnlyList<int>? selected = null;
         var cut = RenderMulti(v => selected = v);
         cut.Find("button.ui-multiselect-toggle").Click();
@@ -141,7 +141,7 @@ public sealed class DropdownProviderTests : TestContext
     [Fact]
     public async Task MultiSelect_se_ferme_via_la_demande_du_provider()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var cut = RenderMulti();
         cut.Find("button.ui-multiselect-toggle").Click();
         provider.WaitForAssertion(() => provider.Find(".ui-popover-layer"));

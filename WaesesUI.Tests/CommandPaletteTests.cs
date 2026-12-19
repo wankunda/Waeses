@@ -23,7 +23,7 @@ public sealed class CommandPaletteTests : TestContext
         bool isOpen = true,
         Action<bool>? onOpenChanged = null,
         IReadOnlyList<UiCommand>? commands = null) =>
-        RenderComponent<UiCommandPalette>(parameters => parameters
+        Render<UiCommandPalette>(parameters => parameters
             .Add(component => component.Commands, commands ?? Commands)
             .Add(component => component.IsOpen, isOpen)
             .Add(component => component.IsOpenChanged, EventCallback.Factory.Create<bool>(this, value => onOpenChanged?.Invoke(value)))

@@ -23,7 +23,7 @@ public sealed class DecimalInputAndDatePickerTests : TestContext
     }
 
     private IRenderedComponent<UiInput<decimal?>> RenderNumber(decimal? value, Action<decimal?> onChange, string? step = null) =>
-        RenderComponent<UiInput<decimal?>>(p =>
+        Render<UiInput<decimal?>>(p =>
         {
             p.Add(c => c.Type, "number");
             p.Add(c => c.Value, value);
@@ -61,7 +61,7 @@ public sealed class DecimalInputAndDatePickerTests : TestContext
         Assert.Equal("any", RenderNumber(null, _ => { }).Find("input").GetAttribute("step"));
         Assert.Equal("0.01", RenderNumber(null, _ => { }, step: "0.01").Find("input").GetAttribute("step"));
         var entier = 0;
-        Assert.Null(RenderComponent<UiInput<int>>(p => p.Add(c => c.Type, "number").Add(c => c.ValueExpression, () => entier))
+        Assert.Null(Render<UiInput<int>>(p => p.Add(c => c.Type, "number").Add(c => c.ValueExpression, () => entier))
             .Find("input").GetAttribute("step"));
     }
 
@@ -69,7 +69,7 @@ public sealed class DecimalInputAndDatePickerTests : TestContext
     public void Un_champ_texte_garde_le_format_de_la_culture()
     {
         decimal? valeur = 12.5m;
-        var cut = RenderComponent<UiInput<decimal?>>(p => p
+        var cut = Render<UiInput<decimal?>>(p => p
             .Add(c => c.Value, valeur)
             .Add(c => c.ValueExpression, () => valeur));
 
@@ -80,7 +80,7 @@ public sealed class DecimalInputAndDatePickerTests : TestContext
     public async Task DatePicker_libere_retire_ses_ecouteurs_et_ignore_un_CloseOverlay_tardif()
     {
         DateTime? date = null;
-        var cut = RenderComponent<UiDatePicker>(p => p.Add(c => c.ValueExpression, () => date));
+        var cut = Render<UiDatePicker>(p => p.Add(c => c.ValueExpression, () => date));
         cut.Find("button.ui-datepicker-trigger").Click();
         var picker = cut.Instance;
 

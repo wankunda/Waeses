@@ -22,7 +22,7 @@ public sealed class CarouselAndPopoverTests : TestContext
 
     // ---------- Carousel ----------
     private IRenderedComponent<UiCarousel> RenderCarousel(Action<ComponentParameterCollectionBuilder<UiCarousel>>? extra = null) =>
-        RenderComponent<UiCarousel>(p => { p.Add(c => c.Items, Items); extra?.Invoke(p); });
+        Render<UiCarousel>(p => { p.Add(c => c.Items, Items); extra?.Invoke(p); });
 
     private static string ActiveLabel(IRenderedComponent<UiCarousel> cut) =>
         cut.Find(".ui-carousel-slide.active").GetAttribute("aria-label")!;
@@ -109,10 +109,10 @@ public sealed class CarouselAndPopoverTests : TestContext
     [Fact]
     public void Carousel_une_seule_image_sans_fleches_et_liste_vide_sans_erreur()
     {
-        var single = RenderComponent<UiCarousel>(p => p.Add(c => c.Items, Items.Take(1).ToArray()));
+        var single = Render<UiCarousel>(p => p.Add(c => c.Items, Items.Take(1).ToArray()));
         Assert.Empty(single.FindAll(".ui-carousel-control"));
 
-        var empty = RenderComponent<UiCarousel>();
+        var empty = Render<UiCarousel>();
         Assert.Empty(empty.FindAll(".ui-carousel-slide"));
     }
 
@@ -131,10 +131,10 @@ public sealed class CarouselAndPopoverTests : TestContext
     [Fact]
     public void Les_composants_migres_appliquent_Style_et_attributs_libres()
     {
-        var card = RenderComponent<UiCard>(p => p.Add(c => c.Style, "margin:1px").AddUnmatched("data-k", "v"));
+        var card = Render<UiCard>(p => p.Add(c => c.Style, "margin:1px").AddUnmatched("data-k", "v"));
         Assert.Equal("margin:1px", card.Find("[data-k]").GetAttribute("style"));
 
-        var badge = RenderComponent<UiBadge>(p => p.Add(c => c.Style, "color:red"));
+        var badge = Render<UiBadge>(p => p.Add(c => c.Style, "color:red"));
         Assert.Contains("color:red", badge.Markup);
     }
 
@@ -142,8 +142,8 @@ public sealed class CarouselAndPopoverTests : TestContext
     [Fact]
     public void Popover_avec_provider_rend_son_contenu_dans_le_provider_et_pas_en_place()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
-        var host = RenderComponent<UiPopover>(p => p
+        var provider = Render<UiPopoverProvider>();
+        var host = Render<UiPopover>(p => p
             .Add(c => c.IsOpen, true)
             .Add(c => c.Trigger, b => b.AddContent(0, "Ouvrir"))
             .Add(c => c.ChildContent, b => b.AddContent(0, "Contenu-popover")));
@@ -156,7 +156,7 @@ public sealed class CarouselAndPopoverTests : TestContext
     [Fact]
     public void Popover_sans_provider_reste_rendu_en_place()
     {
-        var host = RenderComponent<UiPopover>(p => p
+        var host = Render<UiPopover>(p => p
             .Add(c => c.IsOpen, true)
             .Add(c => c.ChildContent, b => b.AddContent(0, "Contenu-popover")));
         Assert.Contains("Contenu-popover", host.Find(".ui-popover-content").TextContent);
@@ -165,9 +165,9 @@ public sealed class CarouselAndPopoverTests : TestContext
     [Fact]
     public async Task Popover_se_ferme_via_la_demande_du_provider()
     {
-        var provider = RenderComponent<UiPopoverProvider>();
+        var provider = Render<UiPopoverProvider>();
         var closed = false;
-        var panel = RenderComponent<UiPopoverPanel>(p => p
+        var panel = Render<UiPopoverPanel>(p => p
             .Add(c => c.Open, true)
             .Add(c => c.OpenChanged, EventCallback.Factory.Create<bool>(this, v => closed = !v))
             .Add(c => c.ChildContent, b => b.AddContent(0, "X")));
@@ -185,7 +185,7 @@ public sealed class CarouselAndPopoverTests : TestContext
     public void Panel_retire_son_entree_a_la_destruction()
     {
         var service = Services.GetRequiredService<IUiPopoverService>();
-        RenderComponent<UiPopoverPanel>(p => p.Add(c => c.Open, false));
+        Render<UiPopoverPanel>(p => p.Add(c => c.Open, false));
         Assert.Single(service.Entries);
         DisposeComponents();
         Assert.Empty(service.Entries);

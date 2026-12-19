@@ -16,7 +16,7 @@ public sealed class ToastPositionTests : TestContext
     [Fact]
     public void Sans_parametre_le_conteneur_suit_UiOptions()
     {
-        var cut = RenderComponent<UiToastContainer>();
+        var cut = Render<UiToastContainer>();
 
         Toasts.ShowToast("a");
 
@@ -26,7 +26,7 @@ public sealed class ToastPositionTests : TestContext
     [Fact]
     public void La_position_du_conteneur_remplace_celle_de_UiOptions()
     {
-        var cut = RenderComponent<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.BottomCenter));
+        var cut = Render<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.BottomCenter));
 
         Toasts.ShowToast("a");
 
@@ -36,7 +36,7 @@ public sealed class ToastPositionTests : TestContext
     [Fact]
     public void Un_toast_avec_sa_propre_position_la_garde()
     {
-        var cut = RenderComponent<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.BottomCenter));
+        var cut = Render<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.BottomCenter));
 
         Toasts.ShowToast("par défaut");
         Toasts.ShowToast("à part", position: ToastPosition.TopRight);
@@ -50,7 +50,7 @@ public sealed class ToastPositionTests : TestContext
     [Fact]
     public void Un_toast_construit_a_la_main_sans_position_suit_le_conteneur()
     {
-        var cut = RenderComponent<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.TopCenter));
+        var cut = Render<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.TopCenter));
 
         Toasts.ShowToast(new ToastModel { Message = "a" });
 
@@ -61,7 +61,7 @@ public sealed class ToastPositionTests : TestContext
     [Fact]
     public void Changer_la_position_du_conteneur_deplace_les_toasts_sans_position()
     {
-        var cut = RenderComponent<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.TopCenter));
+        var cut = Render<UiToastContainer>(p => p.Add(c => c.Position, ToastPosition.TopCenter));
         Toasts.ShowToast("a");
         Toasts.ShowToast("à part", position: ToastPosition.BottomLeft);
 

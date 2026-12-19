@@ -15,7 +15,7 @@ public sealed class ThemeProviderTests : TestContext
     [Fact]
     public void Changer_Theme_reapplique_le_theme()
     {
-        var cut = RenderComponent<UiThemeProvider>(p => p.Add(c => c.Theme, UiTheme.Dark));
+        var cut = Render<UiThemeProvider>(p => p.Add(c => c.Theme, UiTheme.Dark));
         cut.WaitForAssertion(() => Assert.Single(JSInterop.Invocations, i => i.Identifier == "UiInterop.applyGlobalTheme"));
 
         cut.SetParametersAndRender(p => p.Add(c => c.Theme, UiTheme.Light));
@@ -28,7 +28,7 @@ public sealed class ThemeProviderTests : TestContext
     [Fact]
     public void Changer_Theme_plusieurs_fois_reapplique_a_chaque_fois()
     {
-        var cut = RenderComponent<UiThemeProvider>(p => p.Add(c => c.Theme, UiTheme.Dark));
+        var cut = Render<UiThemeProvider>(p => p.Add(c => c.Theme, UiTheme.Dark));
         cut.SetParametersAndRender(p => p.Add(c => c.Theme, UiTheme.Light));
         cut.SetParametersAndRender(p => p.Add(c => c.Theme, UiTheme.Dark));
         cut.SetParametersAndRender(p => p.Add(c => c.Theme, UiTheme.Light));

@@ -60,7 +60,7 @@ public sealed class DocsSiteTests : TestContext
     }
 
     private IRenderedComponent<DynamicComponent> RenderPage(Type pageType) =>
-        RenderComponent<DynamicComponent>(p => p.Add(c => c.Type, pageType));
+        Render<DynamicComponent>(p => p.Add(c => c.Type, pageType));
 
     // ---------- Exemples ----------
     [Fact]
@@ -80,13 +80,13 @@ public sealed class DocsSiteTests : TestContext
         if (IsDialogComponent(example))
         {
             // Un composant de dialogue (UiDialog) ne s'affiche que dans un dialogue : on l'ouvre par le service.
-            var provider = RenderComponent<UiDialogProvider>();
+            var provider = Render<UiDialogProvider>();
             provider.InvokeAsync(() => Services.GetRequiredService<IUiDialogService>().ShowAsync(example, "Exemple"));
             provider.WaitForAssertion(() => Assert.NotEmpty(provider.FindAll(".ui-modal-body")));
             return;
         }
 
-        var cut = RenderComponent<DynamicComponent>(p => p.Add(c => c.Type, example));
+        var cut = Render<DynamicComponent>(p => p.Add(c => c.Type, example));
         Assert.NotEmpty(cut.Markup);
     }
 
@@ -96,7 +96,7 @@ public sealed class DocsSiteTests : TestContext
     [Fact]
     public void DocExample_affiche_le_rendu_et_le_code_du_meme_fichier()
     {
-        var cut = RenderComponent<DocExample>(p => p
+        var cut = Render<DocExample>(p => p
             .Add(c => c.Example, Examples().First(e => e.Name == "ButtonColors"))
             .Add(c => c.Title, "Couleurs"));
 
@@ -111,7 +111,7 @@ public sealed class DocsSiteTests : TestContext
         var example = Examples().First(e => e.Name == "DialogServiceExample");
         var companion = Examples().First(e => e.Name == "EditNameDialog");
 
-        var cut = RenderComponent<DocExample>(p => p.Add(c => c.Example, example).Add(c => c.Companions, new[] { companion }));
+        var cut = Render<DocExample>(p => p.Add(c => c.Example, example).Add(c => c.Companions, new[] { companion }));
 
         var files = cut.FindAll(".doc-example-file").Select(f => f.TextContent).ToArray();
         Assert.Equal(new[] { "DialogServiceExample.razor", "EditNameDialog.razor" }, files);
@@ -121,7 +121,7 @@ public sealed class DocsSiteTests : TestContext
     [Fact]
     public void Un_exemple_qui_echoue_n_emporte_pas_la_page()
     {
-        var cut = RenderComponent<DocExample>(p => p.Add(c => c.Example, typeof(Failing)));
+        var cut = Render<DocExample>(p => p.Add(c => c.Example, typeof(Failing)));
 
         Assert.Contains("L'exemple a échoué", cut.Markup);
         Assert.Contains("boom", cut.Markup);

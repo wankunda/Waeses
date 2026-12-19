@@ -18,7 +18,7 @@ public sealed class AccessibilityFixesTests : TestContext
     }
 
     private IRenderedComponent<UiMultiSelect<Skill, string>> RenderMulti(IReadOnlyList<string> selected, bool disabled = false, Action<IReadOnlyList<string>>? onChange = null) =>
-        RenderComponent<UiMultiSelect<Skill, string>>(p => p
+        Render<UiMultiSelect<Skill, string>>(p => p
             .Add(c => c.Items, Skills)
             .Add(c => c.DisplaySelector, s => s.Name)
             .Add(c => c.ValueSelector, s => s.Code)
@@ -93,9 +93,9 @@ public sealed class AccessibilityFixesTests : TestContext
     public void Une_case_ou_un_interrupteur_desactive_declare_aria_disabled_sinon_pas()
     {
         var flag = false;
-        var disabledBox = RenderComponent<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Disabled, true));
-        var disabledSwitch = RenderComponent<UiSwitch>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Disabled, true));
-        var enabledBox = RenderComponent<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag));
+        var disabledBox = Render<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Disabled, true));
+        var disabledSwitch = Render<UiSwitch>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Disabled, true));
+        var enabledBox = Render<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag));
 
         Assert.Equal("true", disabledBox.Find("[role=checkbox]").GetAttribute("aria-disabled"));
         Assert.Equal("true", disabledSwitch.Find("[role=switch]").GetAttribute("aria-disabled"));
@@ -110,7 +110,7 @@ public sealed class AccessibilityFixesTests : TestContext
     [InlineData(FileUploadVariant.Button, "Photo", "Autre texte", "Photo")]                   // le libellé prime sur le texte du bouton
     public void Le_champ_de_fichier_a_toujours_un_nom_accessible(FileUploadVariant variant, string? label, string? buttonText, string expected)
     {
-        var cut = RenderComponent<UiInputFile>(p =>
+        var cut = Render<UiInputFile>(p =>
         {
             p.Add(c => c.Variant, variant);
             if (label != null) p.Add(c => c.Label, label);
@@ -124,7 +124,7 @@ public sealed class AccessibilityFixesTests : TestContext
     public void Le_tiroir_de_navigation_peut_etre_controle_par_IsOpen()
     {
         var isOpen = false;
-        var cut = RenderComponent<UiNavMenu>(p => p
+        var cut = Render<UiNavMenu>(p => p
             .Add(c => c.Class, "navigation-custom")
             .Add(c => c.IsOpen, isOpen)
             .Add(c => c.IsOpenChanged, EventCallback.Factory.Create<bool>(this, value => isOpen = value)));
@@ -139,10 +139,10 @@ public sealed class AccessibilityFixesTests : TestContext
     [Fact]
     public void Le_bouton_de_fermeture_d_une_alerte_est_nomme_en_francais_et_personnalisable()
     {
-        var alert = RenderComponent<UiAlert>(p => p.Add(c => c.Dismissible, true).Add(c => c.Message, "x"));
+        var alert = Render<UiAlert>(p => p.Add(c => c.Dismissible, true).Add(c => c.Message, "x"));
         Assert.Equal("Fermer", alert.Find(".ui-alert-close").GetAttribute("aria-label"));
 
-        var custom = RenderComponent<UiAlert>(p => p.Add(c => c.Dismissible, true).Add(c => c.CloseLabel, "Dismiss").Add(c => c.Message, "x"));
+        var custom = Render<UiAlert>(p => p.Add(c => c.Dismissible, true).Add(c => c.CloseLabel, "Dismiss").Add(c => c.Message, "x"));
         Assert.Equal("Dismiss", custom.Find(".ui-alert-close").GetAttribute("aria-label"));
     }
 }

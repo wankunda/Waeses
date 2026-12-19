@@ -40,7 +40,7 @@ public sealed class SelectOptionTests : TestContext
     private IRenderedComponent<UiSelect<T>> RenderSelect<T>(T initial, RenderFragment options, Action<T>? onChange = null)
     {
         var current = initial;
-        return RenderComponent<UiSelect<T>>(p => p
+        return Render<UiSelect<T>>(p => p
             .Add(c => c.Value, initial)
             .Add(c => c.ValueChanged, EventCallback.Factory.Create<T>(this, v => { current = v; onChange?.Invoke(v); }))
             .Add(c => c.ValueExpression, () => current)
@@ -73,10 +73,10 @@ public sealed class SelectOptionTests : TestContext
     [Fact]
     public void Sans_libelle_l_option_affiche_sa_valeur_et_le_contenu_prime_sur_Text()
     {
-        var cut = RenderComponent<UiSelectOption<string>>(p => p.Add(c => c.Value, "x"));
+        var cut = Render<UiSelectOption<string>>(p => p.Add(c => c.Value, "x"));
         Assert.Equal("x", cut.Find("option").TextContent);
 
-        var withContent = RenderComponent<UiSelectOption<string>>(p => p
+        var withContent = Render<UiSelectOption<string>>(p => p
             .Add(c => c.Value, "x")
             .Add(c => c.Text, "texte")
             .Add(c => c.ChildContent, b => b.AddContent(0, "contenu")));
@@ -120,7 +120,7 @@ public sealed class SelectOptionTests : TestContext
     {
         string? chosen = null;
         var current = "a";
-        var cut = RenderComponent<UiSelect<string?>>(p => p
+        var cut = Render<UiSelect<string?>>(p => p
             .Add(c => c.Value, "a")
             .Add(c => c.ValueChanged, EventCallback.Factory.Create<string?>(this, v => chosen = v))
             .Add(c => c.ValueExpression, () => current)
@@ -141,14 +141,14 @@ public sealed class SelectOptionTests : TestContext
     [Fact]
     public void L_option_hors_select_reste_utilisable_avec_le_meme_format()
     {
-        var cut = RenderComponent<UiSelectOption<decimal>>(p => p.Add(c => c.Value, 3.5m).Add(c => c.Text, "t"));
+        var cut = Render<UiSelectOption<decimal>>(p => p.Add(c => c.Value, 3.5m).Add(c => c.Text, "t"));
         Assert.Equal("3.5", cut.Find("option").GetAttribute("value"));
     }
 
     [Fact]
     public void Class_Style_et_attributs_libres_sont_transmis_a_l_option()
     {
-        var cut = RenderComponent<UiSelectOption<string>>(p => p
+        var cut = Render<UiSelectOption<string>>(p => p
             .Add(c => c.Value, "x")
             .Add(c => c.Class, "extra")
             .Add(c => c.Style, "color:red")
@@ -164,7 +164,7 @@ public sealed class SelectOptionTests : TestContext
     private IRenderedComponent<UiSelect<T>> RenderItems<T>(T initial, IEnumerable<T> items, Action<ComponentParameterCollectionBuilder<UiSelect<T>>>? extra = null, Action<T>? onChange = null)
     {
         var current = initial;
-        return RenderComponent<UiSelect<T>>(p =>
+        return Render<UiSelect<T>>(p =>
         {
             p.Add(c => c.Value, initial);
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<T>(this, v => { current = v; onChange?.Invoke(v); }));

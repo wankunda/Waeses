@@ -22,7 +22,7 @@ public sealed class NavBarTests : TestContext
         Services.AddWaesesUIServices();
     }
 
-    private IRenderedComponent<UiNavBar> Render() => RenderComponent<UiNavBar>(p => p
+    private IRenderedComponent<UiNavBar> Render() => Render<UiNavBar>(p => p
         .Add(c => c.BrandText, "FASS KOR")
         .Add(c => c.NavigationItems, Items));
 
@@ -72,7 +72,7 @@ public sealed class NavBarTests : TestContext
     public void Le_menu_peut_etre_controle_par_IsOpen_et_notifie_ses_changements()
     {
         var isOpen = false;
-        var cut = RenderComponent<UiNavBar>(p => p
+        var cut = Render<UiNavBar>(p => p
             .Add(c => c.IsOpen, isOpen)
             .Add(c => c.IsOpenChanged, EventCallback.Factory.Create<bool>(this, value => isOpen = value)));
 
@@ -108,7 +108,7 @@ public sealed class NavBarTests : TestContext
     [InlineData(UiBreakpoint.Lg, "ui-navbar-collapse-lg")]
     public void Le_point_de_repli_et_les_options_se_traduisent_en_classes(UiBreakpoint breakpoint, string expected)
     {
-        var cut = RenderComponent<UiNavBar>(p => p
+        var cut = Render<UiNavBar>(p => p
             .Add(c => c.CollapseBelow, breakpoint)
             .Add(c => c.Sticky, false)
             .Add(c => c.Class, "ma-barre")

@@ -20,7 +20,7 @@ public sealed class ComponentTests : TestContext
 
     // ---------- UiDatePicker ----------
     private IRenderedComponent<UiDatePicker> RenderPicker(DateTime? value, Action<DateTime?> onChange, Action<ComponentParameterCollectionBuilder<UiDatePicker>>? extra = null) =>
-        RenderComponent<UiDatePicker>(p =>
+        Render<UiDatePicker>(p =>
         {
             p.Add(c => c.Value, value);
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<DateTime?>(this, onChange));
@@ -116,7 +116,7 @@ public sealed class ComponentTests : TestContext
         var second = Guid.NewGuid();
         var valeur = premier;
 
-        var cut = RenderComponent<UiSelect<Guid>>(p =>
+        var cut = Render<UiSelect<Guid>>(p =>
         {
             p.Add(c => c.Value, valeur);
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<Guid>(this, v => valeur = v));
@@ -135,7 +135,7 @@ public sealed class ComponentTests : TestContext
         var id = Guid.NewGuid();
         Guid? valeur = id;
 
-        var cut = RenderComponent<UiSelect<Guid?>>(p =>
+        var cut = Render<UiSelect<Guid?>>(p =>
         {
             p.Add(c => c.Value, valeur);
             p.Add(c => c.ValueChanged, EventCallback.Factory.Create<Guid?>(this, v => valeur = v));
@@ -154,7 +154,7 @@ public sealed class ComponentTests : TestContext
     [Fact]
     public void Les_graphiques_gardent_le_format_historique_sans_ValueFormat()
     {
-        var cut = RenderComponent<UiBarChart>(p => p.Add(c => c.Data, Donnees));
+        var cut = Render<UiBarChart>(p => p.Add(c => c.Data, Donnees));
 
         Assert.Contains(">1250000<", cut.Markup);
     }
@@ -163,8 +163,8 @@ public sealed class ComponentTests : TestContext
     public void ValueFormat_met_en_forme_les_valeurs_selon_la_culture()
     {
         var attendu = 1250000d.ToString("N0", Fr);
-        var barres = RenderComponent<UiBarChart>(p => p.Add(c => c.Data, Donnees).Add(c => c.ValueFormat, "N0"));
-        var lignes = RenderComponent<UiLineChart>(p => p.Add(c => c.Data, Donnees).Add(c => c.ValueFormat, "N0"));
+        var barres = Render<UiBarChart>(p => p.Add(c => c.Data, Donnees).Add(c => c.ValueFormat, "N0"));
+        var lignes = Render<UiLineChart>(p => p.Add(c => c.Data, Donnees).Add(c => c.ValueFormat, "N0"));
 
         Assert.Contains(attendu, barres.Markup);
         Assert.Contains(attendu, lignes.Markup);
@@ -173,7 +173,7 @@ public sealed class ComponentTests : TestContext
     [Fact]
     public void ValueFormatter_prime_sur_ValueFormat()
     {
-        var cut = RenderComponent<UiBarChart>(p => p
+        var cut = Render<UiBarChart>(p => p
             .Add(c => c.Data, Donnees)
             .Add(c => c.ValueFormat, "N0")
             .Add(c => c.ValueFormatter, v => $"{v / 1000:0.#}k FC"));
@@ -186,46 +186,46 @@ public sealed class ComponentTests : TestContext
     [Fact]
     public void UiSimpleLayout_affiche_le_pied_de_page_par_defaut_et_peut_le_personnaliser_ou_le_masquer()
     {
-        var parDefaut = RenderComponent<UiSimpleLayout>();
+        var parDefaut = Render<UiSimpleLayout>();
         Assert.Contains($"© {DateTime.Now.Year} Waeses", parDefaut.Find("footer").TextContent);
 
-        var personnalise = RenderComponent<UiSimpleLayout>(p => p
+        var personnalise = Render<UiSimpleLayout>(p => p
             .Add(c => c.Class, "layout-custom")
             .Add(c => c.Style, "color: red;"));
         Assert.Contains("layout-custom", personnalise.Find("main").ClassList);
         Assert.Contains("color: red", personnalise.Find("main").GetAttribute("style"));
 
-        var perso = RenderComponent<UiSimpleLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
+        var perso = Render<UiSimpleLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
         Assert.Contains("MonBudget 1.0", perso.Find("footer").TextContent);
         Assert.DoesNotContain("Waeses", perso.Find("footer").TextContent);
 
-        var sansTexte = RenderComponent<UiSimpleLayout>(p => p.Add(c => c.FooterText, ""));
+        var sansTexte = Render<UiSimpleLayout>(p => p.Add(c => c.FooterText, ""));
         Assert.Empty(sansTexte.FindAll("footer span"));
 
-        var masque = RenderComponent<UiSimpleLayout>(p => p.Add(c => c.ShowFooter, false));
+        var masque = Render<UiSimpleLayout>(p => p.Add(c => c.ShowFooter, false));
         Assert.Empty(masque.FindAll("footer"));
     }
 
     [Fact]
     public void UiLayout_peut_masquer_ou_personnaliser_le_pied_de_page()
     {
-        var personnalise = RenderComponent<UiLayout>(p => p
+        var personnalise = Render<UiLayout>(p => p
             .Add(c => c.Class, "page-custom")
             .Add(c => c.Style, "color: red;"));
         Assert.Contains("page-custom", personnalise.Find("div.page").ClassList);
         Assert.Contains("color: red", personnalise.Find("div.page").GetAttribute("style"));
 
-        var perso = RenderComponent<UiLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
+        var perso = Render<UiLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
         Assert.Contains("MonBudget 1.0", perso.Find("footer").TextContent);
 
-        var masque = RenderComponent<UiLayout>(p => p.Add(c => c.ShowFooter, false));
+        var masque = Render<UiLayout>(p => p.Add(c => c.ShowFooter, false));
         Assert.Empty(masque.FindAll("footer"));
     }
 
     [Fact]
     public void UiLayout_place_le_pied_de_page_apres_le_contenu_sans_le_recouvrir()
     {
-        var cut = RenderComponent<UiLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
+        var cut = Render<UiLayout>(p => p.Add(c => c.FooterText, "MonBudget 1.0"));
 
         // Le pied de page est le dernier enfant de <main>, juste après l'article :
         // sur une page longue il vient après le contenu au lieu de flotter par-dessus.
@@ -238,7 +238,7 @@ public sealed class ComponentTests : TestContext
     [Fact]
     public void L_en_tete_tient_compte_de_la_zone_de_la_barre_d_etat()
     {
-        var cut = RenderComponent<UiSimpleLayout>();
+        var cut = Render<UiSimpleLayout>();
 
         Assert.Contains("safe-area-inset-top", cut.Find("header").GetAttribute("style"));
     }
@@ -251,7 +251,7 @@ public sealed class ComponentTests : TestContext
     {
         var lignes = Enumerable.Range(1, 25).Select(i => new Ligne($"L{i}")).ToList();
 
-        var cut = RenderComponent<UiTable<Ligne>>(p => p
+        var cut = Render<UiTable<Ligne>>(p => p
             .Add(c => c.Items, lignes)
             .Add(c => c.RowTemplate, (Ligne l) => builder => builder.AddMarkupContent(0, $"<td>{l.Nom}</td>")));
 
@@ -266,7 +266,7 @@ public sealed class ComponentTests : TestContext
         var actions = 0;
         var lignes = new List<Ligne> { new("A") };
 
-        var cut = RenderComponent<UiTable<Ligne>>(p => p
+        var cut = Render<UiTable<Ligne>>(p => p
             .Add(c => c.Items, lignes)
             .Add(c => c.OnRowClick, EventCallback.Factory.Create<Ligne>(this, l => cliquee = l))
             .Add(c => c.RowTemplate, (Ligne l) => builder =>

@@ -47,7 +47,7 @@ public sealed class FormTests : TestContext
     };
 
     private IRenderedComponent<UiForm> RenderForm(Person model, Action<ComponentParameterCollectionBuilder<UiForm>>? extra = null) =>
-        RenderComponent<UiForm>(p =>
+        Render<UiForm>(p =>
         {
             p.Add(c => c.Model, model);
             p.Add(c => c.ChildContent, Fields(model));

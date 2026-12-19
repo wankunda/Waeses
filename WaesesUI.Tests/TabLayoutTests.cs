@@ -20,7 +20,7 @@ public sealed class TabLayoutTests : TestContext
         Services.AddWaesesUIServices();
     }
 
-    private IRenderedComponent<UiTabLayout> Render(UiTabBarPosition? position = null) => RenderComponent<UiTabLayout>(p =>
+    private IRenderedComponent<UiTabLayout> Render(UiTabBarPosition? position = null) => Render<UiTabLayout>(p =>
     {
         p.Add(c => c.BrandText, "Mon Budget")
          .Add(c => c.NavigationItems, Tabs)
@@ -76,7 +76,7 @@ public sealed class TabLayoutTests : TestContext
     [Fact]
     public void En_haut_la_barre_suit_l_en_tete_avant_le_contenu()
     {
-        var root = RenderComponent<UiTabLayout>(p => p
+        var root = Render<UiTabLayout>(p => p
             .Add(c => c.NavigationItems, Tabs)
             .Add(c => c.TabsPosition, UiTabBarPosition.Top)
             .Add(c => c.Class, "mon-layout")).Find(".ui-tablayout");
@@ -92,7 +92,7 @@ public sealed class TabLayoutTests : TestContext
     {
         Assert.Empty(Render().FindAll("footer"));
 
-        var cut = RenderComponent<UiTabLayout>(p => p.Add(c => c.ShowFooter, true).Add(c => c.FooterText, "MonBudget 1.0"));
+        var cut = Render<UiTabLayout>(p => p.Add(c => c.ShowFooter, true).Add(c => c.FooterText, "MonBudget 1.0"));
 
         Assert.Equal("MonBudget 1.0", cut.Find("footer").TextContent.Trim());
     }

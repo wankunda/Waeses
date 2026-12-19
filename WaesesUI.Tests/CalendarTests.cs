@@ -17,7 +17,7 @@ public sealed class CalendarTests : TestContext
     }
 
     private IRenderedComponent<UiCalendar> Render(DateTime? value, Action<ComponentParameterCollectionBuilder<UiCalendar>>? extra = null) =>
-        RenderComponent<UiCalendar>(p =>
+        Render<UiCalendar>(p =>
         {
             p.Add(c => c.Value, value);
             extra?.Invoke(p);

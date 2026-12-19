@@ -12,7 +12,7 @@ public sealed class TreeViewTests : TestContext
         var child = new UiTreeNode<string>("child", "Enfant");
         var root = new UiTreeNode<string>("root", "Racine", [child], initiallyExpanded: true);
 
-        var cut = RenderComponent<UiTreeView<string>>(parameters => parameters
+        var cut = Render<UiTreeView<string>>(parameters => parameters
             .Add(component => component.Nodes, [root])
             .Add(component => component.NodeTemplate, node => builder => builder.AddContent(0, $"Nœud : {node.Label}")));
 
@@ -28,7 +28,7 @@ public sealed class TreeViewTests : TestContext
     {
         var node = new UiTreeNode<string>("one", "Premier");
         UiTreeNode<string>? selected = null;
-        var cut = RenderComponent<UiTreeView<string>>(parameters => parameters
+        var cut = Render<UiTreeView<string>>(parameters => parameters
             .Add(component => component.Nodes, [node])
             .Add(component => component.SelectedNodeChanged,
                 EventCallback.Factory.Create<UiTreeNode<string>?>(this, value => selected = value)));
@@ -45,7 +45,7 @@ public sealed class TreeViewTests : TestContext
         var root = new UiTreeNode<string>("root", "Racine", [new UiTreeNode<string>("child", "Enfant")]);
         var expanded = new List<UiTreeNode<string>>();
         var collapsed = new List<UiTreeNode<string>>();
-        var cut = RenderComponent<UiTreeView<string>>(parameters => parameters
+        var cut = Render<UiTreeView<string>>(parameters => parameters
             .Add(component => component.Nodes, [root])
             .Add(component => component.NodeExpanded,
                 EventCallback.Factory.Create<UiTreeNode<string>>(this, expanded.Add))
@@ -71,7 +71,7 @@ public sealed class TreeViewTests : TestContext
         var disabled = new UiTreeNode<string>("disabled", "Désactivé", [new UiTreeNode<string>("child", "Enfant")], isDisabled: true);
         UiTreeNode<string>? selected = null;
         var expanded = new List<UiTreeNode<string>>();
-        var cut = RenderComponent<UiTreeView<string>>(parameters => parameters
+        var cut = Render<UiTreeView<string>>(parameters => parameters
             .Add(component => component.Nodes, [disabled])
             .Add(component => component.SelectedNodeChanged,
                 EventCallback.Factory.Create<UiTreeNode<string>?>(this, value => selected = value))
@@ -98,7 +98,7 @@ public sealed class TreeViewTests : TestContext
         var root = new UiTreeNode<string>("root", "Racine", [child]);
         UiTreeNode<string>? selected = null;
         var expanded = new List<UiTreeNode<string>>();
-        var cut = RenderComponent<UiTreeView<string>>(parameters => parameters
+        var cut = Render<UiTreeView<string>>(parameters => parameters
             .Add(component => component.Nodes, [disabled, root])
             .Add(component => component.SelectedNodeChanged,
                 EventCallback.Factory.Create<UiTreeNode<string>?>(this, value => selected = value))

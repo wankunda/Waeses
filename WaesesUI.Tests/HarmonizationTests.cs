@@ -32,16 +32,16 @@ public sealed class HarmonizationTests : TestContext
     [Fact]
     public void Chip_Badge_Alert_Callout_gardent_leur_rendu_historique_sans_Variant()
     {
-        var chip = RenderComponent<UiChip>(p => p.Add(c => c.Text, "x").Add(c => c.Color, UiColor.Success));
+        var chip = Render<UiChip>(p => p.Add(c => c.Text, "x").Add(c => c.Color, UiColor.Success));
         Assert.Contains("ui-chip-success", Classes(chip.Find(".ui-chip")));
 
-        var badge = RenderComponent<UiBadge>(p => p.Add(c => c.Color, UiColor.Danger));
+        var badge = Render<UiBadge>(p => p.Add(c => c.Color, UiColor.Danger));
         Assert.Contains("ui-badge-danger", Classes(badge.Find(".ui-badge")));
 
-        var alert = RenderComponent<UiAlert>(p => p.Add(c => c.Color, UiColor.Warning));
+        var alert = Render<UiAlert>(p => p.Add(c => c.Color, UiColor.Warning));
         Assert.Contains("ui-alert-warning", Classes(alert.Find(".ui-alert")));
 
-        var callout = RenderComponent<UiCallout>(p => p.Add(c => c.Color, UiColor.Info));
+        var callout = Render<UiCallout>(p => p.Add(c => c.Color, UiColor.Info));
         Assert.Contains("ui-callout-info", Classes(callout.Find(".ui-callout")));
     }
 
@@ -51,10 +51,10 @@ public sealed class HarmonizationTests : TestContext
     [InlineData(UiVariant.Text, "ui-v-text")]
     public void Variant_remplace_la_classe_historique_par_couleur_et_apparence(UiVariant variant, string expected)
     {
-        var chip = Classes(RenderComponent<UiChip>(p => p.Add(c => c.Text, "x").Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-chip"));
-        var badge = Classes(RenderComponent<UiBadge>(p => p.Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-badge"));
-        var alert = Classes(RenderComponent<UiAlert>(p => p.Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-alert"));
-        var callout = Classes(RenderComponent<UiCallout>(p => p.Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-callout"));
+        var chip = Classes(Render<UiChip>(p => p.Add(c => c.Text, "x").Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-chip"));
+        var badge = Classes(Render<UiBadge>(p => p.Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-badge"));
+        var alert = Classes(Render<UiAlert>(p => p.Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-alert"));
+        var callout = Classes(Render<UiCallout>(p => p.Add(c => c.Color, UiColor.Info).Add(c => c.Variant, variant)).Find(".ui-callout"));
 
         foreach (var (classes, legacy) in new[] { (chip, "ui-chip-info"), (badge, "ui-badge-info"), (alert, "ui-alert-info"), (callout, "ui-callout-info") })
         {
@@ -68,12 +68,12 @@ public sealed class HarmonizationTests : TestContext
     [Fact]
     public void Progress_et_timeline_posent_la_classe_de_couleur_commune()
     {
-        var progress = RenderComponent<UiProgress>(p => p.Add(c => c.Value, 40).Add(c => c.Color, UiColor.Secondary));
+        var progress = Render<UiProgress>(p => p.Add(c => c.Value, 40).Add(c => c.Color, UiColor.Secondary));
         var fill = Classes(progress.Find(".ui-progress-fill"));
         Assert.Contains("ui-progress-fill-secondary", fill);
         Assert.Contains("ui-color-secondary", fill);
 
-        var timeline = RenderComponent<UiTimeline>(p => p.Add(c => c.Items, new[]
+        var timeline = Render<UiTimeline>(p => p.Add(c => c.Items, new[]
         {
             new UiTimelineItem("A", Color: UiColor.Danger), new UiTimelineItem("B", Color: UiColor.Neutral)
         }));
@@ -89,23 +89,23 @@ public sealed class HarmonizationTests : TestContext
         bool flag = false;
         double level = 0;
 
-        var plain = RenderComponent<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag));
+        var plain = Render<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag));
         Assert.DoesNotContain(Classes(plain.Find(".ui-choice-item")), c => c.StartsWith("ui-color-"));
 
-        var box = RenderComponent<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Color, UiColor.Success));
+        var box = Render<UiCheckbox>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Color, UiColor.Success));
         Assert.Contains("ui-color-success", Classes(box.Find(".ui-choice-item")));
 
-        var sw = RenderComponent<UiSwitch>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Color, UiColor.Danger));
+        var sw = Render<UiSwitch>(p => p.Add(c => c.ValueExpression, () => flag).Add(c => c.Color, UiColor.Danger));
         Assert.Contains("ui-color-danger", Classes(sw.Find(".ui-choice-item")));
 
-        var slider = RenderComponent<UiSlider>(p => p.Add(c => c.ValueExpression, () => level).Add(c => c.Color, UiColor.Warning));
+        var slider = Render<UiSlider>(p => p.Add(c => c.ValueExpression, () => level).Add(c => c.Color, UiColor.Warning));
         Assert.Contains("ui-color-warning", Classes(slider.Find(".ui-slider-container")));
     }
 
     [Fact]
     public void Radio_herite_la_couleur_du_groupe_et_peut_la_surcharger()
     {
-        var cut = RenderComponent<UiRadioGroup<string>>(p => p
+        var cut = Render<UiRadioGroup<string>>(p => p
             .Add(c => c.Color, UiColor.Success)
             .Add(c => c.ChildContent, b =>
             {
@@ -123,7 +123,7 @@ public sealed class HarmonizationTests : TestContext
         Assert.Contains("ui-color-danger", Classes(radios[1]));
         Assert.DoesNotContain("ui-color-success", Classes(radios[1]));
 
-        var none = RenderComponent<UiRadioGroup<string>>(p => p.Add(c => c.ChildContent, b =>
+        var none = Render<UiRadioGroup<string>>(p => p.Add(c => c.ChildContent, b =>
         {
             b.OpenComponent<UiRadioOption<string>>(0);
             b.AddAttribute(1, "Value", "a");
@@ -136,17 +136,17 @@ public sealed class HarmonizationTests : TestContext
     [Fact]
     public void TagInput_MultiSelect_et_DateRange_acceptent_Variant_et_Color()
     {
-        var tags = RenderComponent<UiTagInput>(p => p.Add(c => c.Variant, UiVariant.Filled).Add(c => c.Color, UiColor.Info));
+        var tags = Render<UiTagInput>(p => p.Add(c => c.Variant, UiVariant.Filled).Add(c => c.Color, UiColor.Info));
         var tagClasses = Classes(tags.Find(".ui-form-group"));
         Assert.Contains("ui-field-filled", tagClasses);
         Assert.Contains("ui-color-info", tagClasses);
 
-        var range = RenderComponent<UiDateRangePicker>(p => p.Add(c => c.Variant, UiVariant.Text).Add(c => c.Color, UiColor.Danger));
+        var range = Render<UiDateRangePicker>(p => p.Add(c => c.Variant, UiVariant.Text).Add(c => c.Color, UiColor.Danger));
         var rangeClasses = Classes(range.Find(".ui-form-group"));
         Assert.Contains("ui-field-text", rangeClasses);
         Assert.Contains("ui-color-danger", rangeClasses);
 
-        var multi = RenderComponent<UiMultiSelect<string, string>>(p => p
+        var multi = Render<UiMultiSelect<string, string>>(p => p
             .Add(c => c.Items, new[] { "a" })
             .Add(c => c.DisplaySelector, s => s)
             .Add(c => c.ValueSelector, s => s)

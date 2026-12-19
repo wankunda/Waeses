@@ -16,7 +16,7 @@ public sealed class RenderingRegressionTests : TestContext
     }
 
     private IRenderedComponent<UiRadioGroup<string>> RenderRadios(string? value, Action<string?>? onChange = null) =>
-        RenderComponent<UiRadioGroup<string>>(p => p
+        Render<UiRadioGroup<string>>(p => p
             .Add(c => c.Label, "Formule")
             .Add(c => c.Value, value)
             .Add(c => c.ValueChanged, EventCallback.Factory.Create<string?>(this, v => onChange?.Invoke(v)))
@@ -82,7 +82,7 @@ public sealed class RenderingRegressionTests : TestContext
     public async Task Le_bouton_de_copie_affiche_copie_puis_revient_au_libelle()
     {
         var copied = 0;
-        var cut = RenderComponent<UiCopyButton>(p => p
+        var cut = Render<UiCopyButton>(p => p
             .Add(c => c.Text, "x").Add(c => c.ShowLabel, true)
             .Add(c => c.OnCopied, EventCallback.Factory.Create(this, () => copied++)));
         Assert.Contains("Copier", cut.Find("button").TextContent);
@@ -99,7 +99,7 @@ public sealed class RenderingRegressionTests : TestContext
     {
         JSInterop.SetupVoid("UiInterop.copyText", _ => true).SetException(new JSException("NotAllowedError"));
         var copied = 0;
-        var cut = RenderComponent<UiCopyButton>(p => p
+        var cut = Render<UiCopyButton>(p => p
             .Add(c => c.Text, "x").Add(c => c.ShowLabel, true)
             .Add(c => c.OnCopied, EventCallback.Factory.Create(this, () => copied++)));
 
@@ -113,7 +113,7 @@ public sealed class RenderingRegressionTests : TestContext
     [Fact]
     public void Liberer_le_bouton_de_copie_pendant_l_attente_ne_leve_rien()
     {
-        var cut = RenderComponent<UiCopyButton>(p => p.Add(c => c.Text, "x"));
+        var cut = Render<UiCopyButton>(p => p.Add(c => c.Text, "x"));
         cut.Find("button").Click();
 
         var ex = Record.Exception(() => DisposeComponents());
@@ -124,7 +124,7 @@ public sealed class RenderingRegressionTests : TestContext
     [Fact]
     public void Image_reste_dans_la_mise_en_page_pendant_le_chargement_et_bascule_sur_le_secours()
     {
-        var cut = RenderComponent<UiImage>(p => p.Add(c => c.Src, "x.png").Add(c => c.FallbackSrc, "f.png"));
+        var cut = Render<UiImage>(p => p.Add(c => c.Src, "x.png").Add(c => c.FallbackSrc, "f.png"));
 
         Assert.DoesNotContain("display", cut.Find("img").GetAttribute("style") ?? "");
         Assert.Contains("ui-image-loading", cut.Find("img").ClassName);
