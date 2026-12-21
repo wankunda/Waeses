@@ -87,6 +87,18 @@ public static class Snippets
         <UiThemeProvider Theme="UiTheme.System" Definition="_theme" />
         """;
 
+    public const string ThemeGlass = """
+        @* Style « verre dépoli » : surfaces translucides et floutées, en clair comme en sombre. *@
+        <UiThemeProvider Theme="UiTheme.System" VisualStyle="UiVisualStyle.Glass" />
+        """;
+
+    public const string ThemeGlassBackground = """
+        /* Facultatif : votre propre fond de page derrière le verre (sinon des taches de couleur par défaut). */
+        [data-ui-style="glass"] {
+            --glass-page-bg: url("/img/fond.jpg") center / cover, var(--bg-app);
+        }
+        """;
+
     public const string ThemeAccessible = """
         @* Préréglage conforme WCAG AA, personnalisable comme n'importe quel thème. *@
         <UiThemeProvider Theme="UiTheme.System" Definition="_theme" />

@@ -1,12 +1,13 @@
 // UI Library JS Interop - Focus Trap & Keyboard handlers
 window.UiInterop = {
 
-    applyGlobalTheme: function (theme, density, palette) {
+    applyGlobalTheme: function (theme, density, palette, visualStyle) {
         const root = document.documentElement;
         if (!root._uiThemePrevious) {
             root._uiThemePrevious = {
                 theme: root.getAttribute('data-theme'),
                 density: root.getAttribute('data-ui-density'),
+                visualStyle: root.getAttribute('data-ui-style'),
                 style: root.getAttribute('style')
             };
         }
@@ -32,6 +33,9 @@ window.UiInterop = {
         }
 
         root.setAttribute('data-ui-density', density);
+        // Style des surfaces : « glass » pose data-ui-style="glass", le style par défaut retire l'attribut.
+        if (visualStyle && visualStyle !== 'default') root.setAttribute('data-ui-style', visualStyle);
+        else root.removeAttribute('data-ui-style');
         Object.entries(palette || {}).forEach(function (entry) {
             root.style.setProperty('--' + entry[0], entry[1]);
         });
@@ -52,6 +56,9 @@ window.UiInterop = {
 
         if (previous.density === null) root.removeAttribute('data-ui-density');
         else root.setAttribute('data-ui-density', previous.density);
+
+        if (previous.visualStyle === null) root.removeAttribute('data-ui-style');
+        else root.setAttribute('data-ui-style', previous.visualStyle);
 
         if (previous.style === null) root.removeAttribute('style');
         else root.setAttribute('style', previous.style);

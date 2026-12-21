@@ -493,3 +493,105 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
 .ui-stat-clickable.ui-stat-accent:hover { border-left-color: var(--ui-c); }
 .ui-stat-clickable:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .ui-stat-clickable:hover { transform: none; } }
+
+/* ==========================================================================
+   STYLE « VERRE DÉPOLI » (GLASSMORPHISM)
+   Activé par <UiThemeProvider VisualStyle="UiVisualStyle.Glass" />, qui pose data-ui-style="glass" sur <html>.
+   Sans cet attribut, rien ne change. Les surfaces deviennent translucides et floutent ce qui est derrière elles :
+   le fond de page reçoit donc des taches de couleur (--glass-page-bg), sinon le flou ne se verrait pas.
+   Les champs restent presque opaques et les alertes gardent leurs couleurs, pour le contraste du texte.
+   ========================================================================== */
+
+[data-ui-style="glass"] {
+    --glass-surface: rgba(255, 255, 255, 0.6);
+    --glass-surface-strong: rgba(255, 255, 255, 0.75);
+    --glass-field: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-blur: 16px;
+    --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --glass-page-bg:
+        radial-gradient(40rem 30rem at 10% 10%, hsla(var(--color-primary-h), 90%, 75%, 0.2), transparent 70%),
+        radial-gradient(35rem 28rem at 90% 20%, rgba(251, 146, 60, 0.16), transparent 70%),
+        radial-gradient(45rem 32rem at 50% 100%, rgba(56, 189, 248, 0.18), transparent 70%),
+        var(--bg-app);
+}
+
+[data-ui-style="glass"][data-theme="dark"] {
+    --glass-surface: rgba(17, 24, 39, 0.55);
+    --glass-surface-strong: rgba(17, 24, 39, 0.75);
+    --glass-field: rgba(17, 24, 39, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 0 24px -6px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --glass-page-bg:
+        radial-gradient(40rem 30rem at 15% 15%, hsla(var(--color-primary-h), 80%, 55%, 0.22), transparent 70%),
+        radial-gradient(35rem 28rem at 85% 25%, rgba(168, 85, 247, 0.18), transparent 70%),
+        radial-gradient(45rem 32rem at 50% 100%, rgba(56, 189, 248, 0.12), transparent 70%),
+        var(--bg-app);
+}
+
+/* Navigateur sans backdrop-filter, ou utilisateur qui demande moins de transparence : surfaces pleines. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    [data-ui-style="glass"], [data-ui-style="glass"][data-theme="dark"] {
+        --glass-surface: var(--bg-surface);
+        --glass-surface-strong: var(--bg-surface-elevated);
+        --glass-field: var(--bg-surface);
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    [data-ui-style="glass"], [data-ui-style="glass"][data-theme="dark"] {
+        --glass-surface: var(--bg-surface);
+        --glass-surface-strong: var(--bg-surface-elevated);
+        --glass-field: var(--bg-surface);
+        --glass-blur: 0px;
+    }
+}
+
+[data-ui-style="glass"] body {
+    background: var(--glass-page-bg);
+    background-attachment: fixed;
+}
+
+/* Cartes : le flou est porté par un pseudo-élément. Posé sur la carte elle-même, backdrop-filter en ferait le
+   repère des éléments en position fixe qu'elle contient (un UiMenu ouvert dans une carte serait mal placé). */
+[data-ui-style="glass"] .ui-card {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+[data-ui-style="glass"] .ui-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--glass-surface);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    pointer-events: none;
+}
+
+/* Surfaces flottantes : dialogues, tiroir, menus, popovers et toasts, un peu plus opaques que les cartes. */
+[data-ui-style="glass"] :is(.ui-modal-box, .ui-drawer, .ui-dropdown-menu, .ui-menu-content, .ui-popover-surface, .ui-popover-inline, .ui-multiselect-menu, .ui-toast) {
+    background: var(--glass-surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--shadow-lg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+/* Les toasts gardent leur liseré de couleur à gauche (.ui-toast-success…). */
+[data-ui-style="glass"] .ui-toast-info { border-left-color: var(--info); }
+[data-ui-style="glass"] .ui-toast-success { border-left-color: var(--success); }
+[data-ui-style="glass"] .ui-toast-warning { border-left-color: var(--warning); }
+[data-ui-style="glass"] .ui-toast-danger { border-left-color: var(--danger); }
+[data-ui-style="glass"] :is(.ui-modal-footer, .ui-card-footer) { background: transparent; }
+
+/* Champs : presque opaques, le texte saisi doit rester bien lisible. */
+[data-ui-style="glass"] :is(.ui-input, .ui-select, .ui-multiselect-trigger) {
+    background-color: var(--glass-field);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+[data-ui-style="glass"][data-theme="dark"] :is(.ui-input, .ui-select, .ui-multiselect-trigger) { border-color: var(--border-strong); }

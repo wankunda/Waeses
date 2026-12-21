@@ -37,4 +37,27 @@ public sealed class ThemeProviderTests : BunitContext
             .Select(i => (string)i.Arguments[0]!).ToList();
         Assert.Equal(new[] { "dark", "light", "dark", "light" }, themes);
     }
+
+    [Fact]
+    public void Par_defaut_le_style_visuel_est_default()
+    {
+        var cut = Render<UiThemeProvider>();
+
+        cut.WaitForAssertion(() =>
+        {
+            var appel = Assert.Single(JSInterop.Invocations, i => i.Identifier == "UiInterop.applyGlobalTheme");
+            Assert.Equal("default", appel.Arguments[3]);
+        });
+    }
+
+    [Fact]
+    public void Changer_VisualStyle_reapplique_le_theme_avec_le_style_verre()
+    {
+        var cut = Render<UiThemeProvider>();
+        cut.Render(p => p.Add(c => c.VisualStyle, UiVisualStyle.Glass));
+
+        var styles = JSInterop.Invocations.Where(i => i.Identifier == "UiInterop.applyGlobalTheme")
+            .Select(i => (string)i.Arguments[3]!).ToList();
+        Assert.Equal(new[] { "default", "glass" }, styles);
+    }
 }
