@@ -42,6 +42,10 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
             "() => getComputedStyle(document.querySelector('.ui-card'), '::before').backdropFilter");
         Assert.Contains("blur", blur);
 
+        // Le cadre d'exemple du site est transparent en verre : les cartes posées dedans montrent l'effet.
+        var frame = await session.Page.EvaluateAsync<string>("() => getComputedStyle(document.querySelector('.doc-example')).backgroundColor");
+        Assert.Equal("rgba(0, 0, 0, 0)", frame);
+
         await session.GotoAsync("composants/boutons?style=default");
         await Assertions.Expect(root).Not.ToHaveAttributeAsync("data-ui-style", "glass");
         Assert.Empty(session.Problems);

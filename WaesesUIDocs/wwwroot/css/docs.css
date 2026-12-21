@@ -29,6 +29,9 @@
 .doc-example-code > summary:hover { color: var(--text-main); }
 .doc-example-code .ui-code-block { margin: 0; border-radius: 0; }
 .doc-example-file { margin: 0; padding: .5rem 1.1rem; color: var(--text-muted); font-family: var(--font-mono); font-size: .8rem; }
+/* Style verre (?style=glass) : le cadre d'exemple devient transparent, sinon son fond opaque cacherait l'effet des cartes. */
+[data-ui-style="glass"] .doc-example { background: transparent; border-color: var(--glass-border); }
+[data-ui-style="glass"] .doc-example-code { background: var(--glass-surface-strong); }
 
 /* Tableau d'API */
 .api-table { margin: 1.5rem 0 2.5rem; }
