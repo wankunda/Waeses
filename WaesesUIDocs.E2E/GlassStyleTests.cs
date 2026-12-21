@@ -36,6 +36,8 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         await Assertions.Expect(root).ToHaveAttributeAsync("data-ui-style", "glass");
 
         // Les boutons pleins deviennent du verre teinté : leur fond laisse passer ce qui est derrière.
+        // Sans transitions : juste après la pose de l'attribut, la couleur serait lue en plein fondu.
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = "*, *::before, *::after { transition: none !important; animation: none !important; }" });
         var button = await session.Page.EvaluateAsync<string>("() => getComputedStyle(document.querySelector('.ui-btn-filled, .ui-btn-primary')).backgroundColor");
         Assert.Matches(@"rgba\(.*,\s*0?\.\d+\)|/\s*0?\.\d+\)", button);   // alpha < 1 : « rgba(…, 0.8) » ou « color(srgb … / 0.8) »
 
