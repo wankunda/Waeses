@@ -595,3 +595,123 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     -webkit-backdrop-filter: blur(8px);
 }
 [data-ui-style="glass"][data-theme="dark"] :is(.ui-input, .ui-select, .ui-multiselect-trigger) { border-color: var(--border-strong); }
+
+/* --- Style verre : boutons, cases, radios, interrupteurs, curseurs, champs et alertes ---
+   Chaque contrôle lit sa couleur dans --glass-c : fond translucide teinté de cette couleur, bordure de la même
+   couleur, texte mêlé à --text-main (55 %) pour rester lisible (au moins 4,5:1 sur les palettes livrées),
+   et une lueur de la couleur en mode sombre. */
+[data-ui-style="glass"] { --glass-glow: 0 4px 14px; }
+[data-ui-style="glass"][data-theme="dark"] { --glass-glow: 0 0 18px -2px; }
+
+[data-ui-style="glass"] .ui-btn-primary { --glass-c: var(--primary); }
+[data-ui-style="glass"] .ui-btn-success { --glass-c: var(--success); }
+[data-ui-style="glass"] .ui-btn-danger { --glass-c: var(--danger); }
+[data-ui-style="glass"] .ui-btn-warning { --glass-c: var(--warning); }
+[data-ui-style="glass"] .ui-btn-info { --glass-c: var(--info); }
+[data-ui-style="glass"] .ui-btn-filled { --glass-c: var(--ui-c, var(--primary)); }
+
+/* Boutons pleins : verre teinté de leur couleur. */
+[data-ui-style="glass"] :is(.ui-btn-primary, .ui-btn-success, .ui-btn-danger, .ui-btn-warning, .ui-btn-info, .ui-btn-filled) {
+    background: color-mix(in srgb, var(--glass-c) 16%, var(--glass-surface-strong));
+    color: color-mix(in srgb, var(--glass-c) 55%, var(--text-main));
+    border-color: color-mix(in srgb, var(--glass-c) 45%, transparent);
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--glass-c) 25%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+}
+[data-ui-style="glass"] :is(.ui-btn-primary, .ui-btn-success, .ui-btn-danger, .ui-btn-warning, .ui-btn-info, .ui-btn-filled):hover:not(:disabled):not(.ui-btn-disabled) {
+    background: color-mix(in srgb, var(--glass-c) 26%, var(--glass-surface-strong));
+    border-color: color-mix(in srgb, var(--glass-c) 65%, transparent);
+    filter: none;
+}
+
+/* Secondaire : verre neutre. Contour : bordure plus marquée. Fantôme : sans fond. */
+[data-ui-style="glass"] .ui-btn-secondary {
+    background: var(--glass-surface-strong);
+    color: var(--text-main);
+    border-color: var(--glass-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+[data-ui-style="glass"] .ui-btn-secondary:hover:not(:disabled) { background: var(--glass-field); border-color: var(--border-strong); }
+[data-ui-style="glass"] :is(.ui-btn-outline, .ui-btn-outlined) {
+    background: var(--glass-surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+[data-ui-style="glass"] .ui-btn-ghost:hover:not(:disabled) { background: var(--glass-surface); }
+
+/* Champs : coins arrondis, lueur de la couleur primaire au focus (plus forte en sombre). */
+[data-ui-style="glass"] :is(.ui-input, .ui-select, .ui-multiselect-trigger):focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent), 0 0 18px -4px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+[data-ui-style="glass"][data-theme="dark"] :is(.ui-input, .ui-select, .ui-multiselect-trigger):focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 35%, transparent), 0 0 22px -2px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+/* Cases et radios : fond verre, bordure fine ; cochés, fond teinté et coche ou point de la couleur. */
+[data-ui-style="glass"] :is(.ui-checkbox-box, .ui-radio-outer) {
+    background-color: var(--glass-field);
+    border-color: color-mix(in srgb, var(--text-secondary) 45%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+[data-ui-style="glass"] .ui-checkbox-checked .ui-checkbox-box,
+[data-ui-style="glass"] .ui-radio-checked .ui-radio-outer {
+    background-color: color-mix(in srgb, var(--ui-c, var(--primary)) 16%, var(--glass-field));
+    border-color: var(--ui-c, var(--primary));
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--ui-c, var(--primary)) 25%, transparent);
+}
+[data-ui-style="glass"] .ui-checkbox-checked .ui-checkbox-box svg { color: var(--ui-c, var(--primary)); }
+[data-ui-style="glass"] .ui-radio-checked .ui-radio-inner { background-color: var(--ui-c, var(--primary)); }
+
+/* Interrupteurs : piste en pilule teintée, pouce blanc ; activé, piste de la couleur. */
+[data-ui-style="glass"] .ui-switch-track {
+    background-color: color-mix(in srgb, var(--text-secondary) 22%, var(--glass-surface));
+    border-color: var(--glass-border);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+[data-ui-style="glass"] .ui-switch-active .ui-switch-track {
+    background-color: color-mix(in srgb, var(--ui-c, var(--primary)) 70%, var(--glass-surface));
+    border-color: var(--ui-c, var(--primary));
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--ui-c, var(--primary)) 30%, transparent);
+}
+[data-ui-style="glass"] .ui-switch-thumb { box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.6); }
+
+/* Curseur : piste fine, pouce blanc cerclé de la couleur avec un halo. */
+[data-ui-style="glass"] .ui-slider-container .ui-slider {
+    height: 4px;
+    background: color-mix(in srgb, var(--text-secondary) 25%, var(--glass-surface));
+}
+[data-ui-style="glass"] .ui-slider-container .ui-slider::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border: 2px solid var(--ui-c, var(--primary));
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--ui-c, var(--primary)) 18%, transparent), var(--glass-glow) color-mix(in srgb, var(--ui-c, var(--primary)) 35%, transparent);
+}
+[data-ui-style="glass"] .ui-slider-container .ui-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    background: #ffffff;
+    border: 2px solid var(--ui-c, var(--primary));
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--ui-c, var(--primary)) 18%, transparent), var(--glass-glow) color-mix(in srgb, var(--ui-c, var(--primary)) 35%, transparent);
+}
+
+/* Alertes : fond verre teinté et bordure de leur couleur ; le texte est mêlé à --text-main pour le contraste. */
+[data-ui-style="glass"] .ui-alert-primary { --glass-c: var(--primary); }
+[data-ui-style="glass"] .ui-alert-success { --glass-c: var(--success); }
+[data-ui-style="glass"] .ui-alert-danger { --glass-c: var(--danger); }
+[data-ui-style="glass"] .ui-alert-warning { --glass-c: var(--warning); }
+[data-ui-style="glass"] .ui-alert-info { --glass-c: var(--info); }
+[data-ui-style="glass"] .ui-alert:is(.ui-v-text, .ui-v-outlined) { --glass-c: var(--ui-c); }
+[data-ui-style="glass"] :is(.ui-alert-primary, .ui-alert-success, .ui-alert-danger, .ui-alert-warning, .ui-alert-info, .ui-alert.ui-v-text, .ui-alert.ui-v-outlined) {
+    background: color-mix(in srgb, var(--glass-c) 14%, var(--glass-surface-strong));
+    color: color-mix(in srgb, var(--glass-c) 55%, var(--text-main));
+    border-color: color-mix(in srgb, var(--glass-c) 50%, transparent);
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--glass-c) 15%, transparent);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+}
