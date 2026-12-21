@@ -38,6 +38,15 @@ public enum UiTheme
     Dark
 }
 
+/// <summary>Apparence des surfaces, appliquée par <see cref="UiThemeProvider"/> (attribut <c>data-ui-style</c> sur la racine).</summary>
+public enum UiVisualStyle
+{
+    /// <summary>Surfaces pleines : le style habituel.</summary>
+    Default,
+    /// <summary>Verre dépoli (glassmorphism) : cartes, dialogues, menus et toasts translucides et floutés.</summary>
+    Glass
+}
+
 public enum UiSkeletonVariant
 {
     Text,

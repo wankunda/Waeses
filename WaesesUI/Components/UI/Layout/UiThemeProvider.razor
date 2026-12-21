@@ -22,6 +22,11 @@
     /// <summary>Mode : clair, sombre ou celui du système.</summary>
     [Parameter] public UiTheme Theme { get; set; } = UiTheme.System;
     /// <summary>
+    /// Apparence des surfaces : <see cref="UiVisualStyle.Default"/> (pleines) ou <see cref="UiVisualStyle.Glass"/> (verre dépoli).
+    /// Pose <c>data-ui-style="glass"</c> sur la racine du document.
+    /// </summary>
+    [Parameter] public UiVisualStyle VisualStyle { get; set; } = UiVisualStyle.Default;
+    /// <summary>
     /// Thème décrit en C# (couleurs claires/sombres, typographie, rayons). Par défaut <see cref="UiOptions.Theme"/>.
     /// Lorsqu'il est défini, il remplace les palettes <see cref="Primary"/>… ci-dessous.
     /// </summary>
@@ -43,7 +48,7 @@
     protected override void OnParametersSet()
     {
         _themeCss = (Definition ?? Options.Theme)?.ToCss();
-        _wantedConfiguration = $"{_themeCss}|{Theme}|{Density}|{Primary.Name}|{Secondary.Name}|{Success.Name}|{Danger.Name}|{Warning.Name}|{Info.Name}";
+        _wantedConfiguration = $"{_themeCss}|{Theme}|{Density}|{VisualStyle}|{Primary.Name}|{Secondary.Name}|{Success.Name}|{Danger.Name}|{Warning.Name}|{Info.Name}";
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -56,7 +61,7 @@
         _appliedConfiguration = _wantedConfiguration;
         try
         {
-            await JS.InvokeVoidAsync("UiInterop.applyGlobalTheme", Theme.ToString().ToLowerInvariant(), Density.ToString().ToLowerInvariant(), GetPaletteTokens());
+            await JS.InvokeVoidAsync("UiInterop.applyGlobalTheme", Theme.ToString().ToLowerInvariant(), Density.ToString().ToLowerInvariant(), GetPaletteTokens(), VisualStyle.ToString().ToLowerInvariant());
         }
         catch (JSDisconnectedException)
         {

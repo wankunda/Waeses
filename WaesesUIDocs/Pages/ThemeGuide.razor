@@ -12,6 +12,11 @@
                     Description="Choisissez une couleur : voici les teintes calculées et la feuille de style générée pour le mode clair." />
     </DocSection>
 
+    <DocSection Title="Style verre dépoli" Description="Le paramètre `VisualStyle` du provider rend les cartes, dialogues, menus, popovers et toasts translucides et floutés (glassmorphism). Il pose `data-ui-style=&quot;glass&quot;` sur `&lt;html&gt;` et ne fait que redéfinir des variables : le style par défaut ne change pas. Le flou ne se voit que s'il y a quelque chose derrière, c'est pourquoi le fond de page reçoit des taches de couleur, remplaçables par la variable `--glass-page-bg`. Les champs restent presque opaques et les alertes gardent leurs couleurs pour le contraste ; vérifiez quand même la lisibilité sur votre propre fond.">
+        <UiCodeBlock Code="@Snippets.ThemeGlass" Language="razor" />
+        <UiCodeBlock Code="@Snippets.ThemeGlassBackground" Language="css" />
+    </DocSection>
+
     <DocSection Title="Contraste et accessibilité" Description="Les couleurs sémantiques du thème par défaut (vert, ambre, cyan et, dans une moindre mesure, rouge) sont lumineuses : utilisées comme texte sur fond clair, elles n'atteignent pas le rapport de contraste de 4,5:1 exigé par WCAG AA, et le texte blanc d'un bouton plein y est peu lisible. `UiThemeDefinition.Accessible()` est un préréglage qui assombrit (mode clair) ou éclaircit (mode sombre) ces couleurs juste assez, en gardant leur teinte. Chaque couleur y est vérifiée par des tests dans tous ses rôles : texte sur la surface, sur sa teinte claire, et sous le texte d'un bouton plein, au repos et au survol.">
         <UiCodeBlock Code="@Snippets.ThemeAccessible" Language="razor" />
         <DocExample Example="typeof(ContrastTable)" Title="Contrastes mesurés"

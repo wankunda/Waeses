@@ -64,7 +64,7 @@ jobs:
         run: dotnet build WaesesUIDocs.E2E --configuration Release
 
       - name: Installer Chromium pour Playwright
-        run: pwsh WaesesUIDocs.E2E/bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+        run: pwsh WaesesUIDocs.E2E/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
 
       - name: Tests de bout en bout (la fixture publie le site elle-même)
         run: dotnet test WaesesUIDocs.E2E --configuration Release --no-build

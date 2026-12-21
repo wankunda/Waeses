@@ -5,6 +5,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 ## [Non publié]
 
 ### Ajouté
+- Style « verre dépoli » (glassmorphism) en option : `<UiThemeProvider VisualStyle="UiVisualStyle.Glass" />` pose `data-ui-style="glass"` sur `<html>`. Cartes, dialogues, tiroir, menus, popovers et toasts deviennent translucides et floutés, en clair comme en sombre, sur un fond de page à taches de couleur (`--glass-page-bg`). Les champs restent presque opaques et les alertes inchangées pour le contraste. Retour à des surfaces pleines si le navigateur ne gère pas `backdrop-filter` ou si l'utilisateur demande moins de transparence. Le style par défaut ne change pas.
 - `UiCommandPalette` : recherche d'actions groupées, raccourci global (`Ctrl+K` par défaut), navigation clavier et commandes asynchrones. `IUiCommandPaletteService.OpenAsync` permet de l'ouvrir depuis n'importe quel composant.
 - `UiTreeView<TItem>` / `UiTreeNode<TItem>` : arborescence hiérarchique avec sélection liée, modèles de rendu, états désactivés, expansion et navigation clavier accessible.
 - `IsOpen` / `IsOpenChanged` sur `UiNavMenu` et `UiNavBar` pour gérer leur état d'ouverture depuis le parent (`@bind-IsOpen`).
