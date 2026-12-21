@@ -16,7 +16,10 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
     {
         "guides/theme",
         "composants/cartes-et-listes",
+        "composants/boutons",
         "composants/champ-de-saisie",
+        "composants/cases-et-curseurs",
+        "composants/formulaire",
         "composants/alertes-et-etats",
         "composants/menus",
         "composants/dialogues"
@@ -32,6 +35,12 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         var root = session.Page.Locator("html");
         await Assertions.Expect(root).ToHaveAttributeAsync("data-ui-style", "glass");
 
+        // Les boutons pleins deviennent du verre teinté : leur fond laisse passer ce qui est derrière.
+        // Sans transitions : juste après la pose de l'attribut, la couleur serait lue en plein fondu.
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = "*, *::before, *::after { transition: none !important; animation: none !important; }" });
+        var button = await session.Page.EvaluateAsync<string>("() => getComputedStyle(document.querySelector('.ui-btn-filled, .ui-btn-primary')).backgroundColor");
+        Assert.Matches(@"rgba\(.*,\s*0?\.\d+\)|/\s*0?\.\d+\)", button);   // alpha < 1 : « rgba(…, 0.8) » ou « color(srgb … / 0.8) »
+
         // Navigation interne (sans rechargement) : le layout garde le style choisi.
         await session.Page.Locator("a[href='composants/cartes-et-listes']").First.ClickAsync();
         await session.Page.WaitForURLAsync("**/composants/cartes-et-listes");
@@ -41,6 +50,10 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         var blur = await session.Page.EvaluateAsync<string>(
             "() => getComputedStyle(document.querySelector('.ui-card'), '::before').backdropFilter");
         Assert.Contains("blur", blur);
+
+        // Le cadre d'exemple du site est transparent en verre : les cartes posées dedans montrent l'effet.
+        var frame = await session.Page.EvaluateAsync<string>("() => getComputedStyle(document.querySelector('.doc-example')).backgroundColor");
+        Assert.Equal("rgba(0, 0, 0, 0)", frame);
 
         await session.GotoAsync("composants/boutons?style=default");
         await Assertions.Expect(root).Not.ToHaveAttributeAsync("data-ui-style", "glass");
@@ -92,7 +105,7 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = "*, *::before, *::after { transition: none !important; animation: none !important; }" });
         await CaptureAsync(session, $"cartes-{scheme}");
 
-        foreach (var href in new[] { "composants/champ-de-saisie", "composants/alertes-et-etats", "composants/boutons" })
+        foreach (var href in new[] { "composants/champ-de-saisie", "composants/cases-et-curseurs", "composants/alertes-et-etats", "composants/boutons" })
         {
             await session.Page.Locator($"a[href='{href}']").First.ClickAsync();
             await session.Page.WaitForURLAsync("**/" + href);
