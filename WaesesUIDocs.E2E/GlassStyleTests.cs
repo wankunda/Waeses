@@ -18,7 +18,9 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         "composants/cartes-et-listes",
         "composants/boutons",
         "composants/champ-de-saisie",
+        "composants/liste-de-choix",
         "composants/cases-et-curseurs",
+        "composants/progression-et-chargement",
         "composants/formulaire",
         "composants/alertes-et-etats",
         "composants/menus",
@@ -130,6 +132,61 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         });
         var blocking = results.Violations.Where(v => v.Impact is "critical" or "serious").ToList();
         Assert.True(blocking.Count == 0, Describe("composants/dialogues (dialogue ouvert)", scheme, blocking));
+        Assert.Empty(session.Problems);
+    }
+
+    [Theory]
+    [MemberData(nameof(Schemes))]
+    public async Task Champs_listes_progression_et_toasts_sont_en_verre(ColorScheme scheme)
+    {
+        const string NoTransitions = "*, *::before, *::after { transition: none !important; animation: none !important; }";
+        await using var session = await DocsSession.OpenAsync(site, "composants/champ-de-saisie?style=glass", scheme: scheme);
+        await session.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = NoTransitions });
+
+        // Champ de texte : verre translucide et flouté.
+        var input = await session.Page.EvaluateAsync<string[]>(
+            "() => { const s = getComputedStyle(document.querySelector('.ui-input')); return [s.backgroundColor, s.backdropFilter]; }");
+        Assert.Matches(@"rgba\(.*,\s*0?\.\d+\)|/\s*0?\.\d+\)", input[0]);
+        Assert.Contains("blur", input[1]);
+        await CaptureAsync(session, $"champs-{scheme}");
+
+        // Liste de choix : flèche dessinée à la place de celle du navigateur.
+        await session.GotoAsync("composants/liste-de-choix?style=glass");
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = NoTransitions });
+        var select = await session.Page.EvaluateAsync<string[]>(
+            "() => { const s = getComputedStyle(document.querySelector('select.ui-select')); return [s.appearance, s.backgroundImage]; }");
+        Assert.Equal("none", select[0]);
+        Assert.Contains("data:image/svg+xml", select[1]);
+        await CaptureAsync(session, $"listes-{scheme}");
+
+        // Barre de progression : rail bordé en verre, barre avec une lueur.
+        await session.GotoAsync("composants/progression-et-chargement?style=glass");
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = NoTransitions });
+        var progress = await session.Page.EvaluateAsync<string[]>(
+            "() => [getComputedStyle(document.querySelector('.ui-progress-track')).borderTopWidth, getComputedStyle(document.querySelector('.ui-progress-fill')).boxShadow]");
+        Assert.Equal("1px", progress[0]);
+        Assert.NotEqual("none", progress[1]);
+        await CaptureAsync(session, $"progression-{scheme}");
+
+        // Toast : verre teinté, fine bordure de sa couleur au lieu du liseré épais, et lisible.
+        await session.GotoAsync("composants/dialogues?style=glass");
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = NoTransitions });
+        await session.Preview("Notifications").GetByRole(AriaRole.Button, new LocatorGetByRoleOptions { Name = "Information" }).ClickAsync();
+        var toast = session.Page.Locator(".ui-toast-info");
+        await Assertions.Expect(toast).ToBeVisibleAsync();
+        var toastStyle = await toast.EvaluateAsync<string[]>("t => { const s = getComputedStyle(t); return [s.borderLeftWidth, s.backdropFilter, s.backgroundColor]; }");
+        Assert.Equal("1px", toastStyle[0]);
+        Assert.Contains("blur", toastStyle[1]);
+        Assert.Matches(@"rgba\(.*,\s*0?\.\d+\)|/\s*0?\.\d+\)", toastStyle[2]);
+        await CaptureAsync(session, $"toast-{scheme}");
+
+        var results = await session.Page.RunAxe(new AxeRunOptions
+        {
+            RunOnly = new RunOnlyOptions { Type = "tag", Values = new List<string> { "wcag2a", "wcag2aa", "wcag21a", "wcag21aa" } }
+        });
+        var blocking = results.Violations.Where(v => v.Impact is "critical" or "serious").ToList();
+        Assert.True(blocking.Count == 0, Describe("composants/dialogues (toast affiché)", scheme, blocking));
         Assert.Empty(session.Problems);
     }
 
