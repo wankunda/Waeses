@@ -8,7 +8,7 @@ namespace WaesesUI.Tests;
 /// Blazor retire un attribut dont la valeur est <c>false</c> : <c>aria-checked="@bool"</c> disparaît quand la case est décochée,
 /// et un rôle <c>checkbox</c> sans <c>aria-checked</c> est invalide. Ces attributs doivent toujours porter "true" ou "false".
 /// </summary>
-public sealed class AriaBooleanTests : TestContext
+public sealed class AriaBooleanTests : BunitContext
 {
     public AriaBooleanTests()
     {

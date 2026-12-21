@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace WaesesUI.Tests;
 
 /// <summary>Régressions trouvées par axe-core dans un vrai navigateur (voir les tests de bout en bout de la documentation).</summary>
-public sealed class AccessibilityFixesTests : TestContext
+public sealed class AccessibilityFixesTests : BunitContext
 {
     private sealed record Skill(string Code, string Name);
 

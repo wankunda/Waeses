@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class NavBarTests : TestContext
+public sealed class NavBarTests : BunitContext
 {
     private static readonly NavigationItem[] Items =
     {
@@ -98,7 +98,7 @@ public sealed class NavBarTests : TestContext
         Assert.False(IsOpen());
 
         Open();
-        Services.GetRequiredService<FakeNavigationManager>().NavigateTo("activites");
+        Services.GetRequiredService<BunitNavigationManager>().NavigateTo("activites");
         cut.WaitForAssertion(() => Assert.False(IsOpen()));
     }
 

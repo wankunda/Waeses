@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class TableAndA11yTests : TestContext
+public sealed class TableAndA11yTests : BunitContext
 {
     private sealed record Person(string Name, int Age);
 

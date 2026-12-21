@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class CommandPaletteTests : TestContext
+public sealed class CommandPaletteTests : BunitContext
 {
     private static readonly UiCommand[] Commands =
     [

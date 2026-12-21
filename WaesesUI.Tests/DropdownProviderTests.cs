@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class DropdownProviderTests : TestContext
+public sealed class DropdownProviderTests : BunitContext
 {
     private sealed record City(int Id, string Name);
 
@@ -92,7 +92,7 @@ public sealed class DropdownProviderTests : TestContext
     public void Combobox_expose_les_attributs_aria_du_champ()
     {
         var cut = RenderCombobox();
-        cut.SetParametersAndRender(p => p.Add(c => c.ErrorMessage, "Choix requis"));
+        cut.Render(p => p.Add(c => c.ErrorMessage, "Choix requis"));
 
         var input = cut.Find("input");
         Assert.Equal("true", input.GetAttribute("aria-invalid"));

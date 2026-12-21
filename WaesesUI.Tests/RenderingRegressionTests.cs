@@ -7,7 +7,7 @@ using Microsoft.JSInterop;
 namespace WaesesUI.Tests;
 
 /// <summary>Régressions trouvées dans un vrai navigateur par les tests de bout en bout de la documentation.</summary>
-public sealed class RenderingRegressionTests : TestContext
+public sealed class RenderingRegressionTests : BunitContext
 {
     public RenderingRegressionTests()
     {
@@ -56,7 +56,7 @@ public sealed class RenderingRegressionTests : TestContext
     {
         var cut = RenderRadios("a");
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Value, "b"));
+        cut.Render(p => p.Add(c => c.Value, "b"));
 
         Assert.Equal(new[] { "false", "true", "false" }, Checked(cut));
         Assert.Equal(new[] { "-1", "0", "-1" }, cut.FindAll("[role=radio]").Select(r => r.GetAttribute("tabindex")!).ToArray());   // un seul arrêt de tabulation
@@ -111,12 +111,12 @@ public sealed class RenderingRegressionTests : TestContext
     }
 
     [Fact]
-    public void Liberer_le_bouton_de_copie_pendant_l_attente_ne_leve_rien()
+    public async Task Liberer_le_bouton_de_copie_pendant_l_attente_ne_leve_rien()
     {
         var cut = Render<UiCopyButton>(p => p.Add(c => c.Text, "x"));
         cut.Find("button").Click();
 
-        var ex = Record.Exception(() => DisposeComponents());
+        var ex = await Record.ExceptionAsync(async () => await DisposeComponentsAsync());
 
         Assert.Null(ex);
     }

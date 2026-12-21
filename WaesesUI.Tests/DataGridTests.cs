@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class DataGridTests : TestContext
+public sealed class DataGridTests : BunitContext
 {
     private sealed record Person(string Name, int Age, string City);
 
@@ -151,11 +151,11 @@ public sealed class DataGridTests : TestContext
         cut.FindAll(".ui-datagrid-columns-item input")[1].Change(true);
         Assert.Contains("Âge", Headers(cut));
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Columns, Columns(ageHidden: true)));
+        cut.Render(p => p.Add(c => c.Columns, Columns(ageHidden: true)));
         cut.WaitForAssertion(() => Assert.Contains("Âge", Headers(cut)));
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Columns, Columns(ageHidden: false)));
-        cut.SetParametersAndRender(p => p.Add(c => c.Columns, Columns(ageHidden: true)));    // le paramètre change : il reprend la main
+        cut.Render(p => p.Add(c => c.Columns, Columns(ageHidden: false)));
+        cut.Render(p => p.Add(c => c.Columns, Columns(ageHidden: true)));    // le paramètre change : il reprend la main
         cut.WaitForAssertion(() => Assert.DoesNotContain("Âge", Headers(cut)));
     }
 
@@ -165,7 +165,7 @@ public sealed class DataGridTests : TestContext
         var cut = RenderGrid(columns: Columns(cellText: "v1"));
         cut.WaitForAssertion(() => Assert.Equal("v1-Cora", Names(cut)[0]));
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Columns, Columns(cellText: "v2")));
+        cut.Render(p => p.Add(c => c.Columns, Columns(cellText: "v2")));
 
         cut.WaitForAssertion(() => Assert.Equal("v2-Cora", Names(cut)[0]));
     }

@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class CarouselAndPopoverTests : TestContext
+public sealed class CarouselAndPopoverTests : BunitContext
 {
     private static readonly UiCarouselItem[] Items =
     {
@@ -63,7 +63,7 @@ public sealed class CarouselAndPopoverTests : TestContext
         var cut = RenderCarousel();
         cut.Find(".ui-carousel-control.next").Click();
 
-        cut.SetParametersAndRender(p => p.Add(c => c.AriaLabel, "Autre"));
+        cut.Render(p => p.Add(c => c.AriaLabel, "Autre"));
 
         Assert.Equal("2 / 3", ActiveLabel(cut));
     }
@@ -72,7 +72,7 @@ public sealed class CarouselAndPopoverTests : TestContext
     public void Carousel_suit_le_parametre_ActiveIndex_quand_il_change()
     {
         var cut = RenderCarousel(p => p.Add(c => c.ActiveIndex, 0));
-        cut.SetParametersAndRender(p => p.Add(c => c.ActiveIndex, 2));
+        cut.Render(p => p.Add(c => c.ActiveIndex, 2));
         Assert.Equal("3 / 3", ActiveLabel(cut));
     }
 
@@ -182,12 +182,12 @@ public sealed class CarouselAndPopoverTests : TestContext
     }
 
     [Fact]
-    public void Panel_retire_son_entree_a_la_destruction()
+    public async Task Panel_retire_son_entree_a_la_destruction()
     {
         var service = Services.GetRequiredService<IUiPopoverService>();
         Render<UiPopoverPanel>(p => p.Add(c => c.Open, false));
         Assert.Single(service.Entries);
-        DisposeComponents();
+        await DisposeComponentsAsync();
         Assert.Empty(service.Entries);
     }
 }

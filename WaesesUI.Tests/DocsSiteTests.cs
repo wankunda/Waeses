@@ -10,7 +10,7 @@ namespace WaesesUI.Tests;
 /// <summary>
 /// Garde-fous du site de documentation : pages, exemples, liens et tableaux d'API restent cohérents entre eux.
 /// </summary>
-public sealed class DocsSiteTests : TestContext
+public sealed class DocsSiteTests : BunitContext
 {
 
     private static readonly Assembly DocsAssembly = typeof(DocsCatalog).Assembly;

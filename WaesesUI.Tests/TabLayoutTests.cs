@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class TabLayoutTests : TestContext
+public sealed class TabLayoutTests : BunitContext
 {
     private static readonly NavigationItem[] Tabs =
     {
@@ -49,7 +49,7 @@ public sealed class TabLayoutTests : TestContext
     {
         var cut = Render();
 
-        Services.GetRequiredService<FakeNavigationManager>().NavigateTo("transactions");
+        Services.GetRequiredService<BunitNavigationManager>().NavigateTo("transactions");
 
         cut.WaitForAssertion(() => Assert.Equal("Transactions", cut.Find("a.ui-tablayout-tab.active").TextContent.Trim()));
     }

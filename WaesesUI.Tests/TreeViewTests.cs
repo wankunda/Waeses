@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace WaesesUI.Tests;
 
-public sealed class TreeViewTests : TestContext
+public sealed class TreeViewTests : BunitContext
 {
     [Fact]
     public void Rend_une_arborescence_avec_roles_niveaux_et_gabarit()

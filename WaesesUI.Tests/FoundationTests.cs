@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class FoundationTests : TestContext
+public sealed class FoundationTests : BunitContext
 {
     public FoundationTests()
     {
@@ -75,7 +75,7 @@ public sealed class FoundationTests : TestContext
     [Fact]
     public void Les_options_configurees_deviennent_les_valeurs_par_defaut_des_toasts()
     {
-        using var ctx = new TestContext();
+        using var ctx = new BunitContext();
         ctx.Services.AddWaesesUIServices(o => { o.ToastDurationMs = 1234; o.MaxToasts = 2; });
         var toasts = ctx.Services.GetRequiredService<IToastService>();
 

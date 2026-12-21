@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class DecimalInputAndDatePickerTests : TestContext
+public sealed class DecimalInputAndDatePickerTests : BunitContext
 {
     private readonly CultureInfo _previousCulture = CultureInfo.CurrentCulture;
 

@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace WaesesUI.Tests;
 
 /// <summary>Groupes de <see cref="UiNavMenu"/> : titre puis liens en retrait, groupes fixes ou repliables.</summary>
-public sealed class NavMenuGroupsTests : TestContext
+public sealed class NavMenuGroupsTests : BunitContext
 {
     private static readonly NavigationItem[] Items =
     {

@@ -10,7 +10,7 @@ namespace WaesesUI.Tests;
 /// ("JavaScript interop calls cannot be issued at this time") ; à la fermeture d'un circuit, <see cref="JSDisconnectedException"/>.
 /// Libérer un composant ne doit jamais propager ces erreurs (elles finissaient en « unhandled exception » dans les journaux Kestrel).
 /// </summary>
-public sealed class TeardownTests : TestContext
+public sealed class TeardownTests : BunitContext
 {
     public TeardownTests()
     {

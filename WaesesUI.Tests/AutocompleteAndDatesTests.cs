@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class AutocompleteAndDatesTests : TestContext
+public sealed class AutocompleteAndDatesTests : BunitContext
 {
     private sealed record City(int Id, string Name);
 

@@ -6,7 +6,7 @@ using WaesesUIDocs.Docs;
 
 namespace WaesesUI.Tests;
 
-public sealed class DocsInfrastructureTests : TestContext
+public sealed class DocsInfrastructureTests : BunitContext
 {
     public DocsInfrastructureTests()
     {

@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class SelectOptionTests : TestContext
+public sealed class SelectOptionTests : BunitContext
 {
     private enum Level
     {
@@ -256,7 +256,7 @@ public sealed class SelectOptionTests : TestContext
         var cut = RenderItems<string?>("a", new[] { "a" });
         Assert.Single(cut.FindAll("option"));
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Items, new[] { "a", "b", "c" }));
+        cut.Render(p => p.Add(c => c.Items, new[] { "a", "b", "c" }));
 
         Assert.Equal(new[] { "a", "b", "c" }, Values(cut));
     }

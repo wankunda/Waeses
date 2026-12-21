@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class InputBaseTests : TestContext
+public sealed class InputBaseTests : BunitContext
 {
     private sealed class Model
     {
@@ -106,9 +106,9 @@ public sealed class InputBaseTests : TestContext
         Assert.Empty(cut.FindAll("[role=alert]"));
 
         cut.Find("input").Input("x");
-        cut.SetParametersAndRender(p => p.Add(c => c.Value, "x"));      // le parent répercute la valeur liée
+        cut.Render(p => p.Add(c => c.Value, "x"));      // le parent répercute la valeur liée
         cut.Find("input").Input("");
-        cut.SetParametersAndRender(p => p.Add(c => c.Value, ""));
+        cut.Render(p => p.Add(c => c.Value, ""));
 
         cut.WaitForAssertion(() => Assert.Contains("Nom requis", cut.Find("[role=alert]").TextContent));
     }
@@ -123,7 +123,7 @@ public sealed class InputBaseTests : TestContext
 
         await cut.InvokeAsync(() => context.Validate());
         var before = calls;
-        DisposeComponents();
+        await DisposeComponentsAsync();
         await Renderer.Dispatcher.InvokeAsync(() => context.Validate());
 
         Assert.True(before > 0);

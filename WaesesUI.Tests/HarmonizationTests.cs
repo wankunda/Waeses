@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class HarmonizationTests : TestContext
+public sealed class HarmonizationTests : BunitContext
 {
     public HarmonizationTests()
     {

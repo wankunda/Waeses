@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace WaesesUI.Tests;
 
 // UiToastContainer.Position définit la position par défaut ; un toast garde la sienne s'il en demande une.
-public sealed class ToastPositionTests : TestContext
+public sealed class ToastPositionTests : BunitContext
 {
     public ToastPositionTests() => Services.AddWaesesUIServices(o => o.ToastPosition = ToastPosition.TopLeft);
 
@@ -65,7 +65,7 @@ public sealed class ToastPositionTests : TestContext
         Toasts.ShowToast("a");
         Toasts.ShowToast("à part", position: ToastPosition.BottomLeft);
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Position, ToastPosition.BottomRight));
+        cut.Render(p => p.Add(c => c.Position, ToastPosition.BottomRight));
 
         var classes = Classes(cut);
         Assert.Contains("ui-toast-bottomright", classes);

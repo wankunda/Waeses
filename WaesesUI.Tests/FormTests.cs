@@ -7,7 +7,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class FormTests : TestContext
+public sealed class FormTests : BunitContext
 {
     private sealed class Person
     {

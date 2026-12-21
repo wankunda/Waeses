@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class ThemeDefinitionTests : TestContext
+public sealed class ThemeDefinitionTests : BunitContext
 {
     public ThemeDefinitionTests()
     {

@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-public sealed class ColorVariantTests : TestContext
+public sealed class ColorVariantTests : BunitContext
 {
     public ColorVariantTests()
     {

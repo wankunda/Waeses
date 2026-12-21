@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace WaesesUI.Tests;
 
 /// <summary>Service de dialogue façon MudBlazor : options, UiDialog, instance en cascade, boîte de message, dialogue en ligne.</summary>
-public sealed class DialogServiceTests : TestContext
+public sealed class DialogServiceTests : BunitContext
 {
     public DialogServiceTests()
     {
@@ -284,10 +284,10 @@ public sealed class DialogServiceTests : TestContext
             .Add(c => c.DialogContent, "<p class=\"v1\">Un</p>"));
         provider.WaitForAssertion(() => provider.Find(".v1"));
 
-        inline.SetParametersAndRender(p => p.Add(c => c.DialogContent, "<p class=\"v2\">Deux</p>"));
+        inline.Render(p => p.Add(c => c.DialogContent, "<p class=\"v2\">Deux</p>"));
         provider.WaitForAssertion(() => provider.Find(".v2"));
 
-        inline.SetParametersAndRender(p => p.Add(c => c.Visible, false));
+        inline.Render(p => p.Add(c => c.Visible, false));
         provider.WaitForAssertion(() => Assert.Empty(provider.FindAll(".ui-modal-box")));
     }
 

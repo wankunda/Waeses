@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Components.Web;
 
 namespace WaesesUI.Tests;
 
-public sealed class CalendarTests : TestContext
+public sealed class CalendarTests : BunitContext
 {
     private static readonly CultureInfo Fr = CultureInfo.GetCultureInfo("fr-FR");
 
@@ -246,7 +246,7 @@ public sealed class CalendarTests : TestContext
     {
         var cut = Render(new DateTime(2026, 10, 9));
 
-        cut.SetParametersAndRender(p => p.Add(c => c.Value, new DateTime(2027, 2, 14)));
+        cut.Render(p => p.Add(c => c.Value, new DateTime(2027, 2, 14)));
 
         Assert.Equal("Février 2027", cut.Find(".ui-cal-title").TextContent.Trim());
         Assert.Equal("true", Day(cut, "2027-02-14").GetAttribute("aria-selected"));
