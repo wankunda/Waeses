@@ -175,7 +175,7 @@ public sealed class DocsSiteTests : BunitContext
                 var href = link.GetAttribute("href")!;
                 if (href.Contains("://") || href.StartsWith('#') || href.StartsWith("mailto:") || href.StartsWith("data:") || href.StartsWith("blob:")) continue;
 
-                var target = href.Trim('/');
+                var target = href.Split('?', '#')[0].Trim('/');   // la requête (?style=glass) ne change pas la page
                 if (!known.Contains(target)) broken.Add($"{type.Name} -> {href}");
             }
         }

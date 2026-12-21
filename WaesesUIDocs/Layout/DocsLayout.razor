@@ -1,4 +1,6 @@
 @inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Navigation
 
 @* Les providers sont ceux que les exemples (dialogues, toasts, popovers) attendent dans le layout. *@
 <UiLayout BrandText="WaesesUI" BrandIcon="👽" VersionText="@Version" ShowFooter="false" MainBody="@Body">
@@ -25,13 +27,17 @@
 <UiMessageBoxProvider />
 <UiDialogProvider />
 <UiPopoverProvider />
-<UiThemeProvider Theme="UiTheme.System" Definition="_theme" />
+<UiThemeProvider Theme="UiTheme.System" Definition="_theme" VisualStyle="_visualStyle" />
 
 @code {
     // Palette conforme WCAG AA : le site de documentation est contrôlé par axe-core (tests E2E).
     private readonly UiThemeDefinition _theme = UiThemeDefinition.Accessible();
 
     private string _query = string.Empty;
+
+    // Style des surfaces, choisi par l'adresse : ?style=glass (verre dépoli) ou ?style=default.
+    // Le layout reste en place d'une page à l'autre : le choix est gardé tant qu'une adresse ne le change pas.
+    private UiVisualStyle _visualStyle = UiVisualStyle.Default;
     private IReadOnlyList<NavigationItem> _items = DocsCatalog.ToNavigation(DocsCatalog.Entries);
 
     /// <summary>Version de la bibliothèque documentée.</summary>
@@ -47,6 +53,39 @@
             return "v" + (plus >= 0 ? informational![..plus] : informational ?? "?");
         }
     }
+
+    protected override void OnInitialized()
+    {
+        ReadVisualStyle(Navigation.Uri);
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        if (ReadVisualStyle(e.Location))
+        {
+            StateHasChanged();
+        }
+    }
+
+    /// <summary>Lit <c>style</c> dans l'adresse ; renvoie <c>true</c> si le style a changé.</summary>
+    private bool ReadVisualStyle(string uri)
+    {
+        var query = new Uri(uri).Query.TrimStart('?');
+        foreach (var pair in query.Split('&', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var parts = pair.Split('=', 2);
+            if (parts.Length == 2 && parts[0] == "style" && Enum.TryParse<UiVisualStyle>(parts[1], ignoreCase: true, out var style) && Enum.IsDefined(style))
+            {
+                var changed = style != _visualStyle;
+                _visualStyle = style;
+                return changed;
+            }
+        }
+        return false;
+    }
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
 
     private void OnSearch(ChangeEventArgs e)
     {
