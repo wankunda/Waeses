@@ -9,6 +9,7 @@ Tests de bout en bout du site de documentation, dans un **vrai Chromium** (Playw
 | `NavigationTests` | chaque page démarre en WebAssembly sans erreur (console, exception, requête échouée), liens profonds, navigation sans rechargement, bouton retour, menu groupé, recherche, thème clair/sombre persistant, absence de débordement horizontal sur mobile (390 px) |
 | `ComponentTests` | bouton en chargement, lien désactivé, validation de champ, saisie différée, liste de choix, formulaire, grille (tri, filtres, serveur, **virtualisation avec 20 000 lignes**, édition), dialogue (résultat, piège du focus, Échap, focus rendu au déclencheur), confirmation et toast, popover (rendu à la racine, reste dans l'écran, ferme à Échap et au clic extérieur, placement), aperçu du thème |
 | `AccessibilityTests` | **axe-core** (WCAG 2.0 et 2.1, A et AA) sur chaque page en mode clair et sombre ; échoue sur toute violation grave ou critique |
+| `GlassStyleTests` | style verre dépoli (`?style=glass`) : attribut posé et gardé en naviguant, flou appliqué aux cartes et aux dialogues, axe-core sur les pages riches en surfaces et sur un dialogue ouvert, en clair et en sombre |
 
 ## Lancer les tests
 
@@ -22,6 +23,7 @@ La fixture **publie le site en Release** (comme pour le déploiement, trimming c
 |---|---|
 | `DOCS_E2E_SITE` | dossier `wwwroot` déjà publié : évite la publication à chaque essai (`dotnet publish WaesesUIDocs -c Release -o out`, puis `DOCS_E2E_SITE=out/wwwroot`) |
 | `DOCS_E2E_AXE_STRICT=1` | fait aussi échouer les violations modérées et mineures d'axe (audit) |
+| `DOCS_E2E_SCREENSHOTS` | dossier où enregistrer des captures du style verre (clair et sombre) ; la CI les publie dans l'artefact `captures-style-verre` |
 
 ## Limites
 

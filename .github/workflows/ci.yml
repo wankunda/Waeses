@@ -68,6 +68,16 @@ jobs:
 
       - name: Tests de bout en bout (la fixture publie le site elle-même)
         run: dotnet test WaesesUIDocs.E2E --configuration Release --no-build
+        env:
+          DOCS_E2E_SCREENSHOTS: ${{ github.workspace }}/glass-screenshots
+
+      # Captures du style verre (clair et sombre), pour le regarder sans lancer le site.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-style-verre
+          path: glass-screenshots/
+          if-no-files-found: ignore
 
   # Publication : uniquement sur un tag vX.Y.Z, avec le secret NUGET_API_KEY configuré dans le dépôt.
   publish:
