@@ -498,7 +498,7 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
    STYLE « VERRE DÉPOLI » (GLASSMORPHISM)
    Activé par <UiThemeProvider VisualStyle="UiVisualStyle.Glass" />, qui pose data-ui-style="glass" sur <html>.
    Sans cet attribut, rien ne change. Les surfaces deviennent translucides et floutent ce qui est derrière elles :
-   le fond de page reçoit donc des taches de couleur (--glass-page-bg), sinon le flou ne se verrait pas.
+   le fond de page reçoit une teinte unique de la couleur principale (--glass-page-bg, remplaçable par une image).
    Les champs restent presque opaques et les alertes gardent leurs couleurs, pour le contraste du texte.
    ========================================================================== */
 
@@ -509,11 +509,8 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     --glass-border: rgba(255, 255, 255, 0.7);
     --glass-blur: 16px;
     --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    --glass-page-bg:
-        radial-gradient(40rem 30rem at 10% 10%, hsla(var(--color-primary-h), 90%, 75%, 0.2), transparent 70%),
-        radial-gradient(35rem 28rem at 90% 20%, rgba(251, 146, 60, 0.16), transparent 70%),
-        radial-gradient(45rem 32rem at 50% 100%, rgba(56, 189, 248, 0.18), transparent 70%),
-        var(--bg-app);
+    /* Fond de page : une seule couleur, la couleur principale mêlée au fond de l'application. */
+    --glass-page-bg: color-mix(in srgb, var(--primary) 10%, var(--bg-app));
 }
 
 [data-ui-style="glass"][data-theme="dark"] {
@@ -522,11 +519,7 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     --glass-field: rgba(17, 24, 39, 0.8);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-shadow: 0 0 24px -6px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    --glass-page-bg:
-        radial-gradient(40rem 30rem at 15% 15%, hsla(var(--color-primary-h), 80%, 55%, 0.22), transparent 70%),
-        radial-gradient(35rem 28rem at 85% 25%, rgba(168, 85, 247, 0.18), transparent 70%),
-        radial-gradient(45rem 32rem at 50% 100%, rgba(56, 189, 248, 0.12), transparent 70%),
-        var(--bg-app);
+    --glass-page-bg: color-mix(in srgb, var(--primary) 14%, var(--bg-app));
 }
 
 /* Navigateur sans backdrop-filter, ou utilisateur qui demande moins de transparence : surfaces pleines. */

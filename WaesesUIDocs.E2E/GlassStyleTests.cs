@@ -46,6 +46,11 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         var frame = await session.Page.EvaluateAsync<string>("() => getComputedStyle(document.querySelector('.doc-example')).backgroundColor");
         Assert.Equal("rgba(0, 0, 0, 0)", frame);
 
+        // Le fond de page est une seule couleur (teinte de la couleur principale), sans dégradé ni taches.
+        var page = await session.Page.EvaluateAsync<string[]>("() => { const s = getComputedStyle(document.body); return [s.backgroundImage, s.backgroundColor]; }");
+        Assert.Equal("none", page[0]);
+        Assert.NotEqual("rgba(0, 0, 0, 0)", page[1]);
+
         await session.GotoAsync("composants/boutons?style=default");
         await Assertions.Expect(root).Not.ToHaveAttributeAsync("data-ui-style", "glass");
         Assert.Empty(session.Problems);
