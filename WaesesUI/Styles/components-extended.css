@@ -846,6 +846,9 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
    état d'erreur) : verre teinté de leur couleur (--glass-c), texte mêlé à --text-main pour le contraste.
    États choisis (onglet, jour, page, étape, lien actif) : verre teinté avec une lueur au lieu d'un aplat. */
 
+/* Puces de la sélection multiple : texte mêlé à --text-main, pour rester au-dessus de 4,5:1 sur la teinte du fond. */
+[data-ui-style="glass"] .ui-multiselect-chip { color: color-mix(in srgb, var(--primary) 55%, var(--text-main)); }
+
 /* Panneaux */
 [data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal, .ui-file-preview) {
     position: relative;
