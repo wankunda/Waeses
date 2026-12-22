@@ -853,14 +853,14 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
    États choisis (onglet, jour, page, étape, lien actif) : verre teinté avec une lueur au lieu d'un aplat. */
 
 /* Panneaux */
-[data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal) {
+[data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal, .ui-file-preview) {
     position: relative;
     isolation: isolate;
     background: transparent;
     border-color: var(--glass-border);
     box-shadow: var(--glass-shadow);
 }
-[data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal)::before {
+[data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal, .ui-file-preview)::before {
     content: "";
     position: absolute;
     inset: 0;
