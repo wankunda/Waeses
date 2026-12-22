@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Components.Forms;
 namespace WaesesUI;
 
 /// <summary>
-/// Base commune des champs de saisie (équivalent de MudBaseInput) : paramètres partagés, collecte des erreurs,
+/// Base commune des champs de saisie : paramètres partagés, collecte des erreurs,
 /// validation personnalisée branchée sur <see cref="EditContext"/>, attributs ARIA et saisie différée.
 /// </summary>
 public abstract class UiInputBase<TValue> : InputBase<TValue>

@@ -4,7 +4,7 @@
     <DocSection Title="Providers" Description="Dialogues, boîtes de message et notifications sont affichés par des composants à placer une seule fois dans le layout (voir l'installation) : `UiDialogProvider`, `UiMessageBoxProvider` et `UiToastContainer`.">
     </DocSection>
 
-    <DocSection Title="Dialogue avec un composant" Description="`IUiDialogService.ShowAsync&lt;T&gt;` affiche n'importe quel composant dans un dialogue, comme `IDialogService` de MudBlazor. Dans ce composant, `UiDialog` dessine l'en-tête (`TitleContent`), le contenu (`DialogContent`) et le pied (`DialogActions`). `IUiDialogInstance`, reçu en cascade, ferme le dialogue avec `Close(UiDialogResult.Ok(donnée))` ou `Cancel()` ; l'appelant attend `reference.Result`. `UiDialogParameters&lt;T&gt;` passe les paramètres avec `Add(x =&gt; x.Name, valeur)`, vérifié à la compilation. Plusieurs dialogues peuvent être empilés.">
+    <DocSection Title="Dialogue avec un composant" Description="`IUiDialogService.ShowAsync&lt;T&gt;` affiche n'importe quel composant dans un dialogue. Dans ce composant, `UiDialog` dessine l'en-tête (`TitleContent`), le contenu (`DialogContent`) et le pied (`DialogActions`). `IUiDialogInstance`, reçu en cascade, ferme le dialogue avec `Close(UiDialogResult.Ok(donnée))` ou `Cancel()` ; l'appelant attend `reference.Result`. `UiDialogParameters&lt;T&gt;` passe les paramètres avec `Add(x =&gt; x.Name, valeur)`, vérifié à la compilation. Plusieurs dialogues peuvent être empilés.">
         <DocExample Example="typeof(DialogServiceExample)" Companions="new[] { typeof(EditNameDialog) }" />
     </DocSection>
 
@@ -16,27 +16,25 @@
         <DocExample Example="typeof(InlineDialogExample)" />
     </DocSection>
 
-    <DocSection Title="Boîte de message à trois réponses" Description="`IUiDialogService.ShowMessageBoxAsync` renvoie `true` (Oui), `false` (Non) ou `null` (Annuler, Échap, clic sur le fond), comme `ShowMessageBox` de MudBlazor. Un texte laissé vide masque son bouton.">
+    <DocSection Title="Boîte de message à trois réponses" Description="`IUiDialogService.ShowMessageBoxAsync` renvoie `true` (Oui), `false` (Non) ou `null` (Annuler, Échap, clic sur le fond). Un texte laissé vide masque son bouton.">
         <DocExample Example="typeof(MessageBoxDialogExample)" />
     </DocSection>
 
-    <DocSection Title="Correspondance avec MudBlazor" Description="Les noms suivent ceux de MudBlazor, préfixés par `Ui`. Une page écrite pour `MudDialog` se transpose ligne par ligne.">
+    <DocSection Title="Types de l'API" Description="Les types qui servent à ouvrir, régler et fermer un dialogue.">
         <div class="api-table-wrap">
             <table class="ui-table ui-table-compact">
-                <caption class="api-caption">MudBlazor et WaesesUI</caption>
-                <thead><tr><th scope="col">MudBlazor</th><th scope="col">WaesesUI</th></tr></thead>
+                <caption class="api-caption">Types des dialogues</caption>
+                <thead><tr><th scope="col">Type</th><th scope="col">Rôle</th></tr></thead>
                 <tbody>
-                    <tr><td><code>IDialogService.ShowAsync&lt;T&gt;</code></td><td><code>IUiDialogService.ShowAsync&lt;T&gt;</code> (et <code>ShowAsync(Type, ...)</code>)</td></tr>
-                    <tr><td><code>IDialogService.ShowMessageBox</code></td><td><code>IUiDialogService.ShowMessageBoxAsync</code></td></tr>
-                    <tr><td><code>IDialogReference</code></td><td><code>IUiDialogReference</code> : <code>Result</code>, <code>Dialog</code>, <code>Close</code>, <code>GetReturnValueAsync&lt;T&gt;</code></td></tr>
-                    <tr><td><code>IMudDialogInstance</code></td><td><code>IUiDialogInstance</code> : <code>Close</code>, <code>Cancel</code>, <code>CancelAll</code>, <code>SetTitle</code>, <code>SetOptions</code>, <code>StateHasChanged</code></td></tr>
-                    <tr><td><code>MudDialog</code> (<code>TitleContent</code>, <code>DialogContent</code>, <code>DialogActions</code>)</td><td><code>UiDialog</code>, mêmes noms</td></tr>
-                    <tr><td><code>MudDialogProvider</code></td><td><code>UiDialogProvider</code> : mêmes réglages par défaut</td></tr>
-                    <tr><td><code>DialogOptions</code></td><td><code>UiDialogOptions</code> ; <code>MaxWidth</code> devient <code>Size</code>, <code>CloseButton</code> devient <code>ShowCloseButton</code>, <code>BackdropClick</code> devient <code>CloseOnBackdropClick</code>, <code>CloseOnEscapeKey</code> devient <code>CloseOnEscape</code>, <code>BackgroundClass</code> devient <code>BackdropClass</code></td></tr>
-                    <tr><td><code>DialogOptions.FullWidth</code></td><td>Inutile : la boîte prend toujours toute la largeur permise par <code>Size</code></td></tr>
-                    <tr><td><code>DialogParameters&lt;T&gt;</code></td><td><code>UiDialogParameters&lt;T&gt;</code></td></tr>
-                    <tr><td><code>DialogResult</code></td><td><code>UiDialogResult</code> : <code>Ok</code>, <code>Cancel</code>, <code>Data</code>, <code>DataType</code>, <code>Canceled</code></td></tr>
-                    <tr><td><code>DialogPosition</code>, <code>DefaultFocus</code></td><td><code>UiDialogPosition</code>, <code>UiDefaultFocus</code></td></tr>
+                    <tr><td><code>IUiDialogService</code></td><td>Ouvre un dialogue avec <code>ShowAsync&lt;T&gt;</code> (ou <code>ShowAsync(Type, ...)</code>) et une boîte de message avec <code>ShowMessageBoxAsync</code></td></tr>
+                    <tr><td><code>IUiDialogReference</code></td><td>Poignée sur un dialogue ouvert : <code>Result</code>, <code>Dialog</code>, <code>Close</code>, <code>GetReturnValueAsync&lt;T&gt;</code></td></tr>
+                    <tr><td><code>IUiDialogInstance</code></td><td>Reçu en cascade par le composant affiché : <code>Close</code>, <code>Cancel</code>, <code>CancelAll</code>, <code>SetTitle</code>, <code>SetOptions</code>, <code>StateHasChanged</code></td></tr>
+                    <tr><td><code>UiDialog</code></td><td>Dessine l'en-tête (<code>TitleContent</code>), le contenu (<code>DialogContent</code>) et le pied (<code>DialogActions</code>)</td></tr>
+                    <tr><td><code>UiDialogProvider</code></td><td>Affiche les dialogues ; ses paramètres sont les réglages par défaut</td></tr>
+                    <tr><td><code>UiDialogOptions</code></td><td>Réglages d'un dialogue : <code>Size</code>, <code>Position</code>, <code>ShowCloseButton</code>, <code>CloseOnBackdropClick</code>, <code>CloseOnEscape</code>, <code>BackdropClass</code>... La boîte prend toute la largeur permise par <code>Size</code>.</td></tr>
+                    <tr><td><code>UiDialogParameters&lt;T&gt;</code></td><td>Paramètres typés, vérifiés à la compilation</td></tr>
+                    <tr><td><code>UiDialogResult</code></td><td>Résultat : <code>Ok</code>, <code>Cancel</code>, <code>Data</code>, <code>DataType</code>, <code>Canceled</code></td></tr>
+                    <tr><td><code>UiDialogPosition</code>, <code>UiDefaultFocus</code></td><td>Position dans la fenêtre et élément qui reçoit le focus à l'ouverture</td></tr>
                 </tbody>
             </table>
         </div>

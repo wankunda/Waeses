@@ -384,7 +384,7 @@ Pour une confirmation, utilisez `ShowAsync` et verifiez la valeur booleenne reto
 }
 ```
 
-Le composant affiche recoit `[CascadingParameter] IUiDialogInstance Dialog` et appelle `Dialog.Close(data)` ou `Dialog.Cancel()`. Le service suit l'API de MudBlazor (`IDialogService`, `IMudDialogInstance`, `DialogOptions`...), avec des noms prefixes par `Ui` :
+Le composant affiche recoit `[CascadingParameter] IUiDialogInstance Dialog` et appelle `Dialog.Close(data)` ou `Dialog.Cancel()`. Tous les types du service sont prefixes par `Ui` (`IUiDialogService`, `IUiDialogInstance`, `UiDialogOptions`...) :
 
 ```razor
 @* EditUserForm.razor : UiDialog dessine l'en-tete, le contenu et le pied *@
@@ -495,7 +495,7 @@ Pour un theme global, evitez de le repasser a chaque provider : `builder.Service
 
 ### Couleur et apparence
 
-La couleur (`UiColor`) et l'apparence (`UiVariant` : `Filled`, `Outlined`, `Text`) sont independantes, comme dans MudBlazor :
+La couleur (`UiColor`) et l'apparence (`UiVariant` : `Filled`, `Outlined`, `Text`) sont independantes :
 
 ```razor
 <UiButton Text="Valider" Color="UiColor.Success" />

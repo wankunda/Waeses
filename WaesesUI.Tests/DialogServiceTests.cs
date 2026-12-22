@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace WaesesUI.Tests;
 
-/// <summary>Service de dialogue façon MudBlazor : options, UiDialog, instance en cascade, boîte de message, dialogue en ligne.</summary>
+/// <summary>Service de dialogue : options, UiDialog, instance en cascade, boîte de message, dialogue en ligne.</summary>
 public sealed class DialogServiceTests : BunitContext
 {
     public DialogServiceTests()

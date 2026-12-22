@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace WaesesUI;
 
-/// <summary>Poignée sur un dialogue ouvert (équivalent de <c>IDialogReference</c> de MudBlazor).</summary>
+/// <summary>Poignée sur un dialogue ouvert.</summary>
 public interface IUiDialogReference
 {
     Guid Id { get; }
@@ -39,7 +39,7 @@ public interface IUiDialogService
     Task<IUiDialogReference> ShowAsync(Type componentType, string? title = null, UiDialogParameters? parameters = null, UiDialogOptions? options = null);
 
     /// <summary>
-    /// Boîte de message à trois réponses (équivalent de <c>ShowMessageBox</c> de MudBlazor) :
+    /// Boîte de message à trois réponses :
     /// <c>true</c> pour <paramref name="yesText"/>, <c>false</c> pour <paramref name="noText"/>, <c>null</c> pour <paramref name="cancelText"/> ou une fermeture.
     /// Un texte <c>null</c> masque le bouton correspondant ; <paramref name="yesText"/> vaut <see cref="UiOptions.OkText"/> par défaut.
     /// </summary>

@@ -1,7 +1,7 @@
 namespace WaesesUI;
 
 /// <summary>
-/// Le dialogue vu depuis le composant qu'il affiche (équivalent de <c>IMudDialogInstance</c> de MudBlazor).
+/// Le dialogue vu depuis le composant qu'il affiche.
 /// Reçu en cascade : <c>[CascadingParameter] IUiDialogInstance Dialog { get; set; }</c>.
 /// </summary>
 public interface IUiDialogInstance

@@ -139,7 +139,7 @@
 
     private async Task HandleBackdropClickAsync(OpenDialog dialog)
     {
-        // Comme MudDialog.OnBackdropClick : un gestionnaire fourni remplace la fermeture automatique.
+        // OnBackdropClick : un gestionnaire fourni remplace la fermeture automatique.
         var layout = dialog.Instance.Layout;
         if (layout is not null && layout.OnBackdropClick.HasDelegate)
         {

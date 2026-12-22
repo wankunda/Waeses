@@ -4,7 +4,7 @@ namespace WaesesUI;
 
 /// <summary>
 /// Base commune des composants : <see cref="Class"/>, <see cref="Style"/> et attributs HTML libres,
-/// avec la fusion des classes/styles de l'appelant. Même contrat que MudComponentBase.
+/// avec la fusion des classes/styles de l'appelant.
 /// </summary>
 public abstract class UiComponentBase : ComponentBase
 {
