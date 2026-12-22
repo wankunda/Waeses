@@ -1,0 +1,45 @@
+@* Tableau d'une famille de classes utilitaires : nom, déclarations CSS et remarque (données de UtilityClasses). *@
+<div class="api-table-wrap utility-table">
+    <table class="ui-table ui-table-compact">
+        <caption class="api-caption">@Caption</caption>
+        <thead>
+            <tr>
+                <th scope="col">Classe</th>
+                <th scope="col">CSS</th>
+                @if (ShowReplacement)
+                {
+                    <th scope="col">Préférez</th>
+                }
+                <th scope="col">Remarque</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Classes)
+            {
+                <tr>
+                    <td data-title="Classe"><code>.@item.Name</code></td>
+                    <td data-title="CSS"><code class="api-type">@item.Css</code></td>
+                    @if (ShowReplacement)
+                    {
+                        <td data-title="Préférez"><code>.@item.ReplacedBy</code></td>
+                    }
+                    <td data-title="Remarque">
+                        @if (string.IsNullOrEmpty(item.Note)) { <span class="text-muted">—</span> }
+                        else { @item.Note }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    /// <summary>Légende du tableau (lue par les lecteurs d'écran).</summary>
+    [Parameter, EditorRequired] public string Caption { get; set; } = string.Empty;
+
+    /// <summary>Classes à afficher.</summary>
+    [Parameter, EditorRequired] public IReadOnlyList<UtilityClass> Classes { get; set; } = [];
+
+    /// <summary>Ajoute la colonne « Préférez » (anciens noms).</summary>
+    [Parameter] public bool ShowReplacement { get; set; }
+}
