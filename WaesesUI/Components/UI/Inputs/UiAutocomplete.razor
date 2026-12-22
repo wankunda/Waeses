@@ -228,7 +228,7 @@
         if (firstRender && !PopoverService.HasProvider)
         {
             _dotNetRef = DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("UiInterop.setupAutocomplete", _rootRef, _dotNetRef);
+            await JS.TryInvokeVoidAsync("UiInterop.setupAutocomplete", _rootRef, _dotNetRef);
         }
     }
 

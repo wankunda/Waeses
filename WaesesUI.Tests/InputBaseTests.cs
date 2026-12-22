@@ -87,14 +87,14 @@ public sealed class InputBaseTests : BunitContext
         var context = new EditContext(model);
         var cut = RenderInput(model, p => p.Add(c => c.Validation, NotEmpty), context);
 
-        Assert.False(await cut.InvokeAsync(() => context.Validate()));
+        Assert.False(await cut.InvokeAsync(() => context.ValidateAsync()));
         cut.WaitForAssertion(() => Assert.Contains("Nom requis", cut.Find("[role=alert]").TextContent));
         Assert.Equal("true", cut.Find("input").GetAttribute("aria-invalid"));
 
         cut.Find("input").Input("Alice");
 
         Assert.Equal("Alice", model.Name);
-        Assert.True(await cut.InvokeAsync(() => context.Validate()));
+        Assert.True(await cut.InvokeAsync(() => context.ValidateAsync()));
         cut.WaitForAssertion(() => Assert.Empty(cut.FindAll("[role=alert]")));
     }
 
@@ -121,10 +121,10 @@ public sealed class InputBaseTests : BunitContext
         var calls = 0;
         var cut = RenderInput(model, p => p.Add(c => c.Validation, v => { calls++; return null; }), context);
 
-        await cut.InvokeAsync(() => context.Validate());
+        await cut.InvokeAsync(() => context.ValidateAsync());
         var before = calls;
         await DisposeComponentsAsync();
-        await Renderer.Dispatcher.InvokeAsync(() => context.Validate());
+        await Renderer.Dispatcher.InvokeAsync(() => context.ValidateAsync());
 
         Assert.True(before > 0);
         Assert.Equal(before, calls);
@@ -147,7 +147,7 @@ public sealed class InputBaseTests : BunitContext
             .Add(c => c.Validation, v => v ? null : "À accepter")
             .AddCascadingValue(context));
 
-        Assert.False(await area.InvokeAsync(() => context.Validate()));
+        Assert.False(await area.InvokeAsync(() => context.ValidateAsync()));
         area.WaitForAssertion(() => Assert.Contains("Nom requis", area.Markup));
         box.WaitForAssertion(() => Assert.Contains("À accepter", box.Markup));
     }

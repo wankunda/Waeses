@@ -118,7 +118,7 @@ public sealed class AutocompleteAndDatesTests : BunitContext
             .Add(c => c.Validation, v => v == 0 ? "Ville requise" : null)
             .AddCascadingValue(context));
 
-        Assert.False(await cut.InvokeAsync(() => context.Validate()));
+        Assert.False(await cut.InvokeAsync(() => context.ValidateAsync()));
         cut.WaitForAssertion(() => Assert.Contains("Ville requise", cut.Find("[role=alert]").TextContent));
     }
 
@@ -142,7 +142,7 @@ public sealed class AutocompleteAndDatesTests : BunitContext
 
         Assert.StartsWith("datepicker-", cut.Find("button.ui-datepicker-trigger").Id);
 
-        Assert.False(await cut.InvokeAsync(() => context.Validate()));
+        Assert.False(await cut.InvokeAsync(() => context.ValidateAsync()));
         cut.WaitForAssertion(() => Assert.Contains("Date requise", cut.Find("[role=alert]").TextContent));
         var trigger = cut.Find("button.ui-datepicker-trigger");
         Assert.Equal("true", trigger.GetAttribute("aria-invalid"));
