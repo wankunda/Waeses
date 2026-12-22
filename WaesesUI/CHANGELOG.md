@@ -4,6 +4,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 
 ## [Non publié]
 
+## [1.4.0] - 2026-12-22
+
+### Ajouté
+- Classes utilitaires flexbox, affichage et position complètes : `d-inline`, `d-inline-block`, `d-inline-flex`, `d-grid`, `d-inline-grid`, `d-table`, `d-table-row`, `d-table-cell`, `d-flow-root`, `d-contents` ; `flex-row`, `flex-row-reverse`, `flex-column-reverse`, `flex-nowrap`, `flex-wrap-reverse` ; `justify-space-evenly`, `justify-stretch` ; `align-start`, `align-end`, `align-stretch`, `align-baseline` ; `align-content-*` (start, end, space-between, space-around, space-evenly, stretch) ; `align-self-*` (auto, start, center, end, stretch, baseline) ; `flex-1`, `flex-auto`, `flex-initial`, `flex-none`, `flex-grow-0/1`, `flex-shrink-0/1` ; `order-first`, `order-0` à `order-5`, `order-last` ; `position-static`. Les classes existantes ne changent pas.
+
+## [1.3.7]
+
+Regroupe les changements publiés entre 1.2.0 et 1.3.7, sans les séparer par version.
+
 ### Ajouté
 - Style « verre dépoli » (glassmorphism) en option : `<UiThemeProvider VisualStyle="UiVisualStyle.Glass" />` pose `data-ui-style="glass"` sur `<html>`. Cartes, dialogues, tiroir, menus, popovers et toasts deviennent translucides et floutés, en clair comme en sombre, sur un fond de page d'une seule couleur, une teinte de la couleur principale (`--glass-page-bg`). Boutons, cases à cocher, boutons radio, interrupteurs, curseurs, champs et alertes prennent aussi l'apparence verre : fond translucide teinté de leur couleur, bordure fine, lueur en mode sombre ; le texte coloré est mêlé à `--text-main` pour garder un contraste d'au moins 4,5:1. Les champs de texte et listes de choix sont en verre clair avec une ombre douce (liseré lumineux en sombre) et une flèche dessinée, les listes déroulantes et menus ont un survol teinté, les barres de progression un rail creusé et une barre lumineuse, et les toasts un verre teinté de leur type. Tous les autres composants suivent : statistiques, listes, accordéon, tableaux et grilles, calendrier, aperçu de fichier (panneaux en verre flouté) ; badges, puces, encadrés et état d'erreur (verre teinté de leur couleur) ; onglets, pagination, étapes, jours choisis, liens actifs de la barre et du menu latéral (verre teinté avec lueur au lieu d'un aplat) ; barre de navigation, menu latéral, pied de page et barre d'onglets ; infobulle, bloc de code, avatars, frise, squelettes, voile de chargement, indicateurs, anneau de progression, graphiques, séparateurs, images, carrousel et dépôt de fichiers. Retour à des surfaces pleines si le navigateur ne gère pas `backdrop-filter` ou si l'utilisateur demande moins de transparence. Le style par défaut ne change pas.
 - `UiCommandPalette` : recherche d'actions groupées, raccourci global (`Ctrl+K` par défaut), navigation clavier et commandes asynchrones. `IUiCommandPaletteService.OpenAsync` permet de l'ouvrir depuis n'importe quel composant.
