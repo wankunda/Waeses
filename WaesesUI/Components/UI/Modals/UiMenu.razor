@@ -83,28 +83,28 @@
         if (firstRender)
         {
             _dotNetRef = DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("UiInterop.setupMenu", _rootRef, _dotNetRef);
+            await JS.TryInvokeVoidAsync("UiInterop.setupMenu", _rootRef, _dotNetRef);
         }
 
         if (_isOpen)
         {
-            await JS.InvokeVoidAsync("UiInterop.showMenu", _rootRef, _triggerRef, _menuRef, Alignment == UiMenuAlignment.Start);
+            await JS.TryInvokeVoidAsync("UiInterop.showMenu", _rootRef, _triggerRef, _menuRef, Alignment == UiMenuAlignment.Start);
         }
         else
         {
-            await JS.InvokeVoidAsync("UiInterop.hideMenu", _rootRef);
+            await JS.TryInvokeVoidAsync("UiInterop.hideMenu", _rootRef);
         }
 
         if (_keyboardOpening && _isOpen)
         {
             _keyboardOpening = false;
-            await JS.InvokeVoidAsync("UiInterop.focusMenuItem", _menuRef, true);
+            await JS.TryInvokeVoidAsync("UiInterop.focusMenuItem", _menuRef, true);
         }
 
         if (_restoreFocusAfterClose && !_isOpen)
         {
             _restoreFocusAfterClose = false;
-            await JS.InvokeVoidAsync("UiInterop.focusElement", _triggerRef);
+            await JS.TryInvokeVoidAsync("UiInterop.focusElement", _triggerRef);
         }
     }
 
@@ -133,7 +133,7 @@
 
         if (_isOpen)
         {
-            await JS.InvokeVoidAsync("UiInterop.focusMenuItem", _menuRef, true);
+            await JS.TryInvokeVoidAsync("UiInterop.focusMenuItem", _menuRef, true);
             return;
         }
 

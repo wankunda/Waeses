@@ -69,6 +69,23 @@ public sealed class FormTests : BunitContext
     }
 
     [Fact]
+    public async Task ValidateAsync_donne_le_meme_resultat_que_Validate()
+    {
+        var model = new Person { Name = "Alice", City = "Gotham" };
+        var cut = RenderForm(model);
+
+        Assert.False(await cut.InvokeAsync(() => cut.Instance.ValidateAsync()));
+        Assert.Equal(new[] { "Ville interdite" }, cut.Instance.Errors);
+        Assert.False(cut.Instance.IsValid);
+
+        cut.Find("#city").Input("Paris");
+
+        Assert.True(await cut.InvokeAsync(() => cut.Instance.ValidateAsync()));
+        Assert.Empty(cut.Instance.Errors);
+        Assert.True(cut.Instance.IsValid);
+    }
+
+    [Fact]
     public async Task Corriger_le_champ_rend_le_formulaire_valide()
     {
         var model = new Person();

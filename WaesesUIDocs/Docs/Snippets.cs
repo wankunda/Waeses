@@ -214,7 +214,7 @@ public static class Snippets
 
             private async Task Check()
             {
-                if (_form!.Validate())   // valide tous les champs, DataAnnotations et Validation comprises
+                if (await _form!.ValidateAsync())   // valide tous les champs, DataAnnotations et Validation comprises
                 {
                     await Save();
                 }

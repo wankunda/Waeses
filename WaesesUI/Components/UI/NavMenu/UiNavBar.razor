@@ -109,7 +109,7 @@
         }
 
         _dotNetRef = DotNetObjectReference.Create(this);
-        await JS.InvokeVoidAsync("UiInterop.setupNavBarResize", _rootRef, _dotNetRef, BreakpointPixels);
+        await JS.TryInvokeVoidAsync("UiInterop.setupNavBarResize", _rootRef, _dotNetRef, BreakpointPixels);
     }
 
     private int BreakpointPixels => CollapseBelow switch

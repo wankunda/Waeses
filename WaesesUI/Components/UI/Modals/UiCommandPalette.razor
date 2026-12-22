@@ -181,10 +181,15 @@
         _dotNetRef ??= DotNetObjectReference.Create(this);
         if (_shortcutSetUp)
         {
-            await JS.InvokeVoidAsync("UiInterop.teardownCommandPalette", _dotNetRef);
+            await JS.TryInvokeVoidAsync("UiInterop.teardownCommandPalette", _dotNetRef);
+            _shortcutSetUp = false;
         }
 
-        await JS.InvokeVoidAsync("UiInterop.setupCommandPalette", _dotNetRef, Shortcut);
+        if (!await JS.TryInvokeVoidAsync("UiInterop.setupCommandPalette", _dotNetRef, Shortcut))
+        {
+            return;   // connexion perdue : le raccourci n'est pas enregistré
+        }
+
         _registeredShortcut = Shortcut;
         _shortcutSetUp = true;
     }

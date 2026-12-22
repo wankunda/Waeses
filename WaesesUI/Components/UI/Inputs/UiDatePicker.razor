@@ -181,14 +181,14 @@
         if (firstRender)
         {
             _dotNetRef = DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("UiInterop.setupOverlay", _rootRef, _dotNetRef);
-            _jsReady = true;
+            // Faux si la connexion avec le navigateur est déjà perdue : rien à démonter ensuite.
+            _jsReady = await JS.TryInvokeVoidAsync("UiInterop.setupOverlay", _rootRef, _dotNetRef);
         }
 
         if (_isOpen)
         {
             // Positionne la fenêtre sous le champ (et la garde alignée au défilement)
-            await JS.InvokeVoidAsync("UiInterop.showMenu", _rootRef, _triggerRef, _popupRef, true);
+            await JS.TryInvokeVoidAsync("UiInterop.showMenu", _rootRef, _triggerRef, _popupRef, true);
 
             if (_openedNow)
             {
@@ -198,12 +198,12 @@
         }
         else
         {
-            await JS.InvokeVoidAsync("UiInterop.hideMenu", _rootRef);
+            await JS.TryInvokeVoidAsync("UiInterop.hideMenu", _rootRef);
 
             if (_restoreFocus)
             {
                 _restoreFocus = false;
-                await JS.InvokeVoidAsync("UiInterop.focusElement", _triggerRef);
+                await JS.TryInvokeVoidAsync("UiInterop.focusElement", _triggerRef);
             }
         }
     }

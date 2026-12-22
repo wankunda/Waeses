@@ -15,7 +15,8 @@
                 <caption class="api-caption">Propriétés et méthodes</caption>
                 <thead><tr><th scope="col">Membre</th><th scope="col">Description</th></tr></thead>
                 <tbody>
-                    <tr><td><code>bool Validate()</code></td><td>Valide tous les champs (DataAnnotations et <code>Validation</code> de chaque champ) et renvoie le résultat.</td></tr>
+                    <tr><td><code>Task&lt;bool&gt; ValidateAsync()</code></td><td>Valide tous les champs (DataAnnotations et <code>Validation</code> de chaque champ), attend les validateurs asynchrones éventuels (.NET 11) et renvoie le résultat. Appel recommandé.</td></tr>
+                    <tr><td><code>bool Validate()</code></td><td>Même chose, en synchrone : ne lance que les validateurs synchrones.</td></tr>
                     <tr><td><code>void ResetValidation()</code></td><td>Efface les erreurs et l'état « modifié » sans toucher aux valeurs du modèle.</td></tr>
                     <tr><td><code>Task SubmitAsync()</code></td><td>Valide puis appelle <code>OnValidSubmit</code> ou <code>OnInvalidSubmit</code>, comme un clic sur le bouton d'envoi.</td></tr>
                     <tr><td><code>bool IsValid</code></td><td>Faux tant qu'au moins un champ porte une erreur.</td></tr>

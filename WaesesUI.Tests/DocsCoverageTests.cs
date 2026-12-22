@@ -45,7 +45,7 @@ public sealed class DocsCoverageTests
     {
         var documented = DocsCatalog.ApiComponents.Select(Definition).ToHashSet();
 
-        Assert.Empty(DocsCatalog.ExcludedComponents.Keys.Select(Definition).Where(documented.Contains));
+        Assert.DoesNotContain(DocsCatalog.ExcludedComponents.Keys.Select(Definition), documented.Contains);
         Assert.All(DocsCatalog.ExcludedComponents, e => Assert.True(e.Value.Length > 20, $"{e.Key.Name} : raison d'exclusion trop courte."));
         Assert.Equal(DocsCatalog.ApiComponents.Count, DocsCatalog.ApiComponents.Select(Definition).Distinct().Count());
     }

@@ -2,7 +2,7 @@
 @inherits UiComponentBase
 @implements IDisposable
 
-@* Formulaire avec validation globale : IsValid, Errors, Validate(), ResetValidation(), état de soumission.
+@* Formulaire avec validation globale : IsValid, Errors, Validate() / ValidateAsync(), ResetValidation(), état de soumission.
    Les champs Ui* y participent par EditContext, y compris leur paramètre Validation. *@
 <CascadingValue Value="this" IsFixed="true">
     <EditForm @key="_generation"
@@ -108,13 +108,39 @@
         }
     }
 
-    /// <summary>Valide tous les champs et renvoie le résultat.</summary>
+    /// <summary>
+    /// Valide tous les champs et renvoie le résultat. Ne lance que les validateurs synchrones
+    /// (ceux des champs Ui* et des DataAnnotations) ; préférez <see cref="ValidateAsync"/>.
+    /// </summary>
     public bool Validate()
     {
+        // .NET 11 marque EditContext.Validate() obsolète au profit de ValidateAsync, qui sait aussi attendre
+        // des validateurs asynchrones. La version synchrone reste prise en charge : on la garde ici pour ne pas
+        // casser le code qui appelle déjà form.Validate().
+#pragma warning disable CS0618
         var valid = _editContext.Validate();
+#pragma warning restore CS0618
         RefreshState(notify: true);
         return valid;
     }
+
+#if NET11_0_OR_GREATER
+    /// <summary>Valide tous les champs, en attendant les validateurs asynchrones éventuels, et renvoie le résultat.</summary>
+    public async Task<bool> ValidateAsync(CancellationToken cancellationToken = default)
+    {
+        var valid = await _editContext.ValidateAsync(cancellationToken);
+        RefreshState(notify: true);
+        return valid;
+    }
+#else
+    /// <summary>Valide tous les champs, en attendant les validateurs asynchrones éventuels, et renvoie le résultat.</summary>
+    public Task<bool> ValidateAsync(CancellationToken cancellationToken = default)
+    {
+        // .NET 10 n'a pas d'EditContext.ValidateAsync : la validation y est toujours synchrone.
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(Validate());
+    }
+#endif
 
     /// <summary>Efface les erreurs et l'état « modifié » ; les valeurs du modèle ne sont pas touchées.</summary>
     public void ResetValidation()
@@ -130,12 +156,27 @@
     }
 
     /// <summary>Valide puis déclenche <see cref="OnValidSubmit"/> ou <see cref="OnInvalidSubmit"/> (équivaut à un clic sur le bouton d'envoi).</summary>
-    public Task SubmitAsync() => Validate() ? HandleValidSubmitAsync(_editContext) : HandleInvalidSubmitAsync(_editContext);
+    public async Task SubmitAsync()
+    {
+        if (await ValidateAsync())
+        {
+            await HandleValidSubmitAsync(_editContext);
+        }
+        else
+        {
+            await HandleInvalidSubmitAsync(_editContext);
+        }
+    }
 
     private async Task HandleValidSubmitAsync(EditContext context)
     {
         if (_isSubmitting) return;
 
+        // L'analyseur (BL0012) voit que cette méthode sert de gestionnaire OnValidSubmit : dans ce cas Blazor
+        // redessine déjà le formulaire autour de l'await. Mais SubmitAsync() l'appelle aussi directement depuis
+        // le code, hors de tout événement Blazor : sans ces StateHasChanged, IsSubmitting ne s'afficherait pas
+        // (le test IsSubmitting_est_vrai_pendant_la_soumission_asynchrone le vérifie).
+#pragma warning disable BL0012
         _isSubmitting = true;
         StateHasChanged();
         try
@@ -147,6 +188,7 @@
             _isSubmitting = false;
             StateHasChanged();
         }
+#pragma warning restore BL0012
     }
 
     private Task HandleInvalidSubmitAsync(EditContext context) => OnInvalidSubmit.InvokeAsync(context);

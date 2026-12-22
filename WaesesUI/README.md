@@ -551,7 +551,7 @@ La valeur d'une option a le type de la valeur liee (enum, `Guid`, `decimal`, nul
 </UiForm>
 ```
 
-- `Validate()` valide tous les champs (attributs `DataAnnotations` et parametre `Validation` de chaque champ) ; `Errors` liste les messages.
+- `ValidateAsync()` valide tous les champs (attributs `DataAnnotations` et parametre `Validation` de chaque champ) et attend les validateurs asynchrones eventuels ; `Errors` liste les messages. `Validate()` fait de meme en synchrone.
 - `ResetValidation()` efface erreurs et etat « modifie » sans toucher aux valeurs du modele.
 - `SubmitAsync()` equivaut a un clic sur le bouton d'envoi ; `IsSubmitting` est vrai pendant `OnValidSubmit` (une soumission en cours ignore les doubles clics).
 - `DataAnnotations="false"` ne garde que les regles `Validation` des champs.

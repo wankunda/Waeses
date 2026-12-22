@@ -218,10 +218,10 @@
         if (firstRender)
         {
             _dotNetRef = DotNetObjectReference.Create(this);
-            await JS.InvokeVoidAsync("UiInterop.setupDrawer", _drawerRef, _toggleRef, _dotNetRef);
+            await JS.TryInvokeVoidAsync("UiInterop.setupDrawer", _drawerRef, _toggleRef, _dotNetRef);
         }
 
-        await JS.InvokeVoidAsync("UiInterop.updateDrawer", _drawerRef, _toggleRef, _closeRef, _isOpen);
+        await JS.TryInvokeVoidAsync("UiInterop.updateDrawer", _drawerRef, _toggleRef, _closeRef, _isOpen);
     }
 
     private Task ToggleDrawer() => SetOpenAsync(!_isOpen);

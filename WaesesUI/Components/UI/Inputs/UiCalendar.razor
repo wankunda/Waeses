@@ -158,15 +158,15 @@
     {
         if (firstRender)
         {
-            await JS.InvokeVoidAsync("UiInterop.setupCalendar", _rootRef);
-            _jsReady = true;
+            // Faux si la connexion avec le navigateur est déjà perdue : rien à démonter ensuite.
+            _jsReady = await JS.TryInvokeVoidAsync("UiInterop.setupCalendar", _rootRef);
         }
 
         if (_focusPending)
         {
             _focusPending = false;
             var selector = $".ui-cal-grid [data-date='{_focus.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}']";
-            await JS.InvokeVoidAsync("UiInterop.focusInside", _rootRef, selector);
+            await JS.TryInvokeVoidAsync("UiInterop.focusInside", _rootRef, selector);
         }
     }
 
