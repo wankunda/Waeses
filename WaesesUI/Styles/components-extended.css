@@ -845,3 +845,198 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
 [data-ui-style="glass"] .ui-toast:hover { box-shadow: var(--glass-shadow), 0 16px 36px -12px rgba(15, 23, 42, 0.3), var(--glass-glow) color-mix(in srgb, var(--glass-c, var(--primary)) 32%, transparent); }
 [data-ui-style="glass"] .ui-toast-progress-track { background: color-mix(in srgb, var(--text-secondary) 15%, transparent); }
 [data-ui-style="glass"] .ui-toast-progress-bar { box-shadow: 0 0 8px color-mix(in srgb, var(--glass-c, var(--primary)) 60%, transparent); }
+
+/* --- Style verre : tous les autres composants ---
+   Panneaux (statistiques, listes, accordéon, tableaux, calendrier) : verre flouté porté par ::before, comme les
+   cartes, pour ne pas changer le repère des éléments fixés qu'ils contiennent. Pastilles (badges, puces, encadrés,
+   état d'erreur) : verre teinté de leur couleur (--glass-c), texte mêlé à --text-main pour le contraste.
+   États choisis (onglet, jour, page, étape, lien actif) : verre teinté avec une lueur au lieu d'un aplat. */
+
+/* Panneaux */
+[data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal, .ui-file-preview) {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+[data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal, .ui-file-preview)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--glass-surface);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+[data-ui-style="glass"] .ui-cal::before { background: var(--glass-surface-strong); }
+[data-ui-style="glass"] .ui-accordion-item.active { border-color: color-mix(in srgb, var(--primary) 35%, var(--glass-border)); box-shadow: var(--glass-shadow), var(--glass-glow) color-mix(in srgb, var(--primary) 18%, transparent); }
+[data-ui-style="glass"] .ui-stat.ui-v-outlined { border-color: var(--ui-c); }
+[data-ui-style="glass"] .ui-stat:is(.ui-v-filled, .ui-v-text) { border-color: color-mix(in srgb, var(--ui-c) 45%, transparent); }
+[data-ui-style="glass"] .ui-stat.ui-v-filled { color: color-mix(in srgb, var(--ui-c) 55%, var(--text-main)); box-shadow: var(--glass-shadow), var(--glass-glow) color-mix(in srgb, var(--ui-c) 22%, transparent); }
+[data-ui-style="glass"] .ui-stat.ui-v-filled::before { background: color-mix(in srgb, var(--ui-c) 16%, var(--glass-surface-strong)); }
+[data-ui-style="glass"] .ui-stat.ui-v-text::before { background: color-mix(in srgb, var(--ui-c) 9%, var(--glass-surface-strong)); }
+[data-ui-style="glass"] .ui-stat-icon { background: color-mix(in srgb, var(--ui-c, var(--primary)) 16%, transparent); box-shadow: var(--glass-glow) color-mix(in srgb, var(--ui-c, var(--primary)) 22%, transparent); }
+
+/* Tableaux et grilles : en-têtes et lignes légèrement teintés, transparents par ailleurs. */
+[data-ui-style="glass"] .ui-table th { background-color: color-mix(in srgb, var(--text-secondary) 9%, transparent); }
+[data-ui-style="glass"] .ui-datagrid-sticky thead th { background: color-mix(in srgb, var(--bg-surface-secondary) 92%, transparent); }
+[data-ui-style="glass"] :is(.ui-table-toolbar, .ui-table-footer, .ui-datagrid-filter-row th) { background: transparent; }
+[data-ui-style="glass"] .ui-table-striped tbody tr:nth-of-type(even) { background-color: color-mix(in srgb, var(--text-secondary) 5%, transparent); }
+[data-ui-style="glass"] .ui-table-hover tbody tr:hover { background-color: color-mix(in srgb, var(--primary) 8%, transparent); }
+[data-ui-style="glass"] :is(.ui-table-detail-row, .ui-datagrid-group-row) > td { background: color-mix(in srgb, var(--text-secondary) 7%, transparent); }
+[data-ui-style="glass"] .ui-datagrid-row-editing > td { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+
+/* Petits boutons et contrôles neutres : verre comme le bouton secondaire. */
+[data-ui-style="glass"] :is(.ui-pagination-btn, .ui-table-page-select, .ui-navbar-toggle, .ui-carousel-control, .ui-datagrid-columns-trigger, .navbar-toggler, .drawer-close, .ui-locale-switcher select, .ui-color-swatch, .ui-fileupload-item) {
+    background-color: var(--glass-surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+[data-ui-style="glass"] :is(.ui-pagination-btn:hover:not(:disabled):not(.active), .ui-navbar-toggle:hover, .navbar-toggler:hover, .drawer-close:hover) {
+    background-color: var(--glass-field);
+    border-color: var(--border-strong);
+}
+[data-ui-style="glass"] .ui-copy-button { background: color-mix(in srgb, currentColor 8%, transparent); }
+
+/* Survols : teinte légère de la couleur primaire au lieu d'un gris opaque. */
+[data-ui-style="glass"] :is(.ui-accordion-header:hover, .ui-th-sortable:hover, .ui-cal-nav:hover:not(:disabled), .ui-cal-title:hover, .ui-cal-day:hover:not(.ui-cal-day-disabled):not(.ui-cal-day-selected), .ui-cal-pick-item:hover:not(:disabled):not(.ui-cal-pick-selected), .ui-datepicker-clear:hover, .ui-table-expand-btn:hover, .ui-datagrid-action:hover, .ui-command-palette-option:hover:not(:disabled), .ui-command-palette-option-selected, .ui-tab-btn:hover:not(.active):not(:disabled), .ui-navbar-link:hover, .ui-tablayout-tab:hover, .ui-treeview-row:hover) {
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+/* États choisis : verre teinté de la couleur primaire, avec une lueur. */
+[data-ui-style="glass"] :is(.ui-tab-btn.active, .ui-navbar-link.active, .nav-item .nav-link.active, .ui-pagination-btn.active, .ui-cal-day-selected, .ui-cal-pick-selected, .ui-step-active .ui-step-number, .ui-step-complete .ui-step-number) {
+    color: color-mix(in srgb, var(--primary) 60%, var(--text-main));
+    background: color-mix(in srgb, var(--primary) 20%, var(--glass-surface-strong));
+    border-color: color-mix(in srgb, var(--primary) 50%, transparent);
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--primary) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+[data-ui-style="glass"] .ui-cal-pick-selected:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 30%, var(--glass-surface-strong)); }
+[data-ui-style="glass"] .ui-tablayout-tab.active { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+[data-ui-style="glass"] .ui-treeview-item-selected > .ui-treeview-row {
+    background: color-mix(in srgb, var(--primary) 16%, var(--glass-surface)) !important;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 40%, transparent);
+}
+[data-ui-style="glass"] .nav-item .nav-link:hover { background: var(--glass-surface); border-color: var(--glass-border); }
+[data-ui-style="glass"] .ui-tab-nav { border-bottom-color: var(--glass-border); }
+
+/* Barres de navigation, menu latéral, pied de page, barre d'onglets : verre fort et flouté. */
+[data-ui-style="glass"] :is(.ui-navbar, .ui-navbar-menu, .ui-layout-footer, .ui-tablayout-tabs, .nav-drawer, .nav-drawer .top-row) {
+    background: var(--glass-surface-strong);
+    border-color: var(--glass-border);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+[data-ui-style="glass"] .nav-drawer .top-row { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+[data-ui-style="glass"] :is(.ui-navbar-collapse-sm, .ui-navbar-collapse-md, .ui-navbar-collapse-lg) .ui-navbar-menu { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Surfaces flottantes restantes. */
+[data-ui-style="glass"] .ui-popover-content {
+    background: var(--glass-surface-strong);
+    border-color: var(--glass-border);
+    box-shadow: var(--glass-shadow), var(--shadow-lg);
+    backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+}
+/* Infobulle : verre sombre en clair, verre clair en sombre (texte toujours très contrasté). */
+[data-ui-style="glass"] .ui-tooltip-content {
+    background-color: rgba(15, 23, 42, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+[data-ui-style="glass"][data-theme="dark"] .ui-tooltip-content {
+    background-color: rgba(241, 245, 249, 0.9);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+/* Bloc de code : reste sombre, devient translucide. */
+[data-ui-style="glass"] .ui-code-block {
+    background: rgba(15, 23, 42, 0.86);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: var(--glass-shadow);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+[data-ui-style="glass"] .ui-code-header { border-bottom-color: rgba(255, 255, 255, 0.1); }
+
+/* Badges, puces et encadrés : verre teinté de leur couleur. */
+[data-ui-style="glass"] :is(.ui-badge, .ui-chip) { --glass-c: var(--text-secondary); }
+[data-ui-style="glass"] .ui-callout { --glass-c: var(--info); }
+[data-ui-style="glass"] :is(.ui-badge-primary, .ui-chip-primary, .ui-callout-primary) { --glass-c: var(--primary); }
+[data-ui-style="glass"] :is(.ui-badge-secondary, .ui-chip-secondary, .ui-callout-secondary) { --glass-c: var(--secondary); }
+[data-ui-style="glass"] :is(.ui-badge-success, .ui-chip-success, .ui-callout-success) { --glass-c: var(--success); }
+[data-ui-style="glass"] :is(.ui-badge-danger, .ui-chip-danger, .ui-callout-danger) { --glass-c: var(--danger); }
+[data-ui-style="glass"] :is(.ui-badge-warning, .ui-chip-warning, .ui-callout-warning) { --glass-c: var(--warning); }
+[data-ui-style="glass"] :is(.ui-badge-info, .ui-chip-info, .ui-callout-info) { --glass-c: var(--info); }
+[data-ui-style="glass"] :is(.ui-badge-neutral, .ui-callout-neutral) { --glass-c: var(--text-secondary); }
+[data-ui-style="glass"] :is(.ui-badge, .ui-chip, .ui-callout)[class*="ui-color-"] { --glass-c: var(--ui-c); }
+[data-ui-style="glass"] :is(.ui-badge, .ui-chip):not(.ui-badge-dot) {
+    color: color-mix(in srgb, var(--glass-c) 55%, var(--text-main));
+    background: color-mix(in srgb, var(--glass-c) 16%, var(--glass-surface-strong));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--glass-c) 40%, transparent), var(--glass-glow) color-mix(in srgb, var(--glass-c) 16%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+[data-ui-style="glass"] .ui-badge-dot { box-shadow: 0 0 6px color-mix(in srgb, currentColor 70%, transparent); }
+[data-ui-style="glass"] .ui-callout {
+    color: color-mix(in srgb, var(--glass-c) 55%, var(--text-main));
+    background: color-mix(in srgb, var(--glass-c) 12%, var(--glass-surface-strong));
+    border-color: color-mix(in srgb, var(--glass-c) 45%, transparent);
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--glass-c) 14%, transparent);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+}
+[data-ui-style="glass"] .ui-error-state {
+    background: color-mix(in srgb, var(--danger) 12%, var(--glass-surface-strong));
+    border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+    box-shadow: var(--glass-glow) color-mix(in srgb, var(--danger) 14%, transparent);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+}
+
+/* Avatars, repères de frise, étapes : anneau de verre et lueur. */
+[data-ui-style="glass"] .ui-avatar { box-shadow: 0 0 0 2px var(--glass-border), var(--glass-glow) color-mix(in srgb, var(--primary) 28%, transparent); }
+[data-ui-style="glass"] .ui-avatar-group .ui-avatar { border-color: var(--glass-border); }
+[data-ui-style="glass"] .ui-timeline { border-left-color: var(--glass-border); }
+[data-ui-style="glass"][data-theme="dark"] .ui-timeline { border-left-color: var(--border-strong); }
+[data-ui-style="glass"] .ui-timeline-marker { border-color: var(--glass-surface-strong); box-shadow: 0 0 0 1px currentColor, 0 0 10px color-mix(in srgb, currentColor 55%, transparent); }
+[data-ui-style="glass"] .ui-step-number { background: var(--glass-surface-strong); border-color: var(--glass-border); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* Chargement : squelettes et voile translucides, indicateurs lumineux. */
+[data-ui-style="glass"] :is(.ui-skeleton, .ui-image-skeleton) {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--text-secondary) 10%, transparent) 25%, color-mix(in srgb, var(--text-secondary) 20%, transparent) 50%, color-mix(in srgb, var(--text-secondary) 10%, transparent) 75%);
+    background-size: 200% 100%;
+}
+[data-ui-style="glass"] .ui-loading-overlay { background: var(--glass-surface); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+[data-ui-style="glass"] :is(.ui-spinner, .ui-pulse-dot) { filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 55%, transparent)); }
+[data-ui-style="glass"] .ui-progress-circle-wrap circle:first-of-type { stroke: color-mix(in srgb, var(--text-secondary) 20%, transparent); }
+
+/* Graphiques : grille discrète, barres et courbes qui ressortent. */
+[data-ui-style="glass"] .ui-chart-grid-line { stroke: color-mix(in srgb, var(--text-secondary) 25%, transparent); }
+[data-ui-style="glass"] :is(.ui-chart-bar, .ui-chart-line) { filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.16)); }
+[data-ui-style="glass"][data-theme="dark"] :is(.ui-chart-bar, .ui-chart-line) { filter: drop-shadow(0 0 8px rgba(165, 180, 252, 0.3)); }
+[data-ui-style="glass"] :is(.ui-chart-bar, .ui-chart-line):hover { opacity: .85; }
+
+/* Séparateurs : traits plus légers. */
+[data-ui-style="glass"] .ui-divider::before,
+[data-ui-style="glass"] .ui-divider::after,
+[data-ui-style="glass"] .ui-divider-vertical { background: color-mix(in srgb, var(--text-secondary) 25%, transparent); }
+
+/* Images, galerie, carrousel, dépôt de fichiers. */
+[data-ui-style="glass"] :is(.ui-image-wrapper, .ui-carousel-stage) { background-color: var(--glass-surface); }
+[data-ui-style="glass"] :is(.ui-gallery-item, .ui-carousel-stage) { box-shadow: var(--glass-shadow); }
+[data-ui-style="glass"] .ui-carousel-dots button { background: color-mix(in srgb, var(--text-secondary) 35%, transparent); }
+[data-ui-style="glass"] .ui-carousel-dots button.active { background: var(--primary); box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 60%, transparent); }
+[data-ui-style="glass"] .ui-fileupload-container {
+    background-color: var(--glass-surface);
+    border-color: color-mix(in srgb, var(--text-secondary) 40%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+[data-ui-style="glass"] .ui-fileupload-container:hover:not(.is-disabled) { border-color: var(--primary); background-color: color-mix(in srgb, var(--primary) 10%, var(--glass-surface)); }
+[data-ui-style="glass"] .ui-fileupload-container.is-dragging { border-color: var(--primary); background-color: color-mix(in srgb, var(--primary) 16%, var(--glass-surface)); box-shadow: var(--glass-glow) color-mix(in srgb, var(--primary) 35%, transparent); }
+[data-ui-style="glass"] .ui-fileupload-container.is-invalid { border-color: var(--danger); background-color: color-mix(in srgb, var(--danger) 12%, var(--glass-surface)); }

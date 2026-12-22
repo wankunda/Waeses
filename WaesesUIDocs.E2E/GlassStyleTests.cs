@@ -1,6 +1,7 @@
 using Deque.AxeCore.Commons;
 using Deque.AxeCore.Playwright;
 using Microsoft.Playwright;
+using WaesesUIDocs.Docs;
 
 namespace WaesesUIDocs.E2E;
 
@@ -12,20 +13,8 @@ namespace WaesesUIDocs.E2E;
 [Collection(DocsSiteCollection.Name)]
 public sealed class GlassStyleTests(DocsSiteFixture site)
 {
-    private static readonly string[] Pages =
-    {
-        "guides/theme",
-        "composants/cartes-et-listes",
-        "composants/boutons",
-        "composants/champ-de-saisie",
-        "composants/liste-de-choix",
-        "composants/cases-et-curseurs",
-        "composants/progression-et-chargement",
-        "composants/formulaire",
-        "composants/alertes-et-etats",
-        "composants/menus",
-        "composants/dialogues"
-    };
+    // Toutes les pages de la documentation : chaque composant doit rester accessible en verre, en clair et en sombre.
+    private static readonly string[] Pages = DocsCatalog.Entries.Select(e => e.Href).ToArray();
 
     public static IEnumerable<object[]> PagesAndSchemes() =>
         Pages.SelectMany(href => new[] { ColorScheme.Light, ColorScheme.Dark }.Select(scheme => new object[] { href, scheme }));
@@ -188,6 +177,61 @@ public sealed class GlassStyleTests(DocsSiteFixture site)
         var blocking = results.Violations.Where(v => v.Impact is "critical" or "serious").ToList();
         Assert.True(blocking.Count == 0, Describe("composants/dialogues (toast affiché)", scheme, blocking));
         Assert.Empty(session.Problems);
+    }
+
+    // Pour chaque famille : une page, un élément et la propriété qui prouve qu'il est en verre.
+    // "blur" : le flou est porté par le pseudo-élément ::before (panneaux) ; "alpha" : le fond laisse passer ce qui est derrière.
+    public static IEnumerable<object[]> GlassSamples() => new[]
+    {
+        new object[] { "composants/cartes-et-listes", ".ui-stat", "blur" },
+        new object[] { "composants/cartes-et-listes", ".ui-list-item", "blur" },
+        new object[] { "composants/onglets-et-accordeon", ".ui-accordion-item", "blur" },
+        new object[] { "composants/onglets-et-accordeon", ".ui-tab-btn.active", "alpha" },
+        new object[] { "composants/table", ".ui-table-container", "blur" },
+        new object[] { "composants/table", ".ui-table th", "alpha" },
+        new object[] { "composants/avatars-badges-puces", ".ui-badge:not(.ui-badge-dot)", "alpha" },
+        new object[] { "composants/avatars-badges-puces", ".ui-chip", "alpha" },
+        new object[] { "composants/alertes-et-etats", ".ui-callout", "alpha" },
+        new object[] { "composants/dates-et-heures", ".ui-cal", "blur" },
+        new object[] { "composants/navigation", ".ui-step-active .ui-step-number", "alpha" },
+        new object[] { "composants/navigation", ".ui-navbar", "alpha" },
+    };
+
+    [Theory]
+    [MemberData(nameof(GlassSamples))]
+    public async Task Chaque_famille_de_composants_est_en_verre(string href, string selector, string kind)
+    {
+        await using var session = await DocsSession.OpenAsync(site, href + "?style=glass");
+        await session.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        await session.Page.AddStyleTagAsync(new PageAddStyleTagOptions { Content = "*, *::before, *::after { transition: none !important; animation: none !important; }" });
+        var element = session.Page.Locator(selector).First;
+        await Assertions.Expect(element).ToBeAttachedAsync();
+
+        if (kind == "blur")
+        {
+            var blur = await element.EvaluateAsync<string>("e => getComputedStyle(e, '::before').backdropFilter");
+            Assert.Contains("blur", blur);
+        }
+        else
+        {
+            var background = await element.EvaluateAsync<string>("e => getComputedStyle(e).backgroundColor");
+            Assert.Matches(@"rgba\(.*,\s*0?\.\d+\)|/\s*0?\.\d+\)", background);
+        }
+        Assert.Empty(session.Problems);
+    }
+
+    [Theory]
+    [MemberData(nameof(Schemes))]
+    public async Task Captures_des_autres_composants_en_verre(ColorScheme scheme)
+    {
+        if (string.IsNullOrEmpty(ScreenshotDirectory)) return;
+        await using var session = await DocsSession.OpenAsync(site, "composants/cartes-et-listes?style=glass", scheme: scheme);
+        foreach (var href in new[] { "composants/cartes-et-listes", "composants/avatars-badges-puces", "composants/onglets-et-accordeon", "composants/table", "composants/navigation", "composants/alertes-et-etats" })
+        {
+            await session.GotoAsync(href + "?style=glass");
+            await session.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+            await CaptureAsync(session, $"{href.Split('/')[^1]}-{scheme}");
+        }
     }
 
     private static async Task CaptureAsync(DocsSession session, string name)
