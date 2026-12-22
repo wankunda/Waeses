@@ -24,6 +24,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 - `UiTabLayout` : layout à onglets, sur le modèle de `UiLayout` et `UiSimpleLayout` (en-tête avec nom et bouton clair/sombre, `MainBody`, pied de page optionnel). La navigation est une barre d'onglets `NavigationItem` (icône et libellé, onglet actif en couleur primaire), placée en bas de l'écran ou sous l'en-tête avec `TabsPosition` (`UiTabBarPosition.Bottom` par défaut, ou `Top`). Sans JavaScript.
 - `UiNavBar` : barre de navigation horizontale (nom ou logo, liens `NavigationItem`, zone `EndContent`). Sous la largeur `CollapseBelow` (`UiBreakpoint` : 640, 768 ou 1024 px ; 768 par défaut), les liens se replient derrière un bouton hamburger. Sans JavaScript.
 - `UiToastContainer.Position` : position par défaut des toasts qui n'en précisent pas une. Un toast affiché avec `position:` (ou `ToastModel.Position`) garde la sienne. Ordre de priorité : position du toast, puis `UiToastContainer.Position`, puis `UiOptions.ToastPosition`.
+- `UiAccordionItem.IsOpenChanged` : l'élément prévient son parent quand il s'ouvre ou se ferme (clic, ou fermeture par l'accordéon), ce qui permet `@bind-IsOpen`.
 - `UiForm.ValidateAsync()` : valide le formulaire en attendant les validateurs asynchrones éventuels (`EditContext.ValidateAsync` de .NET 11 ; en .NET 10, même résultat que `Validate()`). `SubmitAsync()` l'utilise. `Validate()` reste disponible.
 
 ### Modifié
@@ -35,6 +36,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 - `ToastModel.Position` est maintenant nullable (`ToastPosition?`, null par défaut) : `null` signifie « position par défaut du conteneur ». `IToastService.ShowToast` ne remplace plus un `position` absent par `UiOptions.ToastPosition` ; c'est le conteneur qui le fait à l'affichage. Le code qui lisait `toast.Position` doit gérer `null`.
 
 ### Corrigé
+- `UiAccordionItem` se refermait quand son parent se redessinait : le clic changeait le paramètre `IsOpen` lui-même, que le parent remettait ensuite à sa propre valeur (souvent `false`). L'état affiché est maintenant gardé à part ; `IsOpen` ne s'applique qu'au départ, quand sa valeur change, ou en continu avec `@bind-IsOpen`.
 - Compilation .NET 11 sans avertissement : `EditContext.Validate()` obsolète remplacé par `ValidateAsync`, appels JavaScript protégés contre la perte de connexion (BL0016) par une méthode commune `TryInvokeVoidAsync`, qui ignore seulement `JSDisconnectedException` et `TaskCanceledException`.
 - `UiSimpleLayout` ne se désabonnait pas du service du thème à sa destruction (il n'implémentait pas `IDisposable`). C'est maintenant fait par `UiLayoutBase`.
 - `waeses.min.css` n'était plus à jour depuis la fusion de `UiTabLayout` (deux versions du fichier s'y suivaient) : il est régénéré.

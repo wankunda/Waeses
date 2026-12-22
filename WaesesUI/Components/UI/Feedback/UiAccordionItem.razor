@@ -1,14 +1,14 @@
 @namespace WaesesUI
 @inherits UiComponentBase
 
-<div class="ui-accordion-item @(IsOpen ? "active" : "") @Class" style="@Style" @attributes="AdditionalAttributes">
-    <button type="button" id="@_headerId" class="ui-accordion-header" aria-expanded="@(IsOpen ? "true" : "false")" aria-controls="@_bodyId" @onclick="Toggle">
+<div class="ui-accordion-item @(_isOpen ? "active" : "") @Class" style="@Style" @attributes="AdditionalAttributes">
+    <button type="button" id="@_headerId" class="ui-accordion-header" aria-expanded="@(_isOpen ? "true" : "false")" aria-controls="@_bodyId" @onclick="ToggleAsync">
         <span>@Title</span>
         <svg class="ui-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
     </button>
-    @if (IsOpen)
+    @if (_isOpen)
     {
         <div id="@_bodyId" role="region" aria-labelledby="@_headerId" class="ui-accordion-body">
             @ChildContent
@@ -24,28 +24,55 @@
     [CascadingParameter] public UiAccordion? ParentAccordion { get; set; }
     /// <summary>Titre de l'en-tête, qui ouvre et ferme l'élément.</summary>
     [Parameter] public string Title { get; set; } = string.Empty;
-    /// <summary>Indique si l'élément est ouvert au départ.</summary>
+    /// <summary>
+    /// Indique si l'élément est ouvert. Sans <c>IsOpenChanged</c>, la valeur sert au départ, puis à chaque fois
+    /// qu'elle change : un re-rendu du parent avec la même valeur ne referme pas un élément ouvert au clic.
+    /// Avec <c>bind-IsOpen</c>, le parent suit l'état à chaque clic.
+    /// </summary>
     [Parameter] public bool IsOpen { get; set; }
+    /// <summary>Appelé quand l'élément s'ouvre ou se ferme (clic sur l'en-tête, ou fermeture par l'accordéon parent). Permet <c>bind-IsOpen</c>.</summary>
+    [Parameter] public EventCallback<bool> IsOpenChanged { get; set; }
     /// <summary>Contenu de l'élément, affiché quand il est ouvert.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    // État affiché. Il n'est pas écrit dans le paramètre IsOpen : sinon, chaque re-rendu du parent
+    // remettait la valeur du parent (souvent false) et refermait un élément ouvert au clic.
+    private bool _isOpen;
+    private bool _lastIsOpen;
+    private bool _initialized;
 
     protected override void OnInitialized()
     {
         ParentAccordion?.RegisterItem(this);
     }
 
-    private void Toggle()
+    protected override void OnParametersSet()
     {
-        IsOpen = !IsOpen;
-        if (IsOpen)
+        // Le parent décide au départ, quand il lie l'état (bind-IsOpen), ou quand sa valeur change vraiment
+        if (!_initialized || IsOpenChanged.HasDelegate || IsOpen != _lastIsOpen)
+        {
+            _isOpen = IsOpen;
+        }
+        _lastIsOpen = IsOpen;
+        _initialized = true;
+    }
+
+    private async Task ToggleAsync()
+    {
+        _isOpen = !_isOpen;
+        if (_isOpen)
         {
             ParentAccordion?.ToggleItem(this);
         }
+        await IsOpenChanged.InvokeAsync(_isOpen);
     }
 
+    /// <summary>Ferme l'élément (utilisé par l'accordéon parent quand un autre élément s'ouvre).</summary>
     public void Collapse()
     {
-        IsOpen = false;
+        if (!_isOpen) return;
+        _isOpen = false;
+        _ = IsOpenChanged.InvokeAsync(false);
         StateHasChanged();
     }
 }
