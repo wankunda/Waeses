@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 namespace WaesesUI;
 
 /// <summary>
-/// Thème décrit en C# (équivalent de MudTheme) : palettes claire et sombre, typographie et formes.
+/// Thème décrit en C# : palettes claire et sombre, typographie et formes.
 /// Seules les valeurs renseignées sont générées ; le reste vient de <c>theme.css</c>.
 /// </summary>
 public sealed class UiThemeDefinition

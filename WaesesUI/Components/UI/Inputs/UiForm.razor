@@ -2,7 +2,7 @@
 @inherits UiComponentBase
 @implements IDisposable
 
-@* Formulaire avec validation globale (équivalent de MudForm) : IsValid, Errors, Validate(), ResetValidation(), état de soumission.
+@* Formulaire avec validation globale : IsValid, Errors, Validate(), ResetValidation(), état de soumission.
    Les champs Ui* y participent par EditContext, y compris leur paramètre Validation. *@
 <CascadingValue Value="this" IsFixed="true">
     <EditForm @key="_generation"

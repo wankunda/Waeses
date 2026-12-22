@@ -56,7 +56,7 @@ public static class DocsCatalog
         new("Alertes et états", "composants/alertes-et-etats", Overlays, "UiAlert, UiCallout, UiEmptyState et UiErrorState.", "alerte alert callout encadre etat vide erreur"),
         new("Progression et chargement", "composants/progression-et-chargement", Overlays, "UiProgress, UiProgressCircle, UiSpinner, UiSkeleton et UiLoadingOverlay.", "progression progress spinner skeleton chargement overlay"),
         new("Modale, tiroir et infobulle", "composants/modale-et-tiroir", Overlays, "UiModal, UiDrawer et UiTooltip.", "modale modal drawer tiroir tooltip infobulle"),
-        new("Dialogues et messages", "composants/dialogues", Overlays, "IUiDialogService, UiDialog, boîtes de message et notifications toast.", "dialog dialogue modal muddialog toast messagebox confirm snackbar"),
+        new("Dialogues et messages", "composants/dialogues", Overlays, "IUiDialogService, UiDialog, boîtes de message et notifications toast.", "dialog dialogue modal toast messagebox confirm snackbar"),
         new("Popover", "composants/popover", Overlays, "UiPopover, UiPopoverPanel et UiPopoverProvider : contenu ancré, jamais rogné.", "popover overlay menu ancre panel")
     };
 

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components;
 
 namespace WaesesUI;
 
-/// <summary>Position d'un dialogue dans la fenêtre (équivalent de <c>DialogPosition</c> de MudBlazor).</summary>
+/// <summary>Position d'un dialogue dans la fenêtre.</summary>
 public enum UiDialogPosition
 {
     Center,
@@ -17,7 +17,7 @@ public enum UiDialogPosition
     BottomRight
 }
 
-/// <summary>Élément qui reçoit le focus à l'ouverture d'un dialogue (équivalent de <c>DefaultFocus</c> de MudBlazor).</summary>
+/// <summary>Élément qui reçoit le focus à l'ouverture d'un dialogue.</summary>
 public enum UiDefaultFocus
 {
     /// <summary>Premier élément focalisable du dialogue (bouton, champ...).</summary>
@@ -31,7 +31,7 @@ public enum UiDefaultFocus
 }
 
 /// <summary>
-/// Options d'affichage d'un dialogue (équivalent de <c>DialogOptions</c> de MudBlazor).
+/// Options d'affichage d'un dialogue.
 /// Une option laissée à <c>null</c> prend la valeur réglée sur <see cref="UiDialogProvider"/>.
 /// </summary>
 public class UiDialogOptions
@@ -100,7 +100,7 @@ public class UiDialogParameters : Dictionary<string, object?>
 }
 
 /// <summary>
-/// Paramètres typés (équivalent de <c>DialogParameters&lt;T&gt;</c> de MudBlazor) : le nom du paramètre est vérifié à la compilation.
+/// Paramètres typés : le nom du paramètre est vérifié à la compilation.
 /// <code>new UiDialogParameters&lt;EditNameDialog&gt;().Add(x => x.Name, "Alpha")</code>
 /// </summary>
 public class UiDialogParameters<TComponent> : UiDialogParameters where TComponent : IComponent
