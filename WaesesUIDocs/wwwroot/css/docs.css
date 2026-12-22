@@ -60,3 +60,9 @@
 
 /* Un lien dans un paragraphe ne doit pas se distinguer par la seule couleur (WCAG 1.4.1). */
 .docs-content :is(p, li, .docs-text) a:not(.ui-btn) { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Page « Classes utilitaires » : boîtes de démonstration et tableaux de classes. */
+.utility-demo { width: 100%; }
+.utility-demo-box { display: block; border: 1px dashed var(--primary); border-radius: var(--radius-sm); background: var(--primary-light); color: var(--text-main); }
+.d-flex > .utility-demo-box { padding: .5rem .75rem; }
+.utility-table td:nth-child(2) { white-space: normal; }

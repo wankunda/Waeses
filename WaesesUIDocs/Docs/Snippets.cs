@@ -41,6 +41,23 @@ public static class Snippets
         python tools/build-css.py --check   # échoue si le fichier versionné n'est pas à jour (CI)
         """;
 
+    public const string UtilitySpacing = """
+        /* Resserrer ou élargir toutes les marges et paddings utilitaires (m-*, p-*, mx-*…). */
+        :root {
+            --ui-spacing-xs: .75rem;
+            --ui-spacing-sm: 1.25rem;
+            --ui-spacing-md: 1.75rem;
+            --ui-spacing-lg: 3rem;
+        }
+        """;
+
+    public const string UtilityUsage = """
+        <div class="d-flex align-center justify-space-between gap-md px-md py-xs">
+            <h2 class="mb-0">Titre</h2>
+            <UiButton Class="ml-auto">Action</UiButton>
+        </div>
+        """;
+
     public const string StaticAssetsWasm = """
         <!-- wwwroot/index.html (Blazor WebAssembly) ou Components/App.razor (Blazor Web App) -->
         <head>

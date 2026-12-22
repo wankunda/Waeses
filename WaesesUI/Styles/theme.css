@@ -80,6 +80,11 @@
     --space-sm: 1rem;
     --space-md: 1.5rem;
     --space-lg: 3rem;
+    /* Échelle des classes utilitaires de marge et de padding (m-*, p-*…) : xs, sm, md, lg. */
+    --ui-spacing-xs: 1rem;
+    --ui-spacing-sm: 1.5rem;
+    --ui-spacing-md: 2rem;
+    --ui-spacing-lg: 4rem;
     /* Part de la couleur dans le fond des encadrés (UiCallout). */
     --ui-callout-tint: 8%;
 }
@@ -318,6 +323,12 @@ a {
         text-shadow: 0 0 10px var(--primary-hover);
         color: var(--text-secondary);
     }
+/* ==========================================================================
+   CLASSES UTILITAIRES (début) : liste documentée par la page « Classes utilitaires »
+   du site de doc (WaesesUIDocs/Docs/UtilityClasses.cs), un test vérifie que les deux concordent.
+   Les anciens noms (xm, me-*, pe-*, align_content-center) restent des alias aux valeurs inchangées.
+   ========================================================================== */
+/* Alignement du texte */
 .text-center {
     text-align: center;
 }
@@ -334,12 +345,33 @@ a {
     text-align: justify;
 }
 
-.justify-center {
-    justify-content: center;
+/* Affichage, flexbox et position */
+.d-flex {
+    display: flex;
+}
+
+.d-none {
+    display: none;
+}
+
+.d-block {
+    display: block;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
 }
 
 .justify-start {
     justify-content: start;
+}
+
+.justify-center {
+    justify-content: center;
 }
 
 .justify-end {
@@ -358,25 +390,18 @@ a {
     align-items: center;
 }
 
+.align-content-center {
+    align-content: center;
+}
+
 .align_content-center {
     align-content: center;
 }
 
-.d-flex {
-    display: flex;
+.position-relative {
+    position: relative;
 }
 
-.d-none {
-    display: none;
-}
-
-.d-block {
-    display: block;
-}
-
-.flex-column {
-    flex-direction: column;
-}
 .position-absolute {
     position: absolute;
 }
@@ -389,11 +414,13 @@ a {
     position: sticky;
 }
 
-.position-relative {
-    position: relative;
+/* Espacement entre éléments (gap) : valeurs propres, plus petites que les marges */
+.gap-0 {
+    gap: 0;
 }
-.flex-wrap {
-    flex-wrap: wrap;
+
+.gap-xs {
+    gap: calc(var(--space-xs) / 2);
 }
 
 .gap-sm {
@@ -407,75 +434,200 @@ a {
 .gap-lg {
     gap: var(--space-lg);
 }
-/* Spacing utilities */
+
+/* Marges : 0, xs, sm, md, lg (variables --ui-spacing-*) et auto */
+.m-0 {
+    margin: 0;
+}
+
+.m-xs {
+    margin: var(--ui-spacing-xs);
+}
+
+.m-sm {
+    margin: var(--ui-spacing-sm);
+}
+
+.m-md {
+    margin: var(--ui-spacing-md);
+}
+
+.m-lg {
+    margin: var(--ui-spacing-lg);
+}
+
+.m-auto {
+    margin: auto;
+}
+
+.m-xm {
+    margin: var(--ui-spacing-xs);
+}
+
+/* my-xs à my-lg gardent leur valeur historique : elles remettent aussi la gauche et la droite à 0 */
+.my-0 {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.my-xs {
+    margin: var(--ui-spacing-xs) 0;
+}
+
+.my-sm {
+    margin: var(--ui-spacing-sm) 0;
+}
+
+.my-md {
+    margin: var(--ui-spacing-md) 0;
+}
+
+.my-lg {
+    margin: var(--ui-spacing-lg) 0;
+}
+
+/* Ancien nom me-* : gauche et droite, remet aussi le haut et le bas à 0 (préférez mx-*) */
+.me-xs {
+    margin: 0 var(--ui-spacing-xs);
+}
+
+.me-sm {
+    margin: 0 var(--ui-spacing-sm);
+}
+
+.me-md {
+    margin: 0 var(--ui-spacing-md);
+}
+
+.me-lg {
+    margin: 0 var(--ui-spacing-lg);
+}
+
+/* Axe horizontal */
+.mx-0 {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.mx-xs {
+    margin-left: var(--ui-spacing-xs);
+    margin-right: var(--ui-spacing-xs);
+}
+
+.mx-sm {
+    margin-left: var(--ui-spacing-sm);
+    margin-right: var(--ui-spacing-sm);
+}
+
+.mx-md {
+    margin-left: var(--ui-spacing-md);
+    margin-right: var(--ui-spacing-md);
+}
+
+.mx-lg {
+    margin-left: var(--ui-spacing-lg);
+    margin-right: var(--ui-spacing-lg);
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Un seul côté : placées après, elles l'emportent sur les classes ci-dessus */
+.mt-0 {
+    margin-top: 0;
+}
+
+.mt-xs {
+    margin-top: var(--ui-spacing-xs);
+}
+
+.mt-sm {
+    margin-top: var(--ui-spacing-sm);
+}
+
+.mt-md {
+    margin-top: var(--ui-spacing-md);
+}
+
+.mt-lg {
+    margin-top: var(--ui-spacing-lg);
+}
+
 .mb-0 {
     margin-bottom: 0 !important;
 }
 
 .mb-xs {
-    margin-bottom: 1rem;
+    margin-bottom: var(--ui-spacing-xs);
 }
 
 .mb-sm {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--ui-spacing-sm);
 }
 
 .mb-md {
-    margin-bottom: 2rem;
+    margin-bottom: var(--ui-spacing-md);
 }
 
 .mb-lg {
-    margin-bottom: 4rem;
+    margin-bottom: var(--ui-spacing-lg);
 }
 
-.mt-xs {
-    margin-top: 1rem;
+.ml-0 {
+    margin-left: 0;
 }
 
-.mt-sm {
-    margin-top: 1.5rem;
+.ml-xs {
+    margin-left: var(--ui-spacing-xs);
 }
 
-.mt-md {
-    margin-top: 2rem;
+.ml-sm {
+    margin-left: var(--ui-spacing-sm);
 }
 
-.mt-lg {
-    margin-top: 4rem;
+.ml-md {
+    margin-left: var(--ui-spacing-md);
 }
 
-.my-xs {
-    margin: 1rem 0;
+.ml-lg {
+    margin-left: var(--ui-spacing-lg);
 }
 
-.my-sm {
-    margin: 1.5rem 0;
+.ml-auto {
+    margin-left: auto;
 }
 
-.my-md {
-    margin: 2rem 0;
+.ml-xm {
+    margin-left: var(--ui-spacing-xs);
 }
 
-.my-lg {
-    margin: 4rem 0;
+.mr-0 {
+    margin-right: 0;
 }
 
-.me-xs {
-    margin: 0 1rem;
+.mr-xs {
+    margin-right: var(--ui-spacing-xs);
 }
 
-.me-sm {
-    margin: 0 1.5rem;
+.mr-sm {
+    margin-right: var(--ui-spacing-sm);
 }
 
-.me-md {
-    margin: 0 2rem;
+.mr-md {
+    margin-right: var(--ui-spacing-md);
 }
 
-.me-lg {
-    margin: 0 4rem;
+.mr-lg {
+    margin-right: var(--ui-spacing-lg);
 }
 
+.mr-auto {
+    margin-right: auto;
+}
+
+/* Anciennes petites marges à droite, prioritaires (!important) */
 .me-1 {
     margin-right: 0.25rem !important;
 }
@@ -488,156 +640,204 @@ a {
     margin-right: 1rem !important;
 }
 
-.p-xm {
-    padding: 1rem;
-}
-
-.p-sm {
-    padding: 1.5rem;
-}
-
-.p-md {
-    padding: 2rem;
-}
-
-.p-lg {
-    padding: 4rem;
-}
-
+/* Padding : 0, xs, sm, md, lg (variables --ui-spacing-*) */
 .p-0 {
     padding: 0;
 }
 
-.m-xm {
-    margin: 1rem;
+.p-xs {
+    padding: var(--ui-spacing-xs);
 }
 
-.m-sm {
-    margin: 1.5rem;
+.p-sm {
+    padding: var(--ui-spacing-sm);
 }
 
-.m-md {
-    margin: 2rem;
+.p-md {
+    padding: var(--ui-spacing-md);
 }
 
-.m-lg {
-    margin: 4rem;
+.p-lg {
+    padding: var(--ui-spacing-lg);
 }
 
-.m-0 {
-    margin: 0;
+.p-xm {
+    padding: var(--ui-spacing-xs);
 }
 
-.ml-xm {
-    margin-left: 1rem;
-}
-
-.ml-sm {
-    margin-left: 1.5rem;
-}
-
-.ml-md {
-    margin-left: 2rem;
-}
-
-.ml-lg {
-    margin-left: 4rem;
-}
-
-.pb-xm {
-    padding-bottom: 1rem;
-}
-
-.pb-sm {
-    padding-bottom: 1.5rem;
-}
-
-.pb-md {
-    padding-bottom: 2rem;
-}
-
-.pb-lg {
-    padding-bottom: 4rem;
-}
-
-.pt-xm {
-    padding-top: 1rem;
-}
-
-.pt-sm {
-    padding-top: 1.5rem;
-}
-
-.pt-md {
-    padding-top: 2rem;
-}
-
-.pt-lg {
-    padding-top: 4rem;
+/* py-xs à py-lg gardent leur valeur historique : elles remettent aussi la gauche et la droite à 0 */
+.py-0 {
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .py-xs {
-    padding: 1rem 0;
+    padding: var(--ui-spacing-xs) 0;
 }
 
 .py-sm {
-    padding: 1.5rem 0;
+    padding: var(--ui-spacing-sm) 0;
 }
 
 .py-md {
-    padding: 2rem 0;
+    padding: var(--ui-spacing-md) 0;
 }
 
 .py-lg {
-    padding: 4rem 0;
+    padding: var(--ui-spacing-lg) 0;
 }
 
+/* Ancien nom pe-* : gauche et droite, remet aussi le haut et le bas à 0 (préférez px-*) */
 .pe-xs {
-    padding: 0 1rem;
+    padding: 0 var(--ui-spacing-xs);
 }
 
 .pe-sm {
-    padding: 0 1.5rem;
+    padding: 0 var(--ui-spacing-sm);
 }
 
 .pe-md {
-    padding: 0 2rem;
+    padding: 0 var(--ui-spacing-md);
 }
 
 .pe-lg {
-    padding: 0 4rem;
+    padding: 0 var(--ui-spacing-lg);
 }
-/* Typography & colors */
+
+/* Axe horizontal */
+.px-0 {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.px-xs {
+    padding-left: var(--ui-spacing-xs);
+    padding-right: var(--ui-spacing-xs);
+}
+
+.px-sm {
+    padding-left: var(--ui-spacing-sm);
+    padding-right: var(--ui-spacing-sm);
+}
+
+.px-md {
+    padding-left: var(--ui-spacing-md);
+    padding-right: var(--ui-spacing-md);
+}
+
+.px-lg {
+    padding-left: var(--ui-spacing-lg);
+    padding-right: var(--ui-spacing-lg);
+}
+
+/* Un seul côté : placées après, elles l'emportent sur les classes ci-dessus */
+.pt-0 {
+    padding-top: 0;
+}
+
+.pt-xs {
+    padding-top: var(--ui-spacing-xs);
+}
+
+.pt-sm {
+    padding-top: var(--ui-spacing-sm);
+}
+
+.pt-md {
+    padding-top: var(--ui-spacing-md);
+}
+
+.pt-lg {
+    padding-top: var(--ui-spacing-lg);
+}
+
+.pt-xm {
+    padding-top: var(--ui-spacing-xs);
+}
+
+.pb-0 {
+    padding-bottom: 0;
+}
+
+.pb-xs {
+    padding-bottom: var(--ui-spacing-xs);
+}
+
+.pb-sm {
+    padding-bottom: var(--ui-spacing-sm);
+}
+
+.pb-md {
+    padding-bottom: var(--ui-spacing-md);
+}
+
+.pb-lg {
+    padding-bottom: var(--ui-spacing-lg);
+}
+
+.pb-xm {
+    padding-bottom: var(--ui-spacing-xs);
+}
+
+.pl-0 {
+    padding-left: 0;
+}
+
+.pl-xs {
+    padding-left: var(--ui-spacing-xs);
+}
+
+.pl-sm {
+    padding-left: var(--ui-spacing-sm);
+}
+
+.pl-md {
+    padding-left: var(--ui-spacing-md);
+}
+
+.pl-lg {
+    padding-left: var(--ui-spacing-lg);
+}
+
+.pr-0 {
+    padding-right: 0;
+}
+
+.pr-xs {
+    padding-right: var(--ui-spacing-xs);
+}
+
+.pr-sm {
+    padding-right: var(--ui-spacing-sm);
+}
+
+.pr-md {
+    padding-right: var(--ui-spacing-md);
+}
+
+.pr-lg {
+    padding-right: var(--ui-spacing-lg);
+}
+
+/* Couleurs du texte : reliées au thème quand il a la couleur (mêmes valeurs en mode clair) */
 .text-danger {
-    color: #ef4444;
+    color: var(--danger, #ef4444);
 }
 
 .text-info {
-    color: #06b6d4;
+    color: var(--info, #06b6d4);
 }
 
 .text-success {
-    color: #10b981;
+    color: var(--success, #10b981);
 }
 
 .text-warning {
-    color: #f59e0b;
-}
-
-.text-blue {
-    color: #0b17f5;
-}
-
-.text-white {
-    color: #e2e2eb;
-}
-
-.text-black {
-    color: #000;
+    color: var(--warning, #f59e0b);
 }
 
 .text-primary {
-    color: var(--text-primary);
+    color: var(--text-primary, var(--text-main));
 }
 
 .text-secondary {
@@ -652,6 +852,20 @@ a {
     color: var(--text-light);
 }
 
+/* Couleurs fixes : ne suivent pas le thème */
+.text-blue {
+    color: #0b17f5;
+}
+
+.text-white {
+    color: #e2e2eb;
+}
+
+.text-black {
+    color: #000;
+}
+
+/* Typographie */
 .fw-bold {
     font-weight: bold;
 }
@@ -693,17 +907,21 @@ a {
     font-size: 70px;
     font-weight: 700;
 }
-/* Height utilities */
+
+/* Taille */
+.w-100 {
+    width: 100%;
+}
+
 .h-100 {
     height: 100% !important;
 }
+
 .min-h-100 {
     min-height: 100vh;
 }
 
-.w-100 {
-    width: 100%;
-}
+/* CLASSES UTILITAIRES (fin) */
 @media screen and (max-width:791px) {
     .p {
         font-size: 14px;

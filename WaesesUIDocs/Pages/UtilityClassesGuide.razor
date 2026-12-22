@@ -1,0 +1,70 @@
+@page "/guides/classes-utilitaires"
+
+<DocPage Href="guides/classes-utilitaires">
+    <DocSection Title="Comment les utiliser" Description="Ces classes sont livrées dans `waeses.min.css` : ajoutez-les à l'attribut `class` d'un élément HTML, ou au paramètre `Class` d'un composant WaesesUI. Chaque classe ne fait qu'une chose (une propriété CSS), on les combine.">
+        <UiCodeBlock Code="@Snippets.UtilityUsage" Language="razor" />
+    </DocSection>
+
+    <DocSection Title="Affichage et flexbox" Description="`d-flex` crée une ligne flexible ; `justify-*` répartit les éléments sur la ligne, `align-center` les centre verticalement et `gap-*` les espace.">
+        <DocExample Example="typeof(UtilityFlexExample)" Title="Ligne et colonne flexibles" />
+        <UtilityTable Caption="Affichage et flexbox" Classes="UtilityClasses.Display" />
+        <UtilityTable Caption="Position" Classes="UtilityClasses.Position" />
+    </DocSection>
+
+    <DocSection Title="Espacement entre éléments" Description="`gap-*` espace les enfants d'un conteneur `d-flex` (ou d'une grille). Ses valeurs suivent les variables `--space-*` du thème et sont plus petites que celles des marges.">
+        <UtilityTable Caption="Espacement entre éléments (gap)" Classes="UtilityClasses.Gap" />
+    </DocSection>
+
+    <DocSection Title="Échelle des marges et paddings" Description="Les marges (`m`) et paddings (`p`) suivent une même règle : la lettre de la propriété, le côté, puis la taille. Côtés : rien (les quatre), `t` (haut), `b` (bas), `l` (gauche), `r` (droite), `x` (gauche et droite), `y` (haut et bas). Tailles : `0`, `xs`, `sm`, `md`, `lg`, et `auto` pour les marges. Les classes d'un seul côté l'emportent sur `m-*`, `mx-*` et `my-*` quand on les combine.">
+        <div class="api-table-wrap utility-table">
+            <table class="ui-table ui-table-compact">
+                <caption class="api-caption">Tailles</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Suffixe</th>
+                        <th scope="col">Variable CSS</th>
+                        <th scope="col">Valeur par défaut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var (suffix, variable, value) in UtilityClasses.SpacingScale)
+                    {
+                        <tr>
+                            <td data-title="Suffixe"><code>@suffix</code></td>
+                            <td data-title="Variable CSS">@if (variable.Length > 0) { <code>@variable</code> } else { <span class="text-muted">—</span> }</td>
+                            <td data-title="Valeur par défaut"><code>@value</code></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="docs-text">Redéfinissez ces variables pour changer toute l'échelle d'un coup :</p>
+        <UiCodeBlock Code="@Snippets.UtilitySpacing" Language="css" />
+        <DocExample Example="typeof(UtilitySpacingExample)" Title="Marges et paddings combinés" />
+    </DocSection>
+
+    <DocSection Title="Marges">
+        <UtilityTable Caption="Marges" Classes="UtilityClasses.Margin" />
+    </DocSection>
+
+    <DocSection Title="Padding">
+        <UtilityTable Caption="Padding" Classes="UtilityClasses.Padding" />
+    </DocSection>
+
+    <DocSection Title="Taille">
+        <UtilityTable Caption="Taille" Classes="UtilityClasses.Size" />
+    </DocSection>
+
+    <DocSection Title="Texte et typographie">
+        <UtilityTable Caption="Texte et typographie" Classes="UtilityClasses.Text" />
+    </DocSection>
+
+    <DocSection Title="Couleurs du texte" Description="`text-success`, `text-danger`, `text-warning` et `text-info` suivent les couleurs du thème (mode sombre, `UiThemeDefinition`) ; leur couleur par défaut en mode clair n'a pas changé. `text-blue`, `text-white` et `text-black` sont des couleurs fixes.">
+        <DocExample Example="typeof(UtilityColorsExample)" Title="Couleurs reliées au thème" />
+        <UtilityTable Caption="Couleurs du texte" Classes="UtilityClasses.Colors" />
+    </DocSection>
+
+    <DocSection Title="Anciens noms" Description="Ces noms restent disponibles avec leur valeur d'origine, pour ne rien casser : préférez la classe indiquée dans du nouveau code. Attention : `me-*` et `pe-*` ne veulent pas dire « fin » comme dans Bootstrap, ils agissent à gauche et à droite.">
+        <UtilityTable Caption="Anciens noms gardés comme alias" Classes="UtilityClasses.Legacy" ShowReplacement="true" />
+    </DocSection>
+</DocPage>

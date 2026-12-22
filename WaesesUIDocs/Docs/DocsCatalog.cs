@@ -25,6 +25,7 @@ public static class DocsCatalog
         new("Installation", "demarrer", Start, "Ajouter le paquet NuGet, enregistrer les services et charger les ressources statiques.", "nuget install services program.cs assets css js"),
 
         new("Thème", "guides/theme", Guides, "Couleurs claires et sombres, typographie et rayons décrits en C# avec UiThemeDefinition.", "couleur palette sombre dark police rayon themeprovider"),
+        new("Classes utilitaires", "guides/classes-utilitaires", Guides, "Classes CSS prêtes à l'emploi : affichage, flexbox, marges, paddings, tailles, texte et couleurs.", "utilitaires utility css classes marge margin padding flex gap couleur texte espacement"),
         new("Formulaires et validation", "guides/formulaires", Guides, "UiForm, DataAnnotations et règles de validation personnalisées sur chaque champ.", "validation editform dataannotations erreur soumission"),
 
         new("Menus", "composants/menus", Actions, "UiMenu, UiDropdownMenu, UiAvatarMenu et UiCopyButton : menus d'actions et copie dans le presse-papiers.", "menu dropdown avatar copier presse-papiers clipboard actions"),
