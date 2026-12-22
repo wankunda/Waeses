@@ -545,6 +545,33 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     background-attachment: fixed;
 }
 
+/* Le fond de page teinté baisse le contraste du texte posé dessus. En mode clair, le texte gris et les couleurs d'état
+   sont donc un peu assombris (mêlés à --text-main) à partir de <body> : les valeurs du thème restent sur <html>, où
+   --glass-src-* les copie (une variable ne peut pas se citer elle-même). La couleur principale garde sa valeur. */
+[data-ui-style="glass"] {
+    --glass-src-muted: var(--text-muted);
+    --glass-src-secondary: var(--secondary);
+    --glass-src-success: var(--success);
+    --glass-src-danger: var(--danger);
+    --glass-src-warning: var(--warning);
+    --glass-src-info: var(--info);
+}
+[data-ui-style="glass"]:not([data-theme="dark"]) body {
+    --text-muted: color-mix(in srgb, var(--glass-src-muted) 80%, var(--text-main));
+    --secondary: color-mix(in srgb, var(--glass-src-secondary) 80%, var(--text-main));
+    --success: color-mix(in srgb, var(--glass-src-success) 80%, var(--text-main));
+    --danger: color-mix(in srgb, var(--glass-src-danger) 80%, var(--text-main));
+    --warning: color-mix(in srgb, var(--glass-src-warning) 80%, var(--text-main));
+    --info: color-mix(in srgb, var(--glass-src-info) 80%, var(--text-main));
+}
+/* En sombre, le texte de la couleur principale sur son fond clair (valeur du curseur, puces) est éclairci. */
+[data-ui-style="glass"][data-theme="dark"] :is(.ui-slider-val, .ui-multiselect-chip) {
+    color: color-mix(in srgb, var(--primary) 75%, var(--text-main));
+}
+[data-ui-style="glass"][data-theme="dark"] .ui-slider-container[class*="ui-color-"] .ui-slider-val {
+    color: color-mix(in srgb, var(--ui-c) 75%, var(--text-main));
+}
+
 /* Cartes : le flou est porté par un pseudo-élément. Posé sur la carte elle-même, backdrop-filter en ferait le
    repère des éléments en position fixe qu'elle contient (un UiMenu ouvert dans une carte serait mal placé). */
 [data-ui-style="glass"] .ui-card {
