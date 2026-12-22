@@ -509,8 +509,9 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     --glass-border: rgba(255, 255, 255, 0.7);
     --glass-blur: 16px;
     --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
-    /* Fond de page : une seule couleur, la couleur principale mêlée au fond de l'application. */
-    --glass-page-bg: color-mix(in srgb, var(--primary) 10%, var(--bg-app));
+    /* Fond de page : une seule couleur, la couleur principale mêlée au fond de l'application.
+       Teinte légère (4 %, 6 % en sombre) : au-delà, le texte discret et le texte coloré passent sous 4,5:1. */
+    --glass-page-bg: color-mix(in srgb, var(--primary) 4%, var(--bg-app));
 }
 
 [data-ui-style="glass"][data-theme="dark"] {
@@ -519,7 +520,7 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
     --glass-field: rgba(17, 24, 39, 0.8);
     --glass-border: rgba(255, 255, 255, 0.12);
     --glass-shadow: 0 0 24px -6px rgba(99, 102, 241, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    --glass-page-bg: color-mix(in srgb, var(--primary) 14%, var(--bg-app));
+    --glass-page-bg: color-mix(in srgb, var(--primary) 6%, var(--bg-app));
 }
 
 /* Navigateur sans backdrop-filter, ou utilisateur qui demande moins de transparence : surfaces pleines. */
@@ -844,6 +845,9 @@ button.ui-accordion-header { width: 100%; border: 0; font: inherit; text-align: 
    cartes, pour ne pas changer le repère des éléments fixés qu'ils contiennent. Pastilles (badges, puces, encadrés,
    état d'erreur) : verre teinté de leur couleur (--glass-c), texte mêlé à --text-main pour le contraste.
    États choisis (onglet, jour, page, étape, lien actif) : verre teinté avec une lueur au lieu d'un aplat. */
+
+/* Puces de la sélection multiple : texte mêlé à --text-main, pour rester au-dessus de 4,5:1 sur la teinte du fond. */
+[data-ui-style="glass"] .ui-multiselect-chip { color: color-mix(in srgb, var(--primary) 55%, var(--text-main)); }
 
 /* Panneaux */
 [data-ui-style="glass"] :is(.ui-stat, .ui-list-item, .ui-accordion-item, .ui-table-container, .ui-cal, .ui-file-preview) {
