@@ -33,6 +33,17 @@ public sealed class UtilityClassesTests(DocsSiteFixture site)
     [InlineData("py-0", "padding-top", "0px")]
     [InlineData("gap-xs", "row-gap", "4px")]
     [InlineData("gap-sm", "row-gap", "8px")]
+    // Flexbox et position : une valeur de chaque propriété.
+    [InlineData("flex-row-reverse", "flex-direction", "row-reverse")]
+    [InlineData("flex-nowrap", "flex-wrap", "nowrap")]
+    [InlineData("justify-space-evenly", "justify-content", "space-evenly")]
+    [InlineData("align-baseline", "align-items", "baseline")]
+    [InlineData("align-content-space-between", "align-content", "space-between")]
+    [InlineData("align-self-end", "align-self", "end")]
+    [InlineData("flex-1", "flex-grow", "1")]
+    [InlineData("flex-none", "flex-shrink", "0")]
+    [InlineData("order-last", "order", "99")]
+    [InlineData("position-static", "position", "static")]
     // Anciens noms : valeurs d'origine.
     [InlineData("m-xm", "margin-top", "16px")]
     [InlineData("pt-xm", "padding-top", "16px")]

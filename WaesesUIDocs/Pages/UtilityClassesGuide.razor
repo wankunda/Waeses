@@ -5,9 +5,12 @@
         <UiCodeBlock Code="@Snippets.UtilityUsage" Language="razor" />
     </DocSection>
 
-    <DocSection Title="Affichage et flexbox" Description="`d-flex` crée une ligne flexible ; `justify-*` répartit les éléments sur la ligne, `align-center` les centre verticalement et `gap-*` les espace.">
+    <DocSection Title="Affichage et flexbox" Description="`d-*` choisit le type d'affichage, `d-flex` crée une ligne flexible et `flex-column` la tourne en colonne. Sur le conteneur, `justify-*` répartit les éléments sur l'axe principal, `align-*` les aligne sur l'autre axe et `align-content-*` répartit les lignes quand elles passent à la ligne. Sur un élément, `align-self-*` change son propre alignement, `flex-*` sa taille et `order-*` sa place. Chaque propriété a une classe pour chacune de ses valeurs utiles.">
         <DocExample Example="typeof(UtilityFlexExample)" Title="Ligne et colonne flexibles" />
-        <UtilityTable Caption="Affichage et flexbox" Classes="UtilityClasses.Display" />
+        <UtilityTable Caption="Affichage (display)" Classes="UtilityClasses.Display" />
+        <UtilityTable Caption="Direction et retour à la ligne" Classes="UtilityClasses.FlexDirection" />
+        <UtilityTable Caption="Alignement" Classes="UtilityClasses.Alignment" />
+        <UtilityTable Caption="Taille et ordre des éléments flexibles" Classes="UtilityClasses.FlexItem" />
         <UtilityTable Caption="Position" Classes="UtilityClasses.Position" />
     </DocSection>
 

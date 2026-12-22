@@ -26,26 +26,88 @@ public static class UtilityClasses
 
     public static IReadOnlyList<UtilityClass> Display { get; } = new UtilityClass[]
     {
-        new("d-flex", "display: flex"),
-        new("d-none", "display: none"),
+        new("d-none", "display: none", "Masque l'élément."),
         new("d-block", "display: block"),
+        new("d-inline", "display: inline"),
+        new("d-inline-block", "display: inline-block"),
+        new("d-flex", "display: flex"),
+        new("d-inline-flex", "display: inline-flex"),
+        new("d-grid", "display: grid"),
+        new("d-inline-grid", "display: inline-grid"),
+        new("d-table", "display: table"),
+        new("d-table-row", "display: table-row"),
+        new("d-table-cell", "display: table-cell"),
+        new("d-flow-root", "display: flow-root", "Contient les éléments flottants et les marges de ses enfants."),
+        new("d-contents", "display: contents", "La boîte disparaît, ses enfants restent affichés à sa place.")
+    };
+
+    public static IReadOnlyList<UtilityClass> FlexDirection { get; } = new UtilityClass[]
+    {
+        new("flex-row", "flex-direction: row", "Valeur par défaut : de gauche à droite."),
+        new("flex-row-reverse", "flex-direction: row-reverse"),
         new("flex-column", "flex-direction: column"),
+        new("flex-column-reverse", "flex-direction: column-reverse"),
         new("flex-wrap", "flex-wrap: wrap"),
+        new("flex-nowrap", "flex-wrap: nowrap", "Valeur par défaut : tout reste sur une ligne."),
+        new("flex-wrap-reverse", "flex-wrap: wrap-reverse")
+    };
+
+    public static IReadOnlyList<UtilityClass> Alignment { get; } = new UtilityClass[]
+    {
         new("justify-start", "justify-content: start"),
         new("justify-center", "justify-content: center"),
         new("justify-end", "justify-content: end"),
         new("justify-space-between", "justify-content: space-between"),
         new("justify-space-around", "justify-content: space-around"),
+        new("justify-space-evenly", "justify-content: space-evenly", "Espaces tous égaux, bords compris."),
+        new("justify-stretch", "justify-content: stretch", "Étire les colonnes d'une grille ; en flexbox, se comporte comme start."),
+        new("align-start", "align-items: start"),
         new("align-center", "align-items: center"),
-        new("align-content-center", "align-content: center")
+        new("align-end", "align-items: end"),
+        new("align-stretch", "align-items: stretch", "Valeur par défaut : les éléments prennent toute la hauteur de la ligne."),
+        new("align-baseline", "align-items: baseline", "Aligne la première ligne de texte des éléments."),
+        new("align-content-start", "align-content: start"),
+        new("align-content-center", "align-content: center"),
+        new("align-content-end", "align-content: end"),
+        new("align-content-space-between", "align-content: space-between"),
+        new("align-content-space-around", "align-content: space-around"),
+        new("align-content-space-evenly", "align-content: space-evenly"),
+        new("align-content-stretch", "align-content: stretch"),
+        new("align-self-auto", "align-self: auto", "Reprend l'alignement du parent (align-*)."),
+        new("align-self-start", "align-self: start"),
+        new("align-self-center", "align-self: center"),
+        new("align-self-end", "align-self: end"),
+        new("align-self-stretch", "align-self: stretch"),
+        new("align-self-baseline", "align-self: baseline")
+    };
+
+    public static IReadOnlyList<UtilityClass> FlexItem { get; } = new UtilityClass[]
+    {
+        new("flex-1", "flex: 1 1 0%", "Prend la place libre, à parts égales avec les autres flex-1."),
+        new("flex-auto", "flex: 1 1 auto", "Grandit et rétrécit en partant de la taille de son contenu."),
+        new("flex-initial", "flex: 0 1 auto", "Valeur par défaut : rétrécit si besoin, ne grandit pas."),
+        new("flex-none", "flex: none", "Garde sa taille, ne grandit ni ne rétrécit."),
+        new("flex-grow-0", "flex-grow: 0"),
+        new("flex-grow-1", "flex-grow: 1"),
+        new("flex-shrink-0", "flex-shrink: 0", "Empêche l'élément de rétrécir."),
+        new("flex-shrink-1", "flex-shrink: 1"),
+        new("order-first", "order: -1", "Passe avant les autres éléments."),
+        new("order-0", "order: 0", "Valeur par défaut."),
+        new("order-1", "order: 1"),
+        new("order-2", "order: 2"),
+        new("order-3", "order: 3"),
+        new("order-4", "order: 4"),
+        new("order-5", "order: 5"),
+        new("order-last", "order: 99", "Passe après les autres éléments.")
     };
 
     public static IReadOnlyList<UtilityClass> Position { get; } = new UtilityClass[]
     {
+        new("position-static", "position: static", "Valeur par défaut."),
         new("position-relative", "position: relative"),
         new("position-absolute", "position: absolute"),
         new("position-fixed", "position: fixed"),
-        new("position-sticky", "position: sticky")
+        new("position-sticky", "position: sticky", "Reste visible au défilement ; à combiner avec top, bottom…")
     };
 
     public static IReadOnlyList<UtilityClass> Gap { get; } = new UtilityClass[]
@@ -201,5 +263,5 @@ public static class UtilityClasses
 
     /// <summary>Toutes les classes, anciens noms compris.</summary>
     public static IEnumerable<UtilityClass> All =>
-        Display.Concat(Position).Concat(Gap).Concat(Margin).Concat(Padding).Concat(Size).Concat(Text).Concat(Colors).Concat(Legacy);
+        Display.Concat(FlexDirection).Concat(Alignment).Concat(FlexItem).Concat(Position).Concat(Gap).Concat(Margin).Concat(Padding).Concat(Size).Concat(Text).Concat(Colors).Concat(Legacy);
 }
