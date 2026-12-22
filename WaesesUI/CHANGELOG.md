@@ -36,6 +36,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 - `ToastModel.Position` est maintenant nullable (`ToastPosition?`, null par défaut) : `null` signifie « position par défaut du conteneur ». `IToastService.ShowToast` ne remplace plus un `position` absent par `UiOptions.ToastPosition` ; c'est le conteneur qui le fait à l'affichage. Le code qui lisait `toast.Position` doit gérer `null`.
 
 ### Corrigé
+- Style verre : contraste du texte sur le fond de page teinté. En mode clair, le texte gris (aide, compteurs, frise, étapes) et les couleurs d'état sont un peu assombris pour garder au moins 4,5:1 ; en sombre, la valeur du curseur et les puces de la sélection multiple sont éclaircies.
 - `UiAccordionItem` se refermait quand son parent se redessinait : le clic changeait le paramètre `IsOpen` lui-même, que le parent remettait ensuite à sa propre valeur (souvent `false`). L'état affiché est maintenant gardé à part ; `IsOpen` ne s'applique qu'au départ, quand sa valeur change, ou en continu avec `@bind-IsOpen`.
 - Compilation .NET 11 sans avertissement : `EditContext.Validate()` obsolète remplacé par `ValidateAsync`, appels JavaScript protégés contre la perte de connexion (BL0016) par une méthode commune `TryInvokeVoidAsync`, qui ignore seulement `JSDisconnectedException` et `TaskCanceledException`.
 - `UiSimpleLayout` ne se désabonnait pas du service du thème à sa destruction (il n'implémentait pas `IDisposable`). C'est maintenant fait par `UiLayoutBase`.
