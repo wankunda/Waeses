@@ -138,7 +138,10 @@
     }
     else if (_isOpen)
     {
-        @dropdown
+        @* Ancre de hauteur nulle juste sous le champ : la liste s'y place en position absolue sans recouvrir la saisie. *@
+        <div class="ui-autocomplete-inline">
+            @dropdown
+        </div>
     }
 
     <UiInputMessages Error="@(HasError ? GetFirstError() : null)" HelperText="@HelperText" ErrorId="@ErrorId" HelperId="@HelperId" />

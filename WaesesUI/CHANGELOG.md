@@ -4,6 +4,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 
 ## [Non publié]
 
+### Corrigé
+- `UiAutocomplete` sans `UiPopoverProvider` : la liste de suggestions s'ouvrait par-dessus le libellé et le champ et cachait le texte saisi. Elle s'affiche maintenant juste sous le champ. Avec un `UiPopoverProvider`, rien ne change.
+
 ## [1.4.0] - 2026-12-22
 
 ### Ajouté

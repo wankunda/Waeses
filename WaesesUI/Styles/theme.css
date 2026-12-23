@@ -1484,9 +1484,20 @@ a {
     to { transform: rotate(360deg); }
 }
 
+/* Sans UiPopoverProvider, la liste est rendue en place. .ui-form-group est une colonne flex : un enfant en
+   position absolue sans top y remonte en haut du groupe et recouvre le libellé et le champ. L'ancre, de hauteur
+   nulle, se place juste sous le champ (la marge annule l'écart de 0.5rem du groupe, la mise en page ne bouge pas). */
+.ui-autocomplete-inline {
+    position: relative;
+    height: 0;
+    margin-top: -0.5rem;
+}
+
 .ui-autocomplete-dropdown {
     position: absolute;
     z-index: 10;
+    top: 100%;
+    left: 0;
     width: 100%;
     max-height: 16rem;
     overflow-y: auto;

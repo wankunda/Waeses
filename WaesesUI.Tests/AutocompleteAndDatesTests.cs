@@ -45,6 +45,8 @@ public sealed class AutocompleteAndDatesTests : BunitContext
         cut.WaitForAssertion(() => Assert.Equal(3, cut.FindAll(".ui-autocomplete-option").Count));
         Assert.Contains(JSInterop.Invocations, i => i.Identifier == "UiInterop.setupAutocomplete");
         Assert.Equal("listbox", cut.Find(".ui-autocomplete-dropdown").GetAttribute("role"));
+        // La liste est dans l'ancre placée sous le champ, pas directement dans le groupe (sinon elle recouvre la saisie).
+        Assert.Single(cut.FindAll(".ui-autocomplete > .ui-autocomplete-inline > .ui-autocomplete-dropdown"));
     }
 
     [Fact]
