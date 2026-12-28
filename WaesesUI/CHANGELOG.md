@@ -4,6 +4,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Les
 
 ## [Non publié]
 
+## [1.4.2] - 2026-12-28
+
+### Corrigé
+- `UiButton` avec `Href` (rendu en lien `<a>`) : au survol, le style global des liens (`a:hover`) remplaçait la couleur du texte du bouton. Un bouton plein primaire avait alors un texte gris foncé sur fond bleu foncé, illisible (contraste 1,2:1). Les styles globaux des liens passent par `:where()` (spécificité nulle) : toute classe garde sa couleur, au repos comme au survol. Les boutons ne prennent plus la lueur (`text-shadow`) des liens. Les liens simples ne changent pas.
+- Mode sombre, couleur primaire par défaut un peu plus claire (`--primary` 65 % → 70 % de luminosité, survol 77 %, actif 63 %) : le texte foncé des boutons pleins atteint 4,9:1 au lieu de 3,8:1 (WCAG AA). Sans effet si vous fixez la palette avec `UiThemeProvider Primary=…` ou une `UiThemeDefinition`.
+
 ## [1.4.1] - 2026-12-23
 
 ### Corrigé

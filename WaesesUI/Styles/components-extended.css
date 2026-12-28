@@ -65,9 +65,9 @@
 
 .ui-theme-provider[data-theme="dark"] {
     color-scheme: dark;
-    --primary: hsl(245, 80%, 65%);
-    --primary-hover: hsl(245, 80%, 72%);
-    --primary-active: hsl(245, 80%, 58%);
+    --primary: hsl(245, 80%, 70%);
+    --primary-hover: hsl(245, 80%, 77%);
+    --primary-active: hsl(245, 80%, 63%);
     --primary-light: rgba(99, 102, 241, .16);
     --primary-subtle: rgba(99, 102, 241, .25);
     --primary-contrast: #0f172a;

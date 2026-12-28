@@ -94,9 +94,9 @@
    ========================================================================== */
 
 [data-theme="dark"] {
-    --primary: hsl(var(--color-primary-h), 80%, 65%);
-    --primary-hover: hsl(var(--color-primary-h), 80%, 72%);
-    --primary-active: hsl(var(--color-primary-h), 80%, 58%);
+    --primary: hsl(var(--color-primary-h), 80%, 70%);
+    --primary-hover: hsl(var(--color-primary-h), 80%, 77%);
+    --primary-active: hsl(var(--color-primary-h), 80%, 63%);
     --primary-light: rgba(99, 102, 241, 0.16);
     --primary-subtle: rgba(99, 102, 241, 0.25);
     --primary-contrast: #0f172a;
@@ -313,13 +313,16 @@ h6 {
     margin: 0 0 1rem;
 }
 
-a {
+/* Liens : :where() ramène la spécificité à zéro, pour que toute classe (bouton-lien UiButton Href=…,
+   lien de menu…) garde sa couleur, au repos comme au survol. Sans cela, a:hover (0,1,1) battait
+   .ui-btn-filled (0,1,0) et le texte d'un bouton plein devenait gris sur fond primaire (contraste 1,2:1). */
+:where(a) {
     color: var(--text-main);
     text-decoration: none;
     transition: color .2s var(--ease-fast), text-shadow .2s var(--ease-fast);
 }
 
-    a:hover {
+    :where(a:hover) {
         text-shadow: 0 0 10px var(--primary-hover);
         color: var(--text-secondary);
     }
@@ -1173,6 +1176,7 @@ a {
     border: 1px solid transparent;
     cursor: pointer;
     text-decoration: none;
+    text-shadow: none; /* pas la lueur des liens quand le bouton est un <a> */
     user-select: none;
     white-space: nowrap;
     position: relative;
